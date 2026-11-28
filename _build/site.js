@@ -72,4 +72,24 @@ $$(".fc").forEach(function(fc){
   fc.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){go(i-1)}else if(e.key==="ArrowRight"){go(i+1)}});
   go(0);
 });
+
+/* 5. gentle reveal as sections are reached (does nothing without IntersectionObserver) */
+if("IntersectionObserver" in window){
+  var vh=innerHeight,seen=new Map();
+  var RV=".band .h2,.band .lead,.band .small,.band .pc,.band .sc,.band .dg,.band .fc-stage,.band .fc-tabs,.qc,.acw,.cta-band .in";
+  var hidden=function(el){var r=el.getBoundingClientRect();return r.top>vh*.92};
+  $$(RV).forEach(function(el){
+    if(!hidden(el))return;
+    var p=el.parentNode,n=seen.get(p)||0;seen.set(p,n+1);
+    el.style.setProperty("--d",Math.min(n,4)*60+"ms");el.classList.add("rv","pre");
+  });
+  $$(".pc.al,.pc.ld").forEach(function(el){
+    $$(".col",el).forEach(function(c,i){c.style.setProperty("--i",i)});
+    if(hidden(el))el.classList.add("bars-pre");
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting||e.boundingClientRect.bottom<0){e.target.classList.remove("pre","bars-pre");io.unobserve(e.target)}
+  })},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  $$(".rv,.bars-pre").forEach(function(el){io.observe(el)});
+}
 })();

@@ -307,7 +307,31 @@ footer.ft a:hover{text-decoration:underline}
 .win.fd{--m:linear-gradient(to bottom,#000 var(--fy,330px),transparent calc(var(--fy,330px) + var(--fl,150px)));-webkit-mask-image:var(--m);mask-image:var(--m)}
 .phone.fd{-webkit-mask-image:linear-gradient(to bottom,#000 68%,transparent 100%);mask-image:linear-gradient(to bottom,#000 68%,transparent 100%)}
 .fit .a.a{animation-name:rise;animation-fill-mode:backwards;opacity:1}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.caret{animation:none}a,button,label{transition:none!important}.a.a{animation:none}.fc.js .fc-c{transition:none}}
+@media print{.rv.pre{opacity:1!important;translate:none!important}.bars-pre .b,.bars-pre .bx{clip-path:none!important;opacity:1!important}}
+
+/* motion: one easing, transform and opacity only, small distances.
+   Content below the fold fades up as it is reached; nothing is hidden unless the script runs. */
+@keyframes fadein{from{opacity:0}}
+.h-l>*{animation:rise .6s var(--ease) backwards}
+.h-l>:nth-child(2){animation-delay:.06s}.h-l>:nth-child(3){animation-delay:.12s}.h-l>:nth-child(4){animation-delay:.18s}.h-l>:nth-child(5){animation-delay:.24s}.h-l>:nth-child(6){animation-delay:.3s}
+.sc .pan .pn{animation:rise .38s var(--ease)}
+details.ac[open] .ans{animation:rise .3s var(--ease)}
+.rv{transition:opacity .55s var(--ease),translate .55s var(--ease);transition-delay:var(--d,0s)}
+.rv.pre{opacity:0;translate:0 18px}
+.al .col .b,.ld .bx{transition:clip-path .75s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.bars-pre .col .b,.bars-pre .bx{clip-path:inset(100% 0 0 0)}
+.pk .meter i{transition:width .45s var(--ease)}
+.btn,.fc-btn,.chips button,.sc .tl label{transition-property:background-color,border-color,color,scale,transform;transition-duration:.2s,.2s,.2s,.14s,.16s;transition-timing-function:var(--ease)}
+.btn:active,.fc-btn:active,.chips button:active,.sc .tl label:active{scale:.97}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}.caret{animation:none}
+ .h-l>*,.sc .pan .pn,details.ac[open] .ans,.fit .a.a{animation-name:fadein}
+ .rv.pre{translate:none}
+ .bars-pre .col .b,.bars-pre .bx{clip-path:none;opacity:0}
+ .al .col .b,.ld .bx{transition:opacity .4s var(--ease)}
+ .fc.js .fc-c{transition:opacity .25s var(--ease)}
+ .btn:active,.fc-btn:active,.chips button:active,.sc .tl label:active{scale:1}
+}
 @media print{.top{position:static}}
 
 /* language toggle */
@@ -466,5 +490,25 @@ $$(".fc").forEach(function(fc){
   fc.addEventListener("keydown",function(e){if(e.key==="ArrowLeft"){go(i-1)}else if(e.key==="ArrowRight"){go(i+1)}});
   go(0);
 });
+
+/* 5. gentle reveal as sections are reached (does nothing without IntersectionObserver) */
+if("IntersectionObserver" in window){
+  var vh=innerHeight,seen=new Map();
+  var RV=".band .h2,.band .lead,.band .small,.band .pc,.band .sc,.band .dg,.band .fc-stage,.band .fc-tabs,.qc,.acw,.cta-band .in";
+  var hidden=function(el){var r=el.getBoundingClientRect();return r.top>vh*.92};
+  $$(RV).forEach(function(el){
+    if(!hidden(el))return;
+    var p=el.parentNode,n=seen.get(p)||0;seen.set(p,n+1);
+    el.style.setProperty("--d",Math.min(n,4)*60+"ms");el.classList.add("rv","pre");
+  });
+  $$(".pc.al,.pc.ld").forEach(function(el){
+    $$(".col",el).forEach(function(c,i){c.style.setProperty("--i",i)});
+    if(hidden(el))el.classList.add("bars-pre");
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting||e.boundingClientRect.bottom<0){e.target.classList.remove("pre","bars-pre");io.unobserve(e.target)}
+  })},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  $$(".rv,.bars-pre").forEach(function(el){io.observe(el)});
+}
 })();</script>
 </body></html>
