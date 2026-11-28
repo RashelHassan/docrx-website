@@ -9,6 +9,7 @@ Writes index.html, en.html, privacy.html, privacy-en.html, terms.html, terms-en.
 Run:  python3 _build/build.py     (GitHub also runs it by itself whenever content/ changes)
 """
 import json,re,html,os,sys
+sys.dont_write_bytecode=True
 D=os.path.dirname(os.path.abspath(__file__))+'/'
 ROOT=os.path.dirname(D.rstrip('/'))+'/'
 sys.path.insert(0,D)
