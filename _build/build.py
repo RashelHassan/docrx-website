@@ -1,0 +1,301 @@
+#!/usr/bin/env python3
+"""Builds the site pages from the files in ../content.
+
+  ../content/bn.txt, en.txt   every word on the site (edit these)
+  ../content/settings.json    links, WhatsApp number, prices
+  site.css, site.js, frags.json, *.b64   design, behaviour and the drawn app screens (not words)
+
+Writes index.html, en.html, privacy.html, privacy-en.html, terms.html, terms-en.html into the repo root.
+Run:  python3 _build/build.py     (GitHub also runs it by itself whenever content/ changes)
+"""
+import json,re,html,os,sys
+D=os.path.dirname(os.path.abspath(__file__))+'/'
+ROOT=os.path.dirname(D.rstrip('/'))+'/'
+sys.path.insert(0,D)
+import content as CT
+F=json.load(open(D+'frags.json',encoding='utf-8'))
+C=json.load(open(ROOT+'content/settings.json',encoding='utf-8'))
+TX={'bn':CT.load(ROOT+'content/bn.txt'),'en':CT.load(ROOT+'content/en.txt')}
+CT.check(TX['bn'],TX['en'])
+P=C['pricing']
+rd=lambda f:open(D+f,encoding='utf-8').read().strip()
+q=lambda v:html.escape(v,quote=True)
+BNT=str.maketrans('0123456789','০১২৩৪৫৬৭৮৯')
+GREEN,TERRA='#0E4138','#9A3F1B'
+APP=q(C['appUrl'])
+FILES={'bn':{'home':'index.html','privacy':'privacy.html','terms':'terms.html'},
+       'en':{'home':'en.html','privacy':'privacy-en.html','terms':'terms-en.html'}}
+# the Bangla wording drawn inside the app screens, mapped to content keys
+CALLOUT={'এক ট্যাপে যোগ, ডোজ আগে থেকেই বসানো':'callout.add_one_tap_preset','এক ট্যাপে যোগ':'callout.add_one_tap',
+ 'পছন্দ হলে এক ট্যাপে প্রেসক্রিপশনে':'callout.add_to_rx','পছন্দ হলে এক ট্যাপে':'callout.add_short',
+ 'আগের ভিজিটের ওষুধ এক ট্যাপে কপি':'callout.copy_last','এক ট্যাপে কপি':'callout.copy_short',
+ 'আপনি ডাকলেন, রিসেপশনে সঙ্গে সঙ্গে দেখা যায়':'callout.you_call','আপনি ডাকলেন':'callout.you_call_short',
+ 'দুই পাতা হলে নিজে ভাগ হয়':'callout.multi_page'}
+
+css0=F['css']; css0=css0[css0.find('<style>')+7:css0.find('</style>')].replace('%%','%')
+css0=css0[:css0.index('.sc .tl label{transition')]
+css0=css0.replace('body{margin:0}\n','').replace('a{color:inherit;text-decoration:none}\n','')
+APPCSS=css0
+SITECSS=rd('site.css')+'\n.fc-stage{touch-action:pan-y}\n'
+tag=lambda t:f'<span class="tag">{t}</span>'
+
+class Lang:
+    def __init__(s,lg):
+        s.lg=lg; s.B=lg=='bn'; s.tx=TX[lg]; s.FN=FILES[lg]
+    def has(s,k): return k in s.tx
+    def t(s,k,**kw):
+        if k not in s.tx: raise SystemExit(f'content/{s.lg}.txt has no line for: {k}')
+        v=s.tx[k]
+        try: return CT.PH.sub(lambda m:str(kw[m.group(1)]),v)
+        except KeyError as e: raise SystemExit(f'{k}: the page does not know the word {e}. Check the {{curly}} words.')
+    def bn(s,x): return str(x).translate(BNT) if s.B else str(x)
+    def nf(s,x):
+        v=f'{x:,}' if isinstance(x,int) else ('%g'%x)
+        return s.bn(v)
+    def items(s,prefix,field=''):
+        i=1;out=[]
+        while s.has(f'{prefix}.{i}{field}'): out.append(i); i+=1
+        return out
+
+def build(LG):
+    L=Lang(LG); B=L.B; t=L.t; bn=L.bn; nf=L.nf; FN=L.FN
+    N=lambda x:f'<span class="num">{x}</span>'
+    def pic(inner,w,h,label,cls='',style=''):
+        return f'<div class="fit {cls}" style="--w:{w};--h:{h};{style}" role="img" aria-label="{q(label)}"><div class="fi" aria-hidden="true">{inner}</div></div>'
+    def deskimg(h):
+        return re.sub(r'/_blob/[0-9a-f]+','data:image/webp;base64,'+rd('deskm.b64'),h)
+    def callouts(h):
+        for src,key in CALLOUT.items(): h=h.replace('>'+src+'<','>'+t(key)+'<')
+        return h
+    LOGO='data:image/svg+xml;base64,'+rd('docrx-logo-dark.b64')
+    other=FILES['en' if B else 'bn']['home']
+    def header(anchor,alt=None):
+        o=alt or other
+        lang=(f'<a class="lt" href="{o}" lang="en" hreflang="en">English</a>' if B else f'<a class="lt" href="{o}" lang="bn" hreflang="bn">বাংলা</a>')
+        return f'''<header class="top"><div class="tb"><a class="logo" href="{anchor}#top" aria-label="{q(t('nav.logo_label'))}"><img src="{LOGO}" alt="DocRx" width="98" height="32"></a>
+<div class="rt"><nav aria-label="{q(t('nav.menu_label'))}"><a href="{anchor}#features">{t('nav.features')}</a><a href="{anchor}#price">{t('nav.pricing')}</a><a href="{anchor}#faq">{t('nav.faq')}</a></nav>
+{lang}<a class="btn go" href="{APP}">{t('cta.request')}</a></div></div></header>'''
+    wa=C['whatsapp']
+    footer=f'''<footer class="ft"><div class="in"><img src="{LOGO}" alt="DocRx" width="94" height="30"><ul><li><a href="{FN['privacy']}">{t('footer.privacy')}</a></li><li><a href="{FN['terms']}">{t('footer.terms')}</a></li><li><a href="https://wa.me/{C['whatsappIntl']}">{t('footer.contact')} <span class="num">{wa}</span></a></li><li><span>{t('footer.tagline')}</span></li></ul></div></footer>'''
+
+    # ---------- hero ----------
+    sw=t('hero.pad_switch')
+    switch=f'<button type="button" class="pill light" role="switch" aria-checked="false" data-padsw style="gap:12px"><span class="trk" aria-hidden="true"><i></i></span>{sw}</button>'
+    def padwin(k,w,left,top,delay):
+        return (f'<div class="u win a" data-ui style="position:absolute;left:{left}px;top:{top}px;width:{w}px;animation-delay:{delay}s;border-color:transparent">'
+                f'<div data-pad-off>{F["pad_off_"+k]}</div><div data-pad-on hidden>{F["pad_on_"+k]}</div></div>')
+    padlabel=t('hero.pad_label')
+    hero_wide=(f'<div class="a" style="position:absolute;left:24px;top:24px;animation-delay:.15s">{switch}</div>'
+      f'<div class="a hint" style="position:absolute;left:372px;top:34px;animation-delay:.25s">{t("hero.hint_on")}</div>'
+      +padwin('d',672,24,92,.05)
+      +f'<div style="position:absolute;left:24px;top:610px">{F["search_sat_d"]}</div>'
+      +f'<div class="hint" style="position:absolute;left:380px;top:846px">{t("hero.hint_sample")}</div>')
+    hero_ph=(f'<div class="a" style="position:absolute;left:16px;top:16px;animation-delay:.15s">{switch}</div>'
+      +padwin('p',650,-258,170,.05)
+      +f'<div style="position:absolute;left:16px;top:76px">{F["search_sat_p"]}</div>')
+    hero=f'''<section class="hero" id="top" aria-labelledby="h1">
+<div class="h-l"><h1 id="h1">{t('hero.h1')}</h1>
+<p class="sub">{t('hero.sub')}</p>
+<div class="pcard"><div class="r1"><span class="big">{t('hero.price_big')}</span><b>{t('hero.price_unit')}</b></div><p class="r2">{t('hero.price_note')}</p></div>
+<div class="acts"><a class="btn" href="{APP}">{t('cta.request')}</a><a class="link" href="#price">{t('hero.see_prices')}</a></div>
+<p class="note">{t('hero.access_note')}</p>
+<ul class="facts" aria-label="{q(t('hero.facts_label'))}">
+<li><b>{t('hero.fact1_value')}</b><span>{t('hero.fact1_label')}</span></li><li><b>{t('hero.fact2_value')}</b><span>{t('hero.fact2_label')}</span></li><li><b>{t('hero.fact3_value')}</b><span>{t('hero.fact3_label')}</span></li></ul></div>
+<div class="h-r">
+<div class="v-w" style="width:100%">{pic(hero_wide,720,888,padlabel)}</div>
+<div class="v-p" style="width:100%;max-width:520px">{pic(hero_ph,390,620,padlabel)}</div>
+</div></section>'''
+
+    # ---------- tabs ----------
+    TABS=F['tabs']; n=len(TABS)
+    radios=''.join(f'<input type="radio" name="tb" id="tb{i}"{" checked" if i==0 else ""}>' for i in range(n))
+    labels=''.join(f'<label for="tb{i}"><i class="dt" style="background:{tb["tint"][2]}"></i>{t(f"tabs.{i+1}.name")}</label>' for i,tb in enumerate(TABS))
+    panels=''
+    for i,tb in enumerate(TABS):
+        hh=t(f'tabs.{i+1}.h')
+        w=callouts(deskimg(tb['wide'])); ph=callouts(deskimg(tb['phone']))
+        wd,hd=tb['wdim']; wp,hp=tb['pdim']
+        stg=(f'<div class="v-w">{pic(w,wd,hd,hh)}</div><div class="v-p">{pic(ph,wp,hp,hh)}</div>')
+        ptxt=''.join(f'<p>{t(f"tabs.{i+1}.p{j}")}</p>' for j in range(1,9) if L.has(f'tabs.{i+1}.p{j}'))
+        panels+=f'<div class="pn pn{i}" style="--bg:{tb["tint"][1]}"><div class="tx"><h3>{hh}</h3>{ptxt}</div><div class="stg" style="--g:{tb["tint"][0]}">{stg}</div></div>'
+    tab_css=''.join(f'#tb{i}:checked~.pan .pn{i}{{display:block}}#tb{i}:checked~.tl label:nth-child({i+1}){{background:{GREEN};color:#E4EBE8;border-color:{GREEN}}}#tb{i}:focus-visible~.tl label:nth-child({i+1}){{outline:3px solid {GREEN};outline-offset:3px}}.sc .pan .pn{i}{{background:{TABS[i]["tint"][1]}}}' for i in range(n))
+    tab_css+='@media (min-width:1100px){'+''.join(f'#tb{i}:checked~.pan .pn{i}{{display:grid}}' for i in range(n))+'}'
+    lead=t('tabs.lead')
+    tabs=f'''<section class="band" id="features" aria-labelledby="fh"><div class="in"><h2 class="h2" id="fh" style="text-align:center">{t('tabs.h2')}</h2>
+{f'<p class="lead" style="text-align:center;margin-top:12px">{lead}</p>' if lead else ''}
+<div class="sc" style="margin-top:32px">{radios}<div class="tl" role="presentation">{labels}</div><div class="pan">{panels}</div></div></div></section>'''
+
+    # ---------- desk to pad ----------
+    arrH=f'<svg class="h" height="24" viewBox="0 0 340 24" preserveAspectRatio="none" aria-hidden="true"><circle cx="6" cy="12" r="6" fill="{TERRA}"/><path d="M6 12H334" stroke="{TERRA}" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" fill="none"/><circle cx="334" cy="12" r="6" fill="{TERRA}"/></svg>'
+    arrV=f'<svg class="v" width="40" height="64" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 4V52" fill="none" stroke="{TERRA}" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round"/><path d="M12 46L20 58L28 46" fill="none" stroke="{TERRA}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    diagram=f'''<section class="band" style="background:var(--sand)" aria-labelledby="dh"><div class="in"><h2 class="h2" id="dh" style="text-align:center">{t('diagram.h2')}</h2>
+<p class="lead" style="text-align:center;margin:12px auto 0;max-width:700px">{t('diagram.lead')}</p>
+<div class="dg"><div class="cd u" lang="en"><span class="pill lab">{t('diagram.reception')}</span>{F["desk_vitals"]}</div><div class="lk">{arrH}{arrV}</div><div class="cd u" lang="en"><span class="pill lab">{t('diagram.doctor')}</span>{F["pad_oe"]}</div></div></div></section>'''
+
+    # ---------- pricing ----------
+    Lc=P['launch'];A=P['after'];wd=P['workDays'];base=P['perRxPaisa']
+    lm=nf(Lc['months'])
+    ico_ai=f'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="{TERRA}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>'
+    months=Lc['months']+2
+    cols='';mo='';ais=''
+    for i in range(months):
+        lo=i>=Lc['months']; v=A['freeRx'] if lo else Lc['freeRx']; ai=A['freeAi'] if lo else Lc['freeAi']
+        cols+=f'<div class="col{" lo" if lo else ""}"><div class="v">{nf(v)}</div><div class="b" style="--v:{v}"></div></div>'
+        mo+=f'<div>{t("allow.month")} {N(bn(i+1))}</div>'
+        ais+=f'<div><span class="aip">{ico_ai}{N(nf(ai))}</span></div>'
+    allow=f'''<section class="band" id="price" style="background:var(--surf)" aria-labelledby="ph1"><div class="in two"><div><h2 class="h2" id="ph1">{t('allow.h2')}</h2>
+<p class="lead" style="margin-top:14px">{t('allow.lead',launch_months=lm)}</p>
+<p style="margin-top:28px"><a class="btn" href="{APP}">{t('cta.request')}</a></p>
+<p class="small" style="margin-top:14px">{t('allow.small',launch_months=lm)}</p></div>
+<div class="pc al" role="group" aria-label="{q(t('allow.aria'))}"><p class="cap">{t('allow.cap')}</p>
+<div class="brk"><div style="flex:{Lc['months']};--c:{GREEN}">{t('allow.launch',launch_months=lm)}</div><div style="flex:2;--c:#2A4942">{t('allow.after')}</div></div>
+<div class="cols">{cols}</div><div class="mo">{mo}</div><div class="ai">{ais}</div></div></div></section>'''
+
+    pk=P['packages']
+    money=lambda x:'৳'+nf(int(x) if float(x).is_integer() else x)
+    lcols='';lvals=''
+    for i,p in enumerate(pk):
+        bc,fc=(('#0E4138','#E4EBE8') if i!=1 else ('#7FAE9D','#0E4138'))
+        off=f'<span class="off">{t("ladder.off",pct=nf(p["offPct"]))}</span>' if p['offPct'] else '<span class="off no">&nbsp;</span>'
+        if p.get('ai'): full=t('ladder.name_rx_ai',rx=nf(p['rx']),ai=nf(p['ai'])); short=t('ladder.short_rx_ai',rx=nf(p['rx']),ai=nf(p['ai']))
+        else: full=t('ladder.name_rx',rx=nf(p['rx'])); short=t('ladder.short_rx',rx=nf(p['rx']))
+        lcols+=(f'<div class="col">{off}<div class="pr"><span class="n">{nf(p["ratePaisa"])}</span><span class="u">{t("ladder.unit")}</span></div>'
+                f'<div class="bx" style="--r:{p["ratePaisa"]};--bc:{bc};--fc:{fc}"><span class="fl">{full}</span><span class="sh">{short}</span><b class="pp">{money(p["price"])}</b></div></div>')
+        note=t('ladder.valid_ai') if p.get('ai') else ''
+        lvals+=f'<div>{t("ladder.valid",months=N(nf(p["months"])))}{note}</div>'
+    ap=nf(P['aiPackNote']['ai'])
+    ladder=f'''<section class="band" style="background:var(--sand)" aria-labelledby="ph2"><div class="in two rev"><div><h2 class="h2" id="ph2">{t('ladder.h2')}</h2>
+<p class="lead" style="margin-top:14px">{t('ladder.lead')}</p></div>
+<div class="pc ld" role="group" aria-label="{q(t('ladder.aria'))}"><p class="cap">{t('ladder.cap')}</p>
+<div class="cols">{lcols}</div><div class="vl">{lvals}</div>
+<div class="ex">{ico_ai}<span><b style="font-weight:600">{t('ladder.ai_pack',ai=ap)}</b> {t('ladder.ai_pack_note')}</span></div></div></div></section>'''
+
+    pick=[p for p in pk if p.get('picker')]
+    def rowhtml(key,label):
+        free=t('picker.free',n='<span class="num" data-o="free"></span>'); paid=t('picker.charged',n='<span class="num" data-o="paid"></span>')
+        return f'''<div class="row" data-row="{key}"><div class="l">{label}</div><div class="d"><span>{t("picker.per_day")}</span><span class="nw num" data-o="day"></span><span class="old" data-old data-o="dayold"></span></div>
+<div class="m">{t("picker.per_month")} <b class="num" data-o="mon"></b> <s data-old data-o="monold"></s></div><div class="meter" aria-hidden="true"><i class="f"></i><i class="c"></i></div>
+<div class="ml"><span>{free}</span><span class="c">{paid}</span></div></div>'''
+    nopack=t('picker.no_package')
+    pchips=f'<button type="button" data-pk>{nopack}</button>'+''.join(f'<button type="button" data-pk>{t("picker.package_chip",rx=nf(p["rx"]))}</button>' for p in pick)
+    ptchips=''.join(f'<button type="button" data-pt="{v}">{t("picker.patients_chip",n=bn(v))}</button>' for v in (20,40,70))
+    notes=[t('picker.note_base',base=nf(base))]+[t('picker.note_package',rx=nf(p['rx']),rate=nf(p['ratePaisa']),months=nf(p['months'])) for p in pick]
+    cfgjson=json.dumps({'workDays':wd,'perRxPaisa':base,'launch':Lc,'after':A,'packages':pk,'noPackLabel':nopack,'notes':notes},ensure_ascii=False)
+    summ=t('picker.sum',pt=f'<b class="num" data-o="pt">{bn(40)}</b>',rx=f'<b class="num" data-o="rx">{nf(1040)}</b>')
+    picker=f'''<section class="band" style="background:var(--ground)" aria-labelledby="ph3"><div class="in two"><div><h2 class="h2" id="ph3">{t('picker.h2')}</h2>
+<p class="lead" style="margin-top:14px">{t('picker.lead')}</p>
+<div class="chips sq" role="group" aria-label="{q(t('picker.patients_aria'))}" style="margin-top:24px">{ptchips}</div>
+<p class="small" style="margin-top:22px">{t('picker.small',days=N(nf(wd)))}</p></div>
+<div class="pc pk" id="pk"><p class="sum">{summ}</p>
+<div class="chips" role="group" aria-label="{q(t('picker.package_aria'))}">{pchips}</div>
+<div aria-live="polite">{rowhtml("launch",t('picker.first',months=lm))}{rowhtml("after",t('picker.after'))}</div>
+<p class="fn" data-o="fn"></p></div></div>
+<script type="application/json" id="pricing-cfg">{cfgjson}</script></section>'''
+
+    # ---------- free carousel ----------
+    CAR=[(t(f'free.{i}.title'),t(f'free.{i}.text',calculators=N(nf(C['calculators']))),t(f'free.{i}.short')) for i in range(1,5)]
+    cards=''
+    for i,(ti,tx,sh) in enumerate(CAR):
+        sn=f'<div class="fc-sn"><div class="v-w">{pic(F["car_wide"][i],640,316,ti)}</div><div class="v-p">{pic(F["car_comp"][i],350,250,ti)}</div></div>'
+        cards+=f'<div class="fc-c" data-i="{i}">{sn}<div class="fc-tx"><h3>{ti}</h3><p>{tx}</p></div></div>'
+    arr=lambda d:f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
+    ctl=f'<div class="fc-ctl"><button type="button" class="fc-btn pv" data-fc="pv" aria-label="{q(t("free.prev"))}">{arr("M19 12H5M12 5l-7 7 7 7")}</button><span class="fc-cnt num" data-cnt aria-live="polite">{bn(1)} / {bn(len(CAR))}</span><button type="button" class="fc-btn nx" data-fc="nx" aria-label="{q(t("free.next"))}">{arr("M5 12h14M12 5l7 7-7 7")}</button></div>'
+    ftabs=''.join(f'<button type="button">{sh}</button>' for _,_,sh in CAR)
+    free=f'''<section class="band dk" id="free" aria-roledescription="carousel" aria-labelledby="fh2"><div class="in"><div class="fc"><div class="fc-head"><div><h2 class="h2" id="fh2">{t('free.h2')}</h2>
+<p class="lead" style="margin-top:12px">{t('free.lead')}</p></div>{ctl}</div>
+<div class="fc-stage">{cards}</div><div class="fc-tabs">{ftabs}</div></div></div></section>'''
+
+    # ---------- quotes ----------
+    def qcard(name,role,real=False):
+        if real: b=f'<q>{t("quotes.real_title")}</q><p>{t("quotes.real_body")}</p>'
+        else: b=f'<p class="ph">{t("quotes.placeholder")}</p><span class="ln" style="width:88%"></span><span class="ln" style="width:64%"></span><p style="margin-top:14px">{tag(t("quotes.placeholder_note"))}</p>'
+        ini=re.sub(r'^(ডা\.|Dr\.)\s*','',name)[:1]
+        return f'<li class="qc"><div>{b}</div><div class="by"><span class="av" aria-hidden="true">{ini}</span><div><b>{name}</b><span>{role}</span></div></div></li>'
+    pn,pr=t('quotes.placeholder_name'),t('quotes.placeholder_role')
+    quotes=(f'<section class="band dk" style="padding-bottom:clamp(48px,6vw,96px)" aria-labelledby="qh"><div class="in"><h2 class="h2" id="qh">{t("quotes.h2")}</h2>'
+      '<ul class="qs">'+qcard(pn,pr)+qcard(t('quotes.real_name'),t('quotes.real_role'),True)+qcard(pn,pr)+qcard(pn,pr)+'</ul></div></section>')
+
+    # ---------- faq ----------
+    arrow=f'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2A4942" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    strip=('<div class="ls">'+f'<span class="st"><b>Draft</b><span>{t("faq.strip_free")}</span></span>{arrow}<span class="st c"><b>Finalised</b><span>{t("faq.strip_counted")}</span></span>{arrow}<span class="st c"><b>Revise</b><span>{t("faq.strip_new")}</span></span>{arrow}<span class="st c"><b>Delete</b><span>{t("faq.strip_still")}</span></span></div>')
+    fkw=dict(launch_months=lm,launch_rx=nf(Lc['freeRx']),launch_ai=nf(Lc['freeAi']),after_rx=nf(A['freeRx']),after_ai=nf(A['freeAi']),strip=strip)
+    def acc(prefix,open0=False):
+        out=''
+        for i in L.items(prefix,'.q'):
+            out+=f'<details class="ac"{" open" if (open0 and i==1) else ""}><summary><span>{t(f"{prefix}.{i}.q")}</span><span class="pl" aria-hidden="true"></span></summary><div class="ans">{t(f"{prefix}.{i}.a",**fkw)}</div></details>'
+        return f'<div class="acw">{out}</div>'
+    faq=f'''<section class="band" id="faq" aria-labelledby="fqh"><div class="in fq"><div><h2 class="h2" id="fqh">{t('faq.h2')}</h2>
+<p style="margin-top:20px;font-size:18px;line-height:1.7">{t('faq.help')} <a href="https://wa.me/{C['whatsappIntl']}" class="num" style="white-space:nowrap">{wa}</a></p></div>
+<div><div class="grp"><h3 class="g">{t('faq.group_app')}</h3>{acc('faq.app',True)}</div><div class="grp"><h3 class="g">{t('faq.group_price')}</h3>{acc('faq.price')}</div></div></div></section>'''
+
+    closing=f'''<section class="cta-band" aria-labelledby="ch"><div class="in"><h2 id="ch">{t('closing.h2')}</h2><a class="btn" href="{APP}">{t('cta.request')}</a></div></section>'''
+
+    FONTS=('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700&family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap' if B else
+           'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Plus+Jakarta+Sans:wght@400..700&family=Inter:wght@400;500;600&family=Lora:wght@600;700&family=Hind+Siliguri:wght@400;500&display=swap')
+    DIGITS='https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF%2C.%25%2B%E0%A7%B3&display=swap'
+    fav='data:image/svg+xml;base64,'+rd('docrx-mark.b64')
+    return dict(L=L,q=q,t=t,B=B,FN=FN,header=header,footer=footer,hero=hero,tabs=tabs,diagram=diagram,allow=allow,ladder=ladder,picker=picker,free=free,quotes=quotes,faq=faq,closing=closing,tab_css=tab_css,FONTS=FONTS,DIGITS=DIGITS,fav=fav)
+
+def meta(S,title,desc,page,og_title=None,og_desc=None):
+    q,B=S['q'],S['B']; LGc='bn' if B else 'en'
+    og=f'<meta name="theme-color" content="#0E4138"><meta property="og:type" content="website"><meta property="og:title" content="{q(og_title or title)}"><meta property="og:description" content="{q(og_desc or desc)}"><meta property="og:locale" content="{"bn_BD" if B else "en_GB"}"><meta name="twitter:card" content="summary_large_image">'
+    if C.get('siteUrl'):
+        base=C['siteUrl'].rstrip('/')
+        og+=f'<link rel="canonical" href="{q(base+"/"+FILES[LGc][page])}"><meta property="og:url" content="{q(base+"/"+FILES[LGc][page])}">'
+        og+=f'<link rel="alternate" hreflang="bn" href="{q(base+"/"+FILES["bn"][page])}"><link rel="alternate" hreflang="en" href="{q(base+"/"+FILES["en"][page])}">'
+    if C.get('ogImage'): og+=f'<meta property="og:image" content="{q(C["ogImage"])}">'
+    return og
+
+def shell(S,title,desc,page,body,extra_css='',og_title=None,og_desc=None):
+    q,B=S['q'],S['B']
+    og=meta(S,title,desc,page,og_title,og_desc)
+    doc=f'''<!doctype html><html lang="{'bn' if B else 'en'}"><head><meta charset="utf-8"><!-- GENERATED FILE. Do not edit here. Change the words in content/bn.txt or content/en.txt; prices and links in content/settings.json. --><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{q(title)}</title><meta name="description" content="{q(desc)}"><link rel="icon" type="image/svg+xml" href="{S['fav']}">{og}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{S['FONTS']}"><link rel="stylesheet" href="{S['DIGITS']}">
+<style>{APPCSS}
+{SITECSS}
+{extra_css}</style></head><body>
+<a class="skip" href="#main">{S['t']('site.skip')}</a>
+{body}
+</body></html>'''
+    doc=re.sub(r'/_blob/[0-9a-f]+','data:image/webp;base64,'+rd('deskm.b64'),doc)
+    assert '@@' not in doc and '/_blob/' not in doc
+    return doc
+
+def home(LG):
+    S=build(LG); t=S['t']
+    body=(S['header']('')+f'\n<main id="main">{S["hero"]}{S["tabs"]}{S["diagram"]}{S["allow"]}{S["ladder"]}{S["picker"]}{S["free"]}{S["quotes"]}{S["faq"]}{S["closing"]}</main>\n'
+          +S['footer']+f'\n<script>{rd("site.js")}</script>')
+    return shell(S,t('site.title'),t('site.description'),'home',body,S['tab_css'],t('site.og_title'),t('site.og_description'))
+
+def legal(LG,kind):
+    S=build(LG); t=S['t']; L=S['L']; B=S['B']; esc=S['q']
+    def conv(s):
+        s=esc(s).replace('{wa}',f'<a href="https://wa.me/{C["whatsappIntl"]}" class="num">{C["whatsapp"]}</a>')
+        return re.sub(r'\[\[(.+?)\]\]',lambda m:tag(m.group(1)),s)
+    secs=''
+    for i in L.items(kind,'.h'):
+        inner='';bul=[]
+        def flush():
+            nonlocal inner,bul
+            if bul: inner+='<ul>'+''.join(f'<li>{conv(x)}</li>' for x in bul)+'</ul>'; bul=[]
+        j=1
+        while L.has(f'{kind}.{i}.{j}'):
+            v=t(f'{kind}.{i}.{j}',wa='{wa}')
+            if v.startswith('• '): bul.append(v[2:])
+            else: flush(); inner+=f'<p>{conv(v)}</p>'
+            j+=1
+        flush()
+        secs+=f'<section><h2>{esc(t(f"{kind}.{i}.h"))}</h2>{inner}</section>'
+    title=t(f'{kind}.title'); intro=t(f'{kind}.intro')
+    body=(S['header'](S['FN']['home'],FILES['en' if B else 'bn'][kind])+f'''\n<main id="main"><article class="legal"><p class="back"><a href="{S['FN']['home']}">← {t('legal.back')}</a></p>
+<h1>{esc(title)}</h1><p class="meta">{esc(t('legal.date'))} {tag(esc(t('legal.draft')))}</p><p class="intro">{esc(intro)}</p>{secs}</article></main>\n'''+S['footer'])
+    return shell(S,f"{title} · DocRx",intro,kind,body)
+
+if __name__=='__main__':
+    for LG in ('bn','en'):
+        for page,fn in FILES[LG].items():
+            doc=home(LG) if page=='home' else legal(LG,page)
+            open(ROOT+fn,'w',encoding='utf-8').write(doc)
+            print(fn,len(doc))

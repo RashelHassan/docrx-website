@@ -1,0 +1,32 @@
+name: Build site from content files
+
+# Runs whenever the words (content/) or the build files (_build/) change.
+# It rebuilds index.html, en.html, privacy*.html and terms*.html and commits them back.
+on:
+  push:
+    paths:
+      - 'content/**'
+      - '_build/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build pages
+        run: python3 _build/build.py
+      - name: Commit rebuilt pages
+        run: |
+          git config user.name "docrx-site-bot"
+          git config user.email "docrx-site-bot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Pages already up to date."
+          else
+            git commit -m "Rebuild site from content files [skip ci]"
+            git push
+          fi

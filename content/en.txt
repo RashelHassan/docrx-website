@@ -1,0 +1,287 @@
+# Every word on the site lives in this file. One line = one text:  key = text
+# Edit only the text after the "=". Keep {curly} words exactly as they are: the site fills them in.
+# Lines starting with # are notes. After you save, the site rebuilds by itself in about a minute.
+
+
+## Page title and sharing text (shown in the browser tab and when the link is shared)
+site.title = DocRx — prescription app for chamber doctors
+site.description = A prescription app for chamber doctors in Bangladesh. Print on your own pad, work offline, 41,000+ medicines listed. Free to start.
+site.og_title = DocRx — prescription app for doctors
+site.og_description = A prescription app for doctors in Bangladesh. Print on your own pad, see patients offline too, 41,000+ medicines in the database. Free to start.
+site.skip = Skip to main content
+
+## Header and footer
+nav.logo_label = DocRx, back to top
+nav.menu_label = Main menu
+nav.features = Features
+nav.pricing = Pricing
+nav.faq = FAQ
+cta.request = Request access
+footer.privacy = Privacy policy
+footer.terms = Terms
+footer.contact = Contact:
+footer.tagline = For doctors in Bangladesh.
+
+## Top of the page
+hero.h1 = Write prescriptions fast. Print them on your own pad.
+hero.sub = A prescription app built for doctors. Print prescriptions on your own pad or letterhead.
+hero.price_big = 50 paise
+hero.price_unit = per prescription. Bigger packages get bigger discounts.
+hero.price_note = Everything else is free. AI assistance is charged.
+hero.see_prices = Prices and rules ↓
+hero.access_note = Access is given only after your BMDC registration is checked.
+hero.facts_label = At a glance
+hero.fact1_value = 41,000+
+hero.fact1_label = medicines listed
+hero.fact2_value = 11
+hero.fact2_label = national guidelines
+hero.fact3_value = 14 days
+hero.fact3_label = works without internet
+hero.pad_switch = Print on my own pad
+hero.hint_on = Turn on to hide the header
+hero.hint_sample = Sample prescription. All names and details are fictional.
+hero.pad_label = Sample prescription: type a name and the medicine list appears
+
+## Feature tabs (the seven tabs). Each tab has a name, a heading and one or more paragraphs: p1, p2, ...
+tabs.h2 = Everything in your chamber, beautifully in one app
+tabs.lead = 
+tabs.1.name = Write
+tabs.1.h = Start typing a medicine name and the list appears
+tabs.1.p1 = Brand or generic, a few letters bring up the medicine with its company. Then choose or type the dose, when to take it, how many days and any special instructions.
+tabs.1.p2 = Bring medicines from a previous prescription into the current one in one tap.
+tabs.2.name = Diagnosis helper
+tabs.2.h = Type the symptoms, get a list of possible conditions and a red flag
+tabs.2.p1 = From the symptoms and test findings you get a list of possible conditions. Each guideline shows its source, for example WHO. The red flag warns you about the most dangerous conditions.
+tabs.2.p2 = If it helps, add it to the prescription in one tap, or add it to your own guidelines. The decision is yours.
+tabs.3.name = Guidelines
+tabs.3.h = 11 national guidelines, each with its source
+tabs.3.p1 = Protocols for 11 conditions, including dengue, high blood pressure, diabetes, pneumonia, asthma and TB, are laid out as cards. Each one names the issuing body and the year.
+tabs.3.p2 = You can add AI-made guidelines to your list, but only after a specialist doctor has fully reviewed them.
+tabs.4.name = Prescription
+tabs.4.h = Preview before you print
+tabs.4.p1 = Name, details, history, medicines and advice, neatly on one page or across several pages.
+tabs.4.p2 = Choose black and white for crisp printing on your own pad, or save a PDF to email or share.
+tabs.5.name = Patient history
+tabs.5.h = The patient's past history at your fingertips
+tabs.5.p1 = Long-term conditions and the medicines given at the last visit appear as soon as you select the patient. Copy from a previous prescription in one tap when needed.
+tabs.5.p2 = Keep test results on file so comparing at the next visit is easy.
+tabs.6.name = Desk
+tabs.6.h = DocRx Desk, a separate app for reception
+tabs.6.p1 = Your assistant books patients and checks them in when they arrive at the chamber. When you call the next patient, reception's screen shows it at once. Works on a mobile phone too.
+tabs.7.name = Today's summary
+tabs.7.h = Everything at a glance before the day starts
+tabs.7.p1 = Today's patients, unfinished drafts, follow-ups due and how many prescriptions are left, all on the dashboard.
+
+## Short notes drawn on top of the app screens
+callout.add_one_tap_preset = One tap to add, dose pre-filled
+callout.add_one_tap = One tap to add
+callout.add_to_rx = Add to the prescription in one tap
+callout.add_short = Add in one tap
+callout.copy_last = Copy last visit's medicines in one tap
+callout.copy_short = Copy in one tap
+callout.you_call = You call, reception sees it at once
+callout.you_call_short = You call
+callout.multi_page = Supports multiple pages
+
+## Reception to prescription diagram
+diagram.h2 = Written at reception, ready on your pad
+diagram.lead = Your assistant notes the patient's blood pressure, temperature and weight. When the patient comes in, it is already on your prescription, so nobody types it again.
+diagram.reception = Reception types it
+diagram.doctor = On the doctor's screen
+
+## What is free every month. {launch_months} comes from the prices file.
+allow.h2 = What's free every month
+allow.lead = For now, extra free prescriptions in the first {launch_months} months. No card needed.
+allow.small = Join before the offer ends and enjoy the full {launch_months} months.
+allow.cap = Free prescriptions above, free AI assistance below
+allow.aria = Free prescriptions and AI assistance each month
+allow.launch = Launch offer · first {launch_months} months
+allow.after = After that, every month
+allow.month = Month
+
+## Packages. {rx}, {ai}, {months} come from the prices file.
+ladder.h2 = Need more? Buy a package
+ladder.lead = You can buy inside the app. Buy more, get a bigger discount.
+ladder.cap = The bigger the package, the lower the price per prescription
+ladder.aria = Price per prescription by package
+ladder.off = {pct}% off
+ladder.unit = paise<br>per prescription
+ladder.name_rx = {rx} prescriptions
+ladder.name_rx_ai = {rx} prescriptions and {ai} AI assistance
+ladder.short_rx = {rx} Rx
+ladder.short_rx_ai = {rx} Rx + {ai} AI
+ladder.valid = Valid {months} months
+ladder.valid_ai = <br>AI assistance has no expiry
+ladder.ai_pack = {ai} AI assistance, sold separately.
+ladder.ai_pack_note = Charged, no expiry.
+
+## Cost picker
+picker.h2 = What will it cost in your chamber?
+picker.lead = Select how many patients you see a day and which package you would buy. The daily cost updates instantly.
+picker.patients_aria = Patients per day
+picker.patients_chip = {n} patients
+picker.small = Daily cost = monthly cost ÷ {days} working days. AI assistance charges are not included. There is no VAT: you pay the price you see.
+picker.sum = {pt} patients a day · {rx} prescriptions a month
+picker.package_aria = Package
+picker.no_package = No package
+picker.package_chip = {rx} package
+picker.first = First {months} months
+picker.after = After that
+picker.per_day = Per day
+picker.per_month = Per month
+picker.free = Free {n}
+picker.charged = Charged {n}
+picker.note_base = Calculated at {base} paise per prescription.
+picker.note_package = Calculated at the {rx} package rate ({rate} paise). Package valid {months} months.
+
+## And everything else is free (the carousel). Four cards: title, text and a short tab name each.
+free.h2 = And everything else is free
+free.lead = Beyond the prescription count, none of these cost anything extra.
+free.prev = Previous
+free.next = Next
+free.1.title = Old prescriptions
+free.1.text = All in one place. View, search and print again.
+free.1.short = Old prescriptions
+free.2.title = Medicine list
+free.2.text = Search by brand or generic name, with the company.
+free.2.short = Medicine list
+free.3.title = Clinical calculators
+free.3.text = {calculators} calculators, results instantly.
+free.3.short = Calculators
+free.4.title = Offline mode
+free.4.text = Keep writing even if the internet goes down. Everything saves itself when it is back.
+free.4.short = Offline mode
+
+## Doctors' quotes
+quotes.h2 = What doctors say
+quotes.placeholder = [Quote goes here]
+quotes.placeholder_note = Sample, a doctor friend's quote goes here
+quotes.placeholder_name = Dr. Name
+quotes.placeholder_role = Speciality, place
+quotes.real_name = Dr. Mamun Raihan
+quotes.real_role = Medicine, Mugda Medical College Hospital, Dhaka
+quotes.real_title = “A wonderful app! It has made my work so much easier”
+quotes.real_body = ...Everything in the app is so well organised, and everything is so easy to do, that running my chamber has become really simple...
+
+## Common questions. Add or remove questions by adding or removing numbered pairs (faq.app.7.q and faq.app.7.a). Numbers must run 1, 2, 3 with no gaps.
+faq.h2 = Common questions
+faq.help = Need help? WhatsApp us:
+faq.group_app = About the app
+faq.group_price = About pricing
+faq.app.1.q = Who can see my patients' information?
+faq.app.1.a = Your patients' information stays in your account. When booking, the reception assistant can only see the patient's name, phone number, age and sex.
+faq.app.2.q = Does it work on a phone?
+faq.app.2.a = Yes. It runs in the browser on phones and computers. On a computer you can also install it like an app.
+faq.app.3.q = What happens without internet?
+faq.app.3.a = You can keep working for a set period. When the internet is back, everything saves itself.
+faq.app.4.q = How much is free?
+faq.app.4.a = For the first {launch_months} months: {launch_rx} prescriptions and {launch_ai} AI assistance a month. After that: {after_rx} prescriptions and {after_ai} AI assistance a month. If you need more, buy a package inside the app.
+faq.app.5.q = What does the AI do?
+faq.app.5.a = The AI only helps. The decision is always the doctor's.
+faq.app.6.q = Why is BMDC registration checked?
+faq.app.6.a = DocRx is only for registered doctors, for the safety of patients.
+faq.price.1.q = When does a prescription count?
+faq.price.1.a = Drafts, patient information and viewing old prescriptions are free. A prescription counts once you finalise it.{strip}
+faq.price.2.q = What if I want to change it after finalising?
+faq.price.2.a = A finalised prescription cannot be edited. If you “Revise” it, a new prescription is created, and that counts as 1 as well.
+faq.price.3.q = If I delete it, do I get the count back?
+faq.price.3.a = No. A prescription deleted after finalising still counts.
+faq.price.4.q = What happens when the free allowance runs out?
+faq.price.4.a = You can buy a package inside the app. The bigger the package, the lower the price per prescription.
+faq.price.5.q = Is there a charge for AI assistance?
+faq.price.5.a = Charges apply after each month's free allowance.
+faq.price.6.q = Are there VAT or payment charges?
+faq.price.6.a = No. There is no VAT. You pay the price you see.
+faq.strip_free = Free
+faq.strip_counted = 1 counted
+faq.strip_new = 1 new
+faq.strip_still = still 1
+
+## Closing banner
+closing.h2 = Print your first prescription with DocRx today
+
+## Privacy and Terms pages
+legal.back = Back to the home page
+legal.date = Last updated: 28 November 2026
+legal.draft = Draft. Review before publishing.
+
+## Privacy policy. Write [[like this]] to show a yellow note that must be settled before launch. A line starting with "• " is a bullet. {wa} becomes the WhatsApp number.
+privacy.title = Privacy Policy
+privacy.intro = DocRx is a prescription app for doctors who see patients in their own chambers. This page explains what information DocRx handles, why, and what control you have.
+privacy.1.h = Who runs DocRx
+privacy.1.1 = DocRx is built and run by [[legal name and address to be added]]. For any question about this policy, message us on WhatsApp: {wa}.
+privacy.1.2 = DocRx is meant for doctors. It is not a service for the general public.
+privacy.2.h = What we collect
+privacy.2.1 = • Your doctor account: name, BMDC registration number, phone number or email, and the details you put on your prescription pad (chamber name, address, hours).
+privacy.2.2 = • Patient records you enter: names, ages, phone numbers, complaints, findings, diagnoses, medicines and advice. You enter these as the treating doctor. They belong to you and your patients, not to DocRx.
+privacy.2.3 = • Reception (DocRx Desk): an assistant you add can see only a patient's name, phone number, age and sex, and the vitals they record.
+privacy.2.4 = • Usage: which prescriptions are finalised (to count against your allowance), and basic device and error information so we can fix problems.
+privacy.3.h = How we use it
+privacy.3.1 = • To run the app and keep your records available to you.
+privacy.3.2 = • To check your BMDC registration before giving access.
+privacy.3.3 = • To count prescriptions and handle package purchases.
+privacy.3.4 = • To find and fix faults, and to improve the app.
+privacy.3.5 = • To contact you about your account.
+privacy.3.6 = We do not sell your data or your patients' data, and we do not show advertisements.
+privacy.4.h = AI features
+privacy.4.1 = The diagnosis helper and AI-fetched guidelines use outside AI models. Patient names, phone numbers and other identifying details are not sent to them. Only the clinical details needed for the question, such as symptoms and test findings, are used.
+privacy.4.2 = AI suggestions become part of your guidelines only after a doctor's review. AI can be wrong, and the decision is always yours.
+privacy.5.h = Where your data is kept
+privacy.5.1 = Your data is stored on Google Firebase servers in the Asia South region. For offline mode, recent data is also kept on your own device for up to 14 days, so please keep your device locked.
+privacy.6.h = Who can see it
+privacy.6.1 = • You.
+privacy.6.2 = • Reception assistants you add, within the limits above.
+privacy.6.3 = • DocRx staff, only when needed to verify registration or fix a problem, never to browse.
+privacy.6.4 = • The services that run the app (hosting, database, AI models), under their own terms.
+privacy.6.5 = • Authorities, where the law requires it.
+privacy.7.h = Security
+privacy.7.1 = Each doctor can see only their own data, and connections are encrypted. No online service can promise perfect security, so please use a strong password and do not share your login.
+privacy.8.h = Your choices
+privacy.8.1 = You can ask us to show, correct, export or delete your account data at any time. Patients who want their records changed or removed should ask their doctor, because the doctor holds the record. Deleted data is removed after [[retention period to be decided]], except billing records we must keep.
+privacy.9.h = Changes to this policy
+privacy.9.1 = When this page changes we update the date above, and tell you in the app if the change matters.
+privacy.10.h = Contact
+privacy.10.1 = WhatsApp: {wa}
+
+## Terms of use. Same rules as the privacy policy above.
+terms.title = Terms of Use
+terms.intro = These are the rules for using DocRx. By requesting access and using the app, you agree to them.
+terms.1.h = Who can use DocRx
+terms.1.1 = DocRx is for doctors registered with the BMDC. We check your registration before giving access, and may ask for it again later.
+terms.2.h = Your account
+terms.2.1 = • Give accurate details and keep them up to date.
+terms.2.2 = • Keep your login private. You are responsible for what is done under your account.
+terms.2.3 = • Reception assistants you add work under your responsibility.
+terms.3.h = Clinical responsibility
+terms.3.1 = DocRx helps you write and print prescriptions. It does not practise medicine. You alone are responsible for every diagnosis, prescription and piece of advice.
+terms.3.2 = Medicine lists, guidelines, calculators and AI suggestions are aids. Check them before you rely on them. AI can be wrong. In an emergency, do not wait for or rely on the app.
+terms.4.h = Patient information
+terms.4.1 = You are responsible for having your patients' permission to record their information, and for using it lawfully. See the Privacy Policy for how DocRx handles it.
+terms.5.h = Free allowance, packages and payments
+terms.5.1 = • A prescription counts once when you finalise it.
+terms.5.2 = • If you revise a finalised prescription, a new prescription is created and it counts once as well.
+terms.5.3 = • Deleting a prescription after finalising does not give the count back.
+terms.5.4 = • Packages are bought inside the app. Prices and free allowances can change. We will tell you in the app first, and packages you have already bought are not affected.
+terms.5.5 = • There is no VAT. You pay the price you see. Refunds: [[to be decided]].
+terms.6.h = Do not copy DocRx
+terms.6.1 = DocRx's design, screens, layout, wording, medicine and guideline collections, and code are protected. You may not:
+terms.6.2 = • copy, scrape or bulk-download them;
+terms.6.3 = • reverse engineer the app or try to extract its code;
+terms.6.4 = • build a competing or look-alike product using DocRx's screens, design or content;
+terms.6.5 = • share screenshots or recordings of the app to help someone else do so;
+terms.6.6 = • resell, rent or share your access.
+terms.6.7 = Screenshots for your own records, and prescriptions you print for your patients, are fine.
+terms.7.h = Your data and ours
+terms.7.1 = You keep ownership of your patient records and prescriptions. You allow DocRx to store and process them only to run the service for you. DocRx keeps ownership of the app and its content.
+terms.8.h = Availability
+terms.8.1 = We work to keep DocRx running, but we cannot promise it will always be available. Offline mode helps during short interruptions.
+terms.9.h = Suspending or ending access
+terms.9.1 = We may suspend or end access if your registration lapses, if these terms are broken, or to protect patients or the service. You may stop using DocRx at any time and ask for your data.
+terms.10.h = Liability
+terms.10.1 = As far as the law allows, DocRx is provided as it is, and we are not liable for losses from clinical decisions or from interruptions to the service. Nothing here limits any liability that the law does not allow to be limited. [[lawyer to review this section]]
+terms.11.h = Changes to these terms
+terms.11.1 = If these terms change, we update the date above and tell you in the app. Continuing to use DocRx after that means you accept the change.
+terms.12.h = Governing law
+terms.12.1 = These terms are governed by the laws of Bangladesh. [[court or jurisdiction to be confirmed]]
+terms.13.h = Contact
+terms.13.1 = WhatsApp: {wa}

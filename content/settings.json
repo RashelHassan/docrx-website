@@ -1,0 +1,52 @@
+{
+ "_note": "Links, contact, numbers and prices. Words are in content/bn.txt and content/en.txt. Keep valid JSON (quotes and commas).",
+ "appUrl": "https://docrx.razukhas.workers.dev/",
+ "deskUrl": "https://docrx-desk.vercel.app/",
+ "whatsapp": "01975642257",
+ "whatsappIntl": "8801975642257",
+ "siteUrl": "",
+ "ogImage": "",
+ "calculators": 19,
+ "pricing": {
+  "workDays": 26,
+  "perRxPaisa": 50,
+  "launch": {
+   "months": 4,
+   "freeRx": 500,
+   "freeAi": 15
+  },
+  "after": {
+   "freeRx": 200,
+   "freeAi": 10
+  },
+  "packages": [
+   {
+    "rx": 500,
+    "price": 250,
+    "ratePaisa": 50,
+    "offPct": 0,
+    "months": 6
+   },
+   {
+    "rx": 1000,
+    "price": 475,
+    "ratePaisa": 47.5,
+    "offPct": 5,
+    "months": 6,
+    "picker": true
+   },
+   {
+    "rx": 4000,
+    "ai": 150,
+    "price": 2150,
+    "ratePaisa": 42.5,
+    "offPct": 15,
+    "months": 12,
+    "picker": true
+   }
+  ],
+  "aiPackNote": {
+   "ai": 50
+  }
+ }
+}
