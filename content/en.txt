@@ -25,8 +25,9 @@ footer.tagline = For doctors in Bangladesh.
 ## Top of the page
 hero.h1 = Write prescriptions fast. Print them on your own pad.
 hero.sub = A prescription app built for doctors. Print prescriptions on your own pad or letterhead.
+hero.free = Free to start: {lrx} prescriptions a month for your first {lmo} months, then {arx} a month, free for good.
 hero.price_big = 50 paise
-hero.price_unit = per prescription. Bigger packages get bigger discounts.
+hero.price_unit = per prescription beyond that. Bigger packages get bigger discounts.
 hero.price_note = Everything else is free. AI assistance is charged.
 hero.see_prices = Prices and rules ↓
 hero.access_note = Access is given only after your BMDC registration is checked.

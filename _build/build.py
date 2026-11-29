@@ -97,7 +97,7 @@ def build(LG):
     hero=f'''<section class="hero" id="top" aria-labelledby="h1">
 <div class="h-l"><h1 id="h1">{t('hero.h1')}</h1>
 <p class="sub">{t('hero.sub')}</p>
-<div class="pcard"><div class="r1"><span class="big">{t('hero.price_big')}</span><b>{t('hero.price_unit')}</b></div><p class="r2">{t('hero.price_note')}</p></div>
+<div class="pcard"><p class="r0">{t('hero.free',lrx=nf(P['launch']['freeRx']),lmo=nf(P['launch']['months']),arx=nf(P['after']['freeRx']))}</p><div class="r1"><span class="big">{t('hero.price_big')}</span><b>{t('hero.price_unit')}</b></div><p class="r2">{t('hero.price_note')}</p></div>
 <div class="acts"><a class="btn" href="{APP}">{t('cta.request')}</a><a class="link" href="#price">{t('hero.see_prices')}</a></div>
 <p class="note">{t('hero.access_note')}</p>
 <ul class="facts" aria-label="{q(t('hero.facts_label'))}">
