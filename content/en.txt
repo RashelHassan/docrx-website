@@ -101,7 +101,7 @@ allow.month = Month
 
 ## Packages. {rx}, {ai}, {months} come from the prices file.
 ladder.h2 = Need more? Buy a package
-ladder.lead = You can buy inside the app. Buy more, get a bigger discount.
+ladder.lead = You can buy inside the app. Buy more, get a bigger discount. Choose Pay as you go or any package, whichever you need.
 ladder.cap = The bigger the package, the lower the price per prescription
 ladder.aria = Price per prescription by package
 ladder.off = {pct}% off
@@ -180,6 +180,14 @@ faq.app.5.q = What does the AI do?
 faq.app.5.a = The AI only helps. The decision is always the doctor's.
 faq.app.6.q = Why is BMDC registration checked?
 faq.app.6.a = DocRx is only for registered doctors, for the safety of patients.
+faq.app.7.q = Can I print on my own pad?
+faq.app.7.a = Yes. Switch on pad mode and the prescription prints without the header, so it fits your own pre-printed pad.
+faq.app.8.q = Can my assistant use it?
+faq.app.8.a = Yes, through DocRx Desk, a separate app for reception. Your assistant books appointments, checks patients in and records vitals. When you call the next patient, reception sees it at once.
+faq.app.9.q = I practise in more than one chamber. Can I manage them?
+faq.app.9.a = Yes. You can maintain more than one chamber and shift, and Desk schedules patients shift by shift.
+faq.app.10.q = Does it check for medicine allergies?
+faq.app.10.a = Yes. DocRx checks the medicines you add against the patient's recorded medicine allergies and warns you. The decision is always yours.
 faq.price.1.q = When does a prescription count?
 faq.price.1.a = Drafts, patient information and viewing old prescriptions are free. A prescription counts once you finalise it.{strip}
 faq.price.2.q = What if I want to change it after finalising?
