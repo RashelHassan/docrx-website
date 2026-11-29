@@ -314,3 +314,14 @@ footer.ft a{gap:.4em}
 .ld .bx .sh{display:none}.ld .bx .pp{display:block;margin-top:6px;font-size:1.2em;font-weight:700}
 @media (max-width:480px){.ld .bx .fl{display:none}.ld .bx .sh{display:inline}}
 @media (max-width:420px){.ld .bx{font-size:13px;padding:10px 6px 0}html[lang=en] .ld .pr .u{font-size:12px}html[lang=en] .ld .vl div{font-size:11.5px}}
+
+/* quotes: arrows appear when the row scrolls */
+.qctl{display:none;align-items:center;gap:14px}
+.qs-on .qctl{display:flex}
+.fc-btn[disabled]{opacity:.35;cursor:default}
+.fc-btn[disabled]:hover{background:transparent}.fc-btn.nx[disabled]:hover{background:var(--paper)}
+@media (max-width:699px){.qs-on .qctl .fc-btn{width:48px;height:48px}}
+.qs:focus-visible{outline:3px solid var(--ground);outline-offset:4px;border-radius:12px}
+/* footer: every item on one centre line */
+footer.ft ul{align-items:center}
+footer.ft li{display:flex;align-items:center;min-height:44px}

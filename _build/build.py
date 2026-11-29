@@ -213,8 +213,11 @@ def build(LG):
         ini=re.sub(r'^(ডা\.|Dr\.)\s*','',name)[:1]
         return f'<li class="qc"><div>{b}</div><div class="by"><span class="av" aria-hidden="true">{ini}</span><div><b>{name}</b><span>{role}</span></div></div></li>'
     pn,pr=t('quotes.placeholder_name'),t('quotes.placeholder_role')
-    quotes=(f'<section class="band dk" style="padding-bottom:clamp(48px,6vw,96px)" aria-labelledby="qh"><div class="in"><h2 class="h2" id="qh">{t("quotes.h2")}</h2>'
-      '<ul class="qs">'+qcard(pn,pr)+qcard(t('quotes.real_name'),t('quotes.real_role'),True)+qcard(pn,pr)+qcard(pn,pr)+'</ul></div></section>')
+    qarr=lambda d:f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
+    qctl=(f'<div class="qctl"><button type="button" class="fc-btn pv" data-qs="pv" aria-label="{q(t("free.prev"))}">{qarr("M19 12H5M12 5l-7 7 7 7")}</button>'
+          f'<button type="button" class="fc-btn nx" data-qs="nx" aria-label="{q(t("free.next"))}">{qarr("M5 12h14M12 5l7 7-7 7")}</button></div>')
+    quotes=(f'<section class="band dk" id="quotes" style="padding-bottom:clamp(48px,6vw,96px)" aria-labelledby="qh"><div class="in"><div class="fc-head"><h2 class="h2" id="qh">{t("quotes.h2")}</h2>{qctl}</div>'
+      f'<ul class="qs" tabindex="0" role="region" aria-labelledby="qh">'+qcard(pn,pr)+qcard(t('quotes.real_name'),t('quotes.real_role'),True)+qcard(pn,pr)+qcard(pn,pr)+'</ul></div></section>')
 
     # ---------- faq ----------
     arrow=f'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2A4942" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'

@@ -92,4 +92,16 @@ if("IntersectionObserver" in window){
   })},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
   $$(".rv,.bars-pre").forEach(function(el){io.observe(el)});
 }
+
+/* 6. quotes row: arrows when it overflows, one card per click */
+$$("#quotes").forEach(function(sec){
+  var row=$(".qs",sec),pv=$("[data-qs=pv]",sec),nx=$("[data-qs=nx]",sec);
+  function upd(){
+    var over=row.scrollWidth>row.clientWidth+4;sec.classList.toggle("qs-on",over);
+    pv.disabled=row.scrollLeft<=4;nx.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;
+  }
+  function step(d){var c=$(".qc",row),w=c.getBoundingClientRect().width+16;row.scrollBy({left:d*w,behavior:reduce?"auto":"smooth"})}
+  pv.addEventListener("click",function(){step(-1)});nx.addEventListener("click",function(){step(1)});
+  row.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+});
 })();
