@@ -178,7 +178,7 @@ button.pill[aria-checked="true"] .trk i{transform:translateX(18px);background:va
 .two{display:grid;gap:36px;align-items:center}
 @media (min-width:1000px){.two{grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:72px}.two.rev{grid-template-columns:minmax(0,1fr) minmax(0,440px)}.two.rev>:first-child{order:2}}
 .pc{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(18px,3vw,30px) clamp(16px,3vw,34px) clamp(20px,3vw,28px)}
-.pc .cap{font-size:15px;color:var(--muted);margin-bottom:14px}
+.pc .cap{font-size:clamp(15px,.4vw + 13px,17px);color:var(--muted);margin-bottom:14px}
 .al{--hmax:190px}
 @media (min-width:700px){.al{--hmax:250px}}
 .al .brk{display:flex;margin-bottom:22px}
@@ -186,25 +186,15 @@ button.pill[aria-checked="true"] .trk i{transform:translateX(18px);background:va
 .al .cols{display:flex;align-items:flex-end;height:calc(var(--hmax) + 44px);border-bottom:2px solid var(--green)}
 .al .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .al .col .v{font-family:var(--disp);font-weight:700;font-size:clamp(20px,1vw + 12px,28px);margin-bottom:8px;color:var(--green)}
-.al .col .b{width:76%;height:calc(var(--v)/500*var(--hmax));background:var(--green);border-radius:8px 8px 0 0}
+.al .col .b{width:58%;height:calc(var(--v)/500*var(--hmax));background:var(--green);border-radius:3px 3px 0 0}
 .al .col.lo .v{color:var(--muted)}.al .col.lo .b{background:#7FAE9D}
 .al .mo,.al .ai{display:flex}
-.al .mo div{flex:1;text-align:center;font-size:clamp(13px,.4vw + 11px,15px);color:var(--muted);padding-top:10px}
+.al .mo div{flex:1;text-align:center;font-size:clamp(14px,.4vw + 12px,16px);color:var(--muted);padding-top:10px}
 .al .ai{margin-top:12px}
 .al .ai div{flex:1;display:flex;justify-content:center}
-.aip{display:inline-flex;align-items:center;gap:4px;font-size:clamp(13px,.4vw + 11px,15px);font-weight:600;color:var(--terra);background:#F3E3B5;border-radius:999px;padding:2px 8px}
+.aip{display:inline-flex;align-items:center;gap:5px;font-size:clamp(14px,.4vw + 12px,16px);font-weight:600;color:var(--ink)}
 .ld{--k:3.6}
 @media (min-width:700px){.ld{--k:4.6}}
-.ld .cols{display:flex;align-items:flex-end;gap:clamp(12px,2vw,22px);border-bottom:2px solid var(--green)}
-.ld .col{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end}
-.ld .off{align-self:flex-start;display:inline-block;background:#CFE5D2;color:var(--green);font-weight:600;font-size:clamp(13px,.4vw + 11px,15px);border-radius:999px;padding:2px 10px;margin-bottom:8px}
-.ld .off.no{visibility:hidden}
-.ld .pr{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-.ld .pr .n{font-family:var(--disp);font-weight:700;font-size:clamp(26px,1.6vw + 14px,38px);line-height:1.1;color:var(--green)}
-.ld .pr .u{font-size:clamp(13px,.4vw + 11px,16px);line-height:1.35;color:var(--muted)}
-.ld .bx{height:calc(var(--r)*var(--k)*1px);background:var(--bc);border-radius:10px 10px 0 0;padding:12px 10px 0;font-size:clamp(13px,.4vw + 11px,16px);line-height:1.4;font-weight:600;color:var(--fc)}
-.ld .vl{display:flex;gap:clamp(12px,2vw,22px)}
-.ld .vl div{flex:1;min-width:0;font-size:clamp(12px,.3vw + 11px,14px);line-height:1.4;color:var(--muted);padding-top:8px}
 .ld .ex{margin-top:18px;background:var(--surf);border-radius:10px;padding:12px 16px;display:flex;align-items:center;gap:10px;font-size:clamp(15px,.4vw + 13px,17px);line-height:1.5}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{min-height:48px;padding:0 18px;border-radius:999px;border:1px solid rgba(13,43,37,.28);background:var(--paper);color:var(--ink);font-size:clamp(14px,.4vw + 12px,17px);font-weight:600;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),transform .16s var(--ease)}
@@ -318,8 +308,10 @@ footer.ft a:hover{text-decoration:underline}
 details.ac[open] .ans{animation:rise .3s var(--ease)}
 .rv{transition:opacity .55s var(--ease),translate .55s var(--ease);transition-delay:var(--d,0s)}
 .rv.pre{opacity:0;translate:0 18px}
-.al .col .b,.ld .bx{transition:clip-path .75s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
-.bars-pre .col .b,.bars-pre .bx{clip-path:inset(100% 0 0 0)}
+.al .col .b{transition:clip-path .75s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.ld .rb{transform-origin:left;transition:transform .7s var(--ease);transition-delay:calc(var(--i,0) * 90ms)}
+.bars-pre .col .b{clip-path:inset(100% 0 0 0)}
+.bars-pre .ld .rb,.ld.bars-pre .rb{transform:scaleX(0)}
 .pk .meter i{transition:width .45s var(--ease)}
 .btn,.fc-btn,.chips button,.sc .tl label{transition-property:background-color,border-color,color,scale,transform;transition-duration:.2s,.2s,.2s,.14s,.16s;transition-timing-function:var(--ease)}
 .btn:active,.fc-btn:active,.chips button:active,.sc .tl label:active{scale:.97}
@@ -327,8 +319,9 @@ details.ac[open] .ans{animation:rise .3s var(--ease)}
  html{scroll-behavior:auto}.caret{animation:none}
  .h-l>*,.sc .pan .pn,details.ac[open] .ans,.fit .a.a{animation-name:fadein}
  .rv.pre{translate:none}
- .bars-pre .col .b,.bars-pre .bx{clip-path:none;opacity:0}
- .al .col .b,.ld .bx{transition:opacity .4s var(--ease)}
+ .bars-pre .col .b{clip-path:none;opacity:0}
+ .ld.bars-pre .rb{transform:none;opacity:0}
+ .al .col .b,.ld .rb{transition:opacity .4s var(--ease)}
  .fc.js .fc-c{transition:opacity .25s var(--ease)}
  .btn:active,.fc-btn:active,.chips button:active,.sc .tl label:active{scale:1}
 }
@@ -363,9 +356,6 @@ html[lang=en] .qc q{line-height:1.4}
 .legal li::marker{color:var(--terra)}
 .legal a{text-underline-offset:3px}
 footer.ft a{gap:.4em}
-.ld .bx .sh{display:none}.ld .bx .pp{display:block;margin-top:6px;font-size:1.2em;font-weight:700}
-@media (max-width:480px){.ld .bx .fl{display:none}.ld .bx .sh{display:inline}}
-@media (max-width:420px){.ld .bx{font-size:13px;padding:10px 6px 0}html[lang=en] .ld .pr .u{font-size:12px}html[lang=en] .ld .vl div{font-size:11.5px}}
 
 /* quotes: arrows appear when the row scrolls */
 .qctl{display:none;align-items:center;gap:14px}
@@ -393,6 +383,21 @@ footer.ft li{display:flex;align-items:center;min-height:44px}
 
 /* hero: the free offer leads the price card */
 .pcard .r0{font-weight:600;font-size:clamp(17px,.5vw + 14px,21px);line-height:1.5;color:var(--green);padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+
+/* packages: ruled rows (name | rate + thin bar | price) */
+.ld .rl{list-style:none;margin:0;padding:0;border-top:2px solid var(--green)}
+.ld .rr{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.2fr) auto;align-items:center;gap:10px clamp(14px,2.4vw,28px);padding:18px 0;border-bottom:1px solid var(--line)}
+.ld .rn b{display:block;font-weight:600;font-size:clamp(16px,.5vw + 14px,19px);line-height:1.4;color:var(--ink)}
+.ld .rv{display:block;margin-top:4px;font-size:clamp(14px,.3vw + 12px,15px);line-height:1.45;color:var(--muted)}
+.ld .rp{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
+.ld .rp .n{font-family:var(--disp);font-weight:700;font-size:clamp(24px,1.2vw + 15px,32px);line-height:1.15;color:var(--green)}
+.ld .rp .u{font-size:clamp(14px,.3vw + 12px,15px);color:var(--muted)}
+.ld .rp .off{margin-left:auto;font-weight:600;font-size:clamp(14px,.3vw + 12px,15px);color:var(--green)}
+.ld .rbt{height:6px;margin-top:8px;background:var(--line);border-radius:3px;overflow:hidden}
+.ld .rb{height:100%;width:var(--w);background:var(--green);border-radius:3px}
+.ld .rm{font-family:var(--disp);font-weight:700;font-size:clamp(24px,1.2vw + 15px,34px);line-height:1.15;color:var(--green);text-align:right;min-width:3.4em}
+@media (max-width:640px){.ld .rr{grid-template-columns:minmax(0,1fr) auto}.ld .rt{grid-column:1/-1;order:3}}
+html[lang=en] .ld .rp .n,html[lang=en] .ld .rm{letter-spacing:-.01em}
 .fc-stage{touch-action:pan-y}
 
 #tb0:checked~.pan .pn0{display:block}#tb0:checked~.tl label:nth-child(1){background:#0E4138;color:#E4EBE8;border-color:#0E4138}#tb0:focus-visible~.tl label:nth-child(1){outline:3px solid #0E4138;outline-offset:3px}.sc .pan .pn0{background:#D3DFDB}#tb1:checked~.pan .pn1{display:block}#tb1:checked~.tl label:nth-child(2){background:#0E4138;color:#E4EBE8;border-color:#0E4138}#tb1:focus-visible~.tl label:nth-child(2){outline:3px solid #0E4138;outline-offset:3px}.sc .pan .pn1{background:#F4E4D8}#tb2:checked~.pan .pn2{display:block}#tb2:checked~.tl label:nth-child(3){background:#0E4138;color:#E4EBE8;border-color:#0E4138}#tb2:focus-visible~.tl label:nth-child(3){outline:3px solid #0E4138;outline-offset:3px}.sc .pan .pn2{background:#DEE6F3}#tb3:checked~.pan .pn3{display:block}#tb3:checked~.tl label:nth-child(4){background:#0E4138;color:#E4EBE8;border-color:#0E4138}#tb3:focus-visible~.tl label:nth-child(4){outline:3px solid #0E4138;outline-offset:3px}.sc .pan .pn3{background:#F1EAD8}#tb4:checked~.pan .pn4{display:block}#tb4:checked~.tl label:nth-child(5){background:#0E4138;color:#E4EBE8;border-color:#0E4138}#tb4:focus-visible~.tl label:nth-child(5){outline:3px solid #0E4138;outline-offset:3px}.sc .pan .pn4{background:#DCEBE3}#tb5:checked~.pan .pn5{display:block}#tb5:checked~.tl label:nth-child(6){background:#0E4138;color:#E4EBE8;border-color:#0E4138}#tb5:focus-visible~.tl label:nth-child(6){outline:3px solid #0E4138;outline-offset:3px}.sc .pan .pn5{background:#D8E6E8}#tb6:checked~.pan .pn6{display:block}#tb6:checked~.tl label:nth-child(7){background:#0E4138;color:#E4EBE8;border-color:#0E4138}#tb6:focus-visible~.tl label:nth-child(7){outline:3px solid #0E4138;outline-offset:3px}.sc .pan .pn6{background:#E4E9D8}@media (min-width:1100px){#tb0:checked~.pan .pn0{display:grid}#tb1:checked~.pan .pn1{display:grid}#tb2:checked~.pan .pn2{display:grid}#tb3:checked~.pan .pn3{display:grid}#tb4:checked~.pan .pn4{display:grid}#tb5:checked~.pan .pn5{display:grid}#tb6:checked~.pan .pn6{display:grid}}</style></head><body>
@@ -424,7 +429,7 @@ footer.ft li{display:flex;align-items:center;min-height:44px}
 <div class="cols"><div class="col"><div class="v">500</div><div class="b" style="--v:500"></div></div><div class="col"><div class="v">500</div><div class="b" style="--v:500"></div></div><div class="col"><div class="v">500</div><div class="b" style="--v:500"></div></div><div class="col"><div class="v">500</div><div class="b" style="--v:500"></div></div><div class="col lo"><div class="v">200</div><div class="b" style="--v:200"></div></div><div class="col lo"><div class="v">200</div><div class="b" style="--v:200"></div></div></div><div class="mo"><div>Month <span class="num">1</span></div><div>Month <span class="num">2</span></div><div>Month <span class="num">3</span></div><div>Month <span class="num">4</span></div><div>Month <span class="num">5</span></div><div>Month <span class="num">6</span></div></div><div class="ai"><div><span class="aip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A3F1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span class="num">15</span></span></div><div><span class="aip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A3F1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span class="num">15</span></span></div><div><span class="aip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A3F1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span class="num">15</span></span></div><div><span class="aip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A3F1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span class="num">15</span></span></div><div><span class="aip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A3F1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span class="num">10</span></span></div><div><span class="aip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A3F1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span class="num">10</span></span></div></div></div></div></section><section class="band" style="background:var(--sand)" aria-labelledby="ph2"><div class="in two rev"><div><h2 class="h2" id="ph2">Need more? Buy a package</h2>
 <p class="lead" style="margin-top:14px">You can buy inside the app. Buy more, get a bigger discount. Choose Pay as you go or any package, whichever you need.</p></div>
 <div class="pc ld" role="group" aria-label="Price per prescription by package"><p class="cap">The bigger the package, the lower the price per prescription</p>
-<div class="cols"><div class="col"><span class="off no">&nbsp;</span><div class="pr"><span class="n">50</span><span class="u">paise<br>per prescription</span></div><div class="bx" style="--r:50;--bc:#0E4138;--fc:#E4EBE8"><span class="fl">500 prescriptions</span><span class="sh">500 Rx</span><b class="pp">৳250</b></div></div><div class="col"><span class="off">5% off</span><div class="pr"><span class="n">47.5</span><span class="u">paise<br>per prescription</span></div><div class="bx" style="--r:47.5;--bc:#7FAE9D;--fc:#0E4138"><span class="fl">1,000 prescriptions</span><span class="sh">1,000 Rx</span><b class="pp">৳475</b></div></div><div class="col"><span class="off">15% off</span><div class="pr"><span class="n">42.5</span><span class="u">paise<br>per prescription</span></div><div class="bx" style="--r:42.5;--bc:#0E4138;--fc:#E4EBE8"><span class="fl">4,000 prescriptions and 150 AI assistance</span><span class="sh">4,000 Rx + 150 AI</span><b class="pp">৳2,150</b></div></div></div><div class="vl"><div>Valid <span class="num">6</span> months</div><div>Valid <span class="num">6</span> months</div><div>Valid <span class="num">12</span> months<br>AI assistance has no expiry</div></div>
+<ol class="rl"><li class="rr"><div class="rn"><b>500 prescriptions</b><span class="rv">Valid <span class="num">6</span> months</span></div><div class="rt"><div class="rp"><b class="n">50</b><span class="u">paise per prescription</span></div><div class="rbt"><div class="rb" style="--w:100.0%"></div></div></div><div class="rm">৳250</div></li><li class="rr"><div class="rn"><b>1,000 prescriptions</b><span class="rv">Valid <span class="num">6</span> months</span></div><div class="rt"><div class="rp"><b class="n">47.5</b><span class="u">paise per prescription</span><span class="off">5% off</span></div><div class="rbt"><div class="rb" style="--w:95.0%"></div></div></div><div class="rm">৳475</div></li><li class="rr"><div class="rn"><b>4,000 prescriptions and 150 AI assistance</b><span class="rv">Valid <span class="num">12</span> months<br>AI assistance has no expiry</span></div><div class="rt"><div class="rp"><b class="n">42.5</b><span class="u">paise per prescription</span><span class="off">15% off</span></div><div class="rbt"><div class="rb" style="--w:85.0%"></div></div></div><div class="rm">৳2,150</div></li></ol>
 <div class="ex"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A3F1B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg><span><b style="font-weight:600">50 AI assistance, sold separately.</b> Charged, no expiry.</span></div></div></div></section><section class="band" style="background:var(--ground)" aria-labelledby="ph3"><div class="in two"><div><h2 class="h2" id="ph3">What will it cost in your chamber?</h2>
 <p class="lead" style="margin-top:14px">Select how many patients you see a day and which package you would buy. The daily cost updates instantly.</p>
 <div class="chips sq" role="group" aria-label="Patients per day" style="margin-top:24px"><button type="button" data-pt="20">20 patients</button><button type="button" data-pt="40">40 patients</button><button type="button" data-pt="70">70 patients</button></div>
@@ -529,7 +534,7 @@ if("IntersectionObserver" in window){
     el.style.setProperty("--d",Math.min(n,4)*60+"ms");el.classList.add("rv","pre");
   });
   $$(".pc.al,.pc.ld").forEach(function(el){
-    $$(".col",el).forEach(function(c,i){c.style.setProperty("--i",i)});
+    $$(".col,.rr",el).forEach(function(c,i){c.style.setProperty("--i",i)});
     if(hidden(el))el.classList.add("bars-pre");
   });
   var io=new IntersectionObserver(function(es){es.forEach(function(e){

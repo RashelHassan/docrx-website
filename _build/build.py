@@ -154,21 +154,21 @@ def build(LG):
 
     pk=P['packages']
     money=lambda x:'৳'+nf(int(x) if float(x).is_integer() else x)
-    lcols='';lvals=''
+    rows=''
     for i,p in enumerate(pk):
-        bc,fc=(('#0E4138','#E4EBE8') if i!=1 else ('#7FAE9D','#0E4138'))
-        off=f'<span class="off">{t("ladder.off",pct=nf(p["offPct"]))}</span>' if p['offPct'] else '<span class="off no">&nbsp;</span>'
-        if p.get('ai'): full=t('ladder.name_rx_ai',rx=nf(p['rx']),ai=nf(p['ai'])); short=t('ladder.short_rx_ai',rx=nf(p['rx']),ai=nf(p['ai']))
-        else: full=t('ladder.name_rx',rx=nf(p['rx'])); short=t('ladder.short_rx',rx=nf(p['rx']))
-        lcols+=(f'<div class="col">{off}<div class="pr"><span class="n">{nf(p["ratePaisa"])}</span><span class="u">{t("ladder.unit")}</span></div>'
-                f'<div class="bx" style="--r:{p["ratePaisa"]};--bc:{bc};--fc:{fc}"><span class="fl">{full}</span><span class="sh">{short}</span><b class="pp">{money(p["price"])}</b></div></div>')
+        off=f'<span class="off">{t("ladder.off",pct=nf(p["offPct"]))}</span>' if p['offPct'] else ''
+        if p.get('ai'): full=t('ladder.name_rx_ai',rx=nf(p['rx']),ai=nf(p['ai']))
+        else: full=t('ladder.name_rx',rx=nf(p['rx']))
         note=t('ladder.valid_ai') if p.get('ai') else ''
-        lvals+=f'<div>{t("ladder.valid",months=N(nf(p["months"])))}{note}</div>'
+        w=round(p['ratePaisa']/base*100,1)
+        rows+=(f'<li class="rr"><div class="rn"><b>{full}</b><span class="rv">{t("ladder.valid",months=N(nf(p["months"])))}{note}</span></div>'
+               f'<div class="rt"><div class="rp"><b class="n">{nf(p["ratePaisa"])}</b><span class="u">{t("ladder.unit").replace("<br>"," ")}</span>{off}</div><div class="rbt"><div class="rb" style="--w:{w}%"></div></div></div>'
+               f'<div class="rm">{money(p["price"])}</div></li>')
     ap=nf(P['aiPackNote']['ai'])
     ladder=f'''<section class="band" style="background:var(--sand)" aria-labelledby="ph2"><div class="in two rev"><div><h2 class="h2" id="ph2">{t('ladder.h2')}</h2>
 <p class="lead" style="margin-top:14px">{t('ladder.lead')}</p></div>
 <div class="pc ld" role="group" aria-label="{q(t('ladder.aria'))}"><p class="cap">{t('ladder.cap')}</p>
-<div class="cols">{lcols}</div><div class="vl">{lvals}</div>
+<ol class="rl">{rows}</ol>
 <div class="ex">{ico_ai}<span><b style="font-weight:600">{t('ladder.ai_pack',ai=ap)}</b> {t('ladder.ai_pack_note')}</span></div></div></div></section>'''
 
     pick=[p for p in pk if p.get('picker')]

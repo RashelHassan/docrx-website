@@ -84,7 +84,7 @@ if("IntersectionObserver" in window){
     el.style.setProperty("--d",Math.min(n,4)*60+"ms");el.classList.add("rv","pre");
   });
   $$(".pc.al,.pc.ld").forEach(function(el){
-    $$(".col",el).forEach(function(c,i){c.style.setProperty("--i",i)});
+    $$(".col,.rr",el).forEach(function(c,i){c.style.setProperty("--i",i)});
     if(hidden(el))el.classList.add("bars-pre");
   });
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
