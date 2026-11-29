@@ -207,6 +207,21 @@ faq.strip_new = 1 new
 faq.strip_still = still 1
 
 ## Closing banner
+# What happens after you tap Request access
+steps.h2 = From request to your first prescription
+steps.1.t = Request access
+steps.1.d = Tap the button and fill in your details.
+steps.2.t = We confirm your registration
+steps.2.d = Only registered doctors get in, so we check your BMDC registration first.
+steps.3.t = Start writing
+steps.3.d = Your free prescriptions are ready. Set up your pad, add your chamber and print your first prescription.
+steps.help = Any question before you start? Message us on WhatsApp:
+
+# Page not found (404)
+nf.h = Page not found
+nf.p = This page does not exist or has moved.
+nf.home = Go to the home page
+
 closing.h2 = Print your first prescription with DocRx today
 
 ## Privacy and Terms pages

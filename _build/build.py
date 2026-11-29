@@ -232,22 +232,30 @@ def build(LG):
 <p style="margin-top:20px;font-size:18px;line-height:1.7">{t('faq.help')} <a href="https://wa.me/{C['whatsappIntl']}" class="num" style="white-space:nowrap">{wa}</a></p></div>
 <div><div class="grp"><h3 class="g">{t('faq.group_app')}</h3>{acc('faq.app',True)}</div><div class="grp"><h3 class="g">{t('faq.group_price')}</h3>{acc('faq.price')}</div></div></div></section>'''
 
+    stp=''.join(f'<li><span class="sn disp">{N(bn(i)) if B else i}</span><div><b>{t(f"steps.{i}.t")}</b><p>{t(f"steps.{i}.d")}</p></div></li>' for i in (1,2,3))
+    steps=(f'<section class="band" style="background:var(--paper)" aria-labelledby="sth"><div class="in"><h2 class="h2" id="sth">{t("steps.h2")}</h2>'
+           f'<ol class="stp">{stp}</ol><p class="stq"><a href="https://wa.me/{C["whatsappIntl"]}">{t("steps.help")} <span class="num">{C["whatsapp"]}</span></a></p></div></section>')
     closing=f'''<section class="cta-band" aria-labelledby="ch"><div class="in"><h2 id="ch">{t('closing.h2')}</h2><a class="btn" href="{APP}">{t('cta.request')}</a></div></section>'''
 
     FONTS=('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700&family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap' if B else
            'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Plus+Jakarta+Sans:wght@400..700&family=Inter:wght@400;500;600&family=Lora:wght@600;700&family=Hind+Siliguri:wght@400;500&display=swap')
     DIGITS='https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF%2C.%25%2B%E0%A7%B3&display=swap'
     fav='data:image/svg+xml;base64,'+rd('docrx-mark.b64')
-    return dict(L=L,q=q,t=t,B=B,FN=FN,header=header,footer=footer,hero=hero,tabs=tabs,diagram=diagram,allow=allow,ladder=ladder,picker=picker,free=free,quotes=quotes,faq=faq,closing=closing,tab_css=tab_css,FONTS=FONTS,DIGITS=DIGITS,fav=fav)
+    return dict(L=L,q=q,t=t,B=B,FN=FN,header=header,footer=footer,hero=hero,tabs=tabs,diagram=diagram,allow=allow,ladder=ladder,picker=picker,free=free,quotes=quotes,faq=faq,closing=closing,steps=steps,tab_css=tab_css,FONTS=FONTS,DIGITS=DIGITS,fav=fav)
 
 def meta(S,title,desc,page,og_title=None,og_desc=None):
     q,B=S['q'],S['B']; LGc='bn' if B else 'en'
     og=f'<meta name="theme-color" content="#0E4138"><meta property="og:type" content="website"><meta property="og:title" content="{q(og_title or title)}"><meta property="og:description" content="{q(og_desc or desc)}"><meta property="og:locale" content="{"bn_BD" if B else "en_GB"}"><meta name="twitter:card" content="summary_large_image">'
-    if C.get('siteUrl'):
-        base=C['siteUrl'].rstrip('/')
+    base=C['siteUrl'].rstrip('/') if C.get('siteUrl') else ''
+    if base and page in FILES[LGc]:
         og+=f'<link rel="canonical" href="{q(base+"/"+FILES[LGc][page])}"><meta property="og:url" content="{q(base+"/"+FILES[LGc][page])}">'
         og+=f'<link rel="alternate" hreflang="bn" href="{q(base+"/"+FILES["bn"][page])}"><link rel="alternate" hreflang="en" href="{q(base+"/"+FILES["en"][page])}">'
-    if C.get('ogImage'): og+=f'<meta property="og:image" content="{q(C["ogImage"])}">'
+    img=C.get('ogImage') or (base+'/og.png' if base and os.path.exists(ROOT+'og.png') else '')
+    if img: og+=f'<meta property="og:image" content="{q(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{q(img)}">'
+    if page=='home':
+        ld={"@context":"https://schema.org","@type":"SoftwareApplication","name":"DocRx","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":LGc,"description":desc,"offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}
+        if base: ld["url"]=base+"/"+FILES[LGc]['home']
+        og+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace('</','<\\/')+'</script>'
     return og
 
 def shell(S,title,desc,page,body,extra_css='',og_title=None,og_desc=None):
@@ -269,7 +277,7 @@ def shell(S,title,desc,page,body,extra_css='',og_title=None,og_desc=None):
 
 def home(LG):
     S=build(LG); t=S['t']
-    body=(S['header']('')+f'\n<main id="main">{S["hero"]}{S["tabs"]}{S["diagram"]}{S["allow"]}{S["ladder"]}{S["picker"]}{S["free"]}{S["quotes"]}{S["faq"]}{S["closing"]}</main>\n'
+    body=(S['header']('')+f'\n<main id="main">{S["hero"]}{S["tabs"]}{S["diagram"]}{S["allow"]}{S["ladder"]}{S["picker"]}{S["free"]}{S["quotes"]}{S["faq"]}{S["steps"]}{S["closing"]}</main>\n'
           +S['footer']+f'\n<script>{rd("site.js")}</script>')
     return shell(S,t('site.title'),t('site.description'),'home',body,S['tab_css'],t('site.og_title'),t('site.og_description'))
 
@@ -297,7 +305,26 @@ def legal(LG,kind):
 <h1>{esc(title)}</h1><p class="meta">{esc(t('legal.date'))} {tag(esc(t('legal.draft')))}</p><p class="intro">{esc(intro)}</p>{secs}</article></main>\n'''+S['footer'])
     return shell(S,f"{title} · DocRx",intro,kind,body)
 
+def notfound():
+    Sb=build('bn'); Se=build('en'); tb,te=Sb['t'],Se['t']; esc=Sb['q']
+    LOGO='data:image/svg+xml;base64,'+rd('docrx-logo-dark.b64')
+    body=(f'<main id="main" class="nf"><img src="{LOGO}" alt="DocRx" width="94" height="30"><h1>{esc(tb("nf.h"))}</h1><p>{esc(tb("nf.p"))}</p>'
+          f'<p><a class="btn" href="/">{esc(tb("nf.home"))}</a></p><hr><h1 lang="en">{esc(te("nf.h"))}</h1><p lang="en">{esc(te("nf.p"))}</p>'
+          f'<p><a class="btn" href="/en.html" lang="en">{esc(te("nf.home"))}</a></p></main>')
+    return shell(Sb,tb('nf.h')+' · DocRx',tb('nf.p'),'404',body,'.nf{max-width:560px;margin:0 auto;padding:clamp(40px,8vw,96px) var(--pad);text-align:left}.nf img{height:30px;width:auto;margin-bottom:28px;background:var(--green);padding:10px 14px;border-radius:8px;box-sizing:content-box}.nf h1{font-family:var(--disp);font-weight:700;font-size:clamp(26px,2vw + 16px,36px);line-height:1.4;color:var(--green)}.nf p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(--muted)}.nf hr{border:0;border-top:1px solid var(--line);margin:40px 0 32px}.nf .btn{margin-top:8px}')
+
+def extras():
+    open(ROOT+'404.html','w',encoding='utf-8').write(notfound())
+    base=C['siteUrl'].rstrip('/') if C.get('siteUrl') else ''
+    open(ROOT+'robots.txt','w',encoding='utf-8').write('User-agent: *\nAllow: /\n'+(f'Sitemap: {base}/sitemap.xml\n' if base else ''))
+    sm=ROOT+'sitemap.xml'
+    if base:
+        urls=''.join(f'<url><loc>{base}/{fn}</loc></url>' for LG in ('bn','en') for fn in FILES[LG].values())
+        open(sm,'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+'</urlset>')
+    elif os.path.exists(sm): os.remove(sm)
+
 if __name__=='__main__':
+    extras()
     for LG in ('bn','en'):
         for page,fn in FILES[LG].items():
             doc=home(LG) if page=='home' else legal(LG,page)

@@ -346,3 +346,13 @@ footer.ft li{display:flex;align-items:center;min-height:44px}
 .ld .rm{font-family:var(--disp);font-weight:700;font-size:clamp(24px,1.2vw + 15px,34px);line-height:1.15;color:var(--green);text-align:right;min-width:3.4em}
 @media (max-width:640px){.ld .rr{grid-template-columns:minmax(0,1fr) auto}.ld .rt{grid-column:1/-1;order:3}}
 html[lang=en] .ld .rp .n,html[lang=en] .ld .rm{letter-spacing:-.01em}
+
+/* steps after "Request access" */
+.stp{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0;border-top:2px solid var(--green)}
+.stp li{display:grid;align-content:start;grid-template-columns:auto 1fr;gap:6px 20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line)}
+.stp .sn{font-weight:700;font-size:clamp(30px,2vw + 18px,44px);line-height:1;color:var(--terra);min-width:1.1em}
+.stp b{display:block;font-weight:600;font-size:clamp(18px,.6vw + 15px,22px);line-height:1.4;color:var(--ink)}
+.stp p{margin-top:4px;font-size:clamp(16px,.3vw + 14px,18px);line-height:1.6;color:var(--muted);max-width:56ch}
+.stq{margin-top:22px;font-size:clamp(16px,.3vw + 14px,18px)}
+.stq a{display:inline-block;padding:10px 0;color:var(--green);font-weight:600;text-decoration-thickness:1px;text-underline-offset:4px}
+@media (min-width:900px){.stp{grid-template-columns:repeat(3,1fr);column-gap:36px;border-top:2px solid var(--green)}.stp li{grid-template-columns:1fr;border-bottom:0;padding:24px 0 0;gap:12px}}

@@ -22,3 +22,6 @@ Rules (so nothing breaks):
 **Do not edit** `index.html`, `en.html`, `privacy*.html` or `terms*.html` by hand. They are regenerated and your change would be lost.
 
 The design and the drawn app screens are in `_build/` (`site.css`, `site.js`, `frags.json`). Rebuild by hand with `python3 _build/build.py`.
+
+## When you buy the domain
+Set `siteUrl` in `settings.json` (for example `"https://yourdomain.com.bd"`, no trailing slash). The next build then adds canonical and language links, the WhatsApp/Facebook share image (`og.png`), `sitemap.xml` and the sitemap line in `robots.txt` by itself. Until then these stay off, because they need the real address.
