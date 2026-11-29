@@ -204,8 +204,8 @@ button.pill[aria-checked="true"] .trk i{transform:translateX(18px);background:va
 .fc.js .fc-tabs{display:flex}
 .fc-tabs button{min-height:44px;padding:0 4px;background:none;border:0;border-bottom:2px solid transparent;color:var(--soft);font-size:17px;cursor:pointer}
 .fc-tabs button[aria-current="true"]{color:var(--ground);border-bottom-color:var(--ground);font-weight:600}
-@media (min-width:700px){.fc{--ch:520px}}
-@media (max-width:699px){.fc{--ch:470px}.fc-btn{width:48px;height:48px}.fc-tabs{gap:2px 14px}.fc-tabs button{font-size:15px}}
+@media (min-width:700px){.fc{--ch:452px}}
+@media (max-width:699px){.fc{--ch:430px}.fc-btn{width:48px;height:48px}.fc-tabs{gap:2px 14px}.fc-tabs button{font-size:15px}}
 
 /* quotes */
 .qs{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:28px calc(var(--pad)*-1) 0;padding:0 var(--pad) 8px;scroll-padding-left:var(--pad);scrollbar-width:none}
@@ -325,3 +325,16 @@ footer.ft a{gap:.4em}
 /* footer: every item on one centre line */
 footer.ft ul{align-items:center}
 footer.ft li{display:flex;align-items:center;min-height:44px}
+
+/* free-things carousel: fill the card, calmer neighbours, pill tabs */
+.fc.js .fc-sn{flex:1 1 auto;min-height:0}
+.fc.js .fc-c{border-radius:16px}
+.fc.js .fc-c[data-p="1"]{transform:translateX(calc(var(--cw)*.97)) scale(.86)}
+.fc.js .fc-c[data-p="-1"]{transform:translateX(calc(var(--cw)*-.97)) scale(.86)}
+.fc.js .fc-c[data-p="1"],.fc.js .fc-c[data-p="-1"]{opacity:.42}
+.fc.js .fc-c[data-p="0"] .fc-tx h3{transition:color .3s var(--ease)}
+.fc-tabs{gap:8px;margin-top:18px}
+.fc-tabs button{min-height:44px;padding:0 18px;border:1px solid rgba(228,235,232,.28);border-radius:999px;font-size:16px;transition-property:background-color,color,border-color;transition-duration:.2s;transition-timing-function:var(--ease)}
+.fc-tabs button:hover{border-color:rgba(228,235,232,.6)}
+.fc-tabs button[aria-current="true"]{background:var(--paper);color:var(--green);border-color:var(--paper);font-weight:600}
+@media (max-width:699px){.fc-tabs button{padding:0 14px;font-size:15px}.fc-tabs{gap:6px}}
