@@ -4,10 +4,10 @@
 
 
 ## Page title and sharing text (shown in the browser tab and when the link is shared)
-site.title = DocRx — prescription app for chamber doctors
-site.description = A prescription app for chamber doctors in Bangladesh. Print on your own pad, work offline, 41,000+ medicines listed. Free to start.
-site.og_title = DocRx — prescription app for doctors
-site.og_description = A prescription app for doctors in Bangladesh. Print on your own pad, see patients offline too, 41,000+ medicines in the database. Free to start.
+site.title = DocRx — the connected workspace for your chamber
+site.description = A connected practice workspace for doctors in Bangladesh. Write prescriptions on your own pad, manage patient history, coordinate reception with DocRx Desk, and keep working offline.
+site.og_title = DocRx — your chamber, connected
+site.og_description = Prescriptions, patient history, reception coordination and everyday chamber work — brought together with DocRx.
 site.skip = Skip to main content
 
 ## Header and footer
@@ -23,8 +23,8 @@ footer.contact = Contact:
 footer.tagline = For doctors in Bangladesh.
 
 ## Top of the page
-hero.h1 = Write prescriptions fast. Print them on your own pad.
-hero.sub = A prescription app built for doctors. Print prescriptions on your own pad or letterhead.
+hero.h1 = Your chamber, connected from reception to prescription.
+hero.sub = Write prescriptions on your own pad, keep patient history close, and coordinate reception with DocRx Desk.
 hero.free = Free to start: {lrx} prescriptions a month for your first {lmo} months, then {arx} a month, free for good.
 hero.price_big = 50 paise
 hero.price_unit = per prescription beyond that. Bigger packages get bigger discounts.
@@ -44,8 +44,8 @@ hero.hint_sample = Sample prescription. All names and details are fictional.
 hero.pad_label = Sample prescription: type a name and the medicine list appears
 
 ## Feature tabs (the seven tabs). Each tab has a name, a heading and one or more paragraphs: p1, p2, ...
-tabs.h2 = Everything in your chamber, beautifully in one app
-tabs.lead = 
+tabs.h2 = One connected workspace for your entire chamber
+tabs.lead = From patient arrival to the printed prescription, bring everyday chamber work into one clear workflow.
 tabs.1.name = Write
 tabs.1.h = Start typing a medicine name and the list appears
 tabs.1.p1 = Brand or generic, a few letters bring up the medicine with its company. Then choose or type the dose, when to take it, how many days and any special instructions.
@@ -85,8 +85,8 @@ callout.you_call_short = You call
 callout.multi_page = Supports multiple pages
 
 ## Reception to prescription diagram
-diagram.h2 = Written at reception, ready on your pad
-diagram.lead = Your assistant notes the patient's blood pressure, temperature and weight. When the patient comes in, it is already on your prescription, so nobody types it again.
+diagram.h2 = Reception and doctor, in sync throughout the visit
+diagram.lead = Your assistant records patient arrival and vitals in DocRx Desk. When you call the next patient, reception sees the update at once, keeping the handoff clear.
 diagram.reception = Reception types it
 diagram.doctor = On the doctor's screen
 
@@ -136,8 +136,8 @@ picker.note_base = Calculated at {base} paise per prescription.
 picker.note_package = Calculated at the {rx} package rate ({rate} paise). Package valid {months} months.
 
 ## And everything else is free (the carousel). Four cards: title, text and a short tab name each.
-free.h2 = And everything else is free
-free.lead = Beyond the prescription count, none of these cost anything extra.
+free.h2 = Everyday tools, already included
+free.lead = Access past prescriptions, medicine search, clinical calculators and offline mode without an extra fee.
 free.prev = Previous
 free.next = Next
 free.1.title = Old prescriptions
@@ -154,7 +154,7 @@ free.4.text = Keep writing even if the internet goes down. Everything saves itse
 free.4.short = Offline mode
 
 ## Doctors' quotes
-quotes.h2 = What doctors say
+quotes.h2 = A doctor's experience with DocRx
 quotes.placeholder = [Quote goes here]
 quotes.placeholder_note = Sample, a doctor friend's quote goes here
 quotes.placeholder_name = Dr. Name
@@ -222,7 +222,7 @@ nf.h = Page not found
 nf.p = This page does not exist or has moved.
 nf.home = Go to the home page
 
-closing.h2 = Print your first prescription with DocRx today
+closing.h2 = Make your next chamber day more organised with DocRx.
 
 ## Privacy and Terms pages
 legal.back = Back to the home page
