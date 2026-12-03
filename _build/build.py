@@ -37,7 +37,7 @@ css0=F['css']; css0=css0[css0.find('<style>')+7:css0.find('</style>')].replace('
 css0=css0[:css0.index('.sc .tl label{transition')]
 css0=css0.replace('body{margin:0}\n','').replace('a{color:inherit;text-decoration:none}\n','')
 APPCSS=css0
-SITECSS=rd('site.css')+'\n.fc-stage{touch-action:pan-y}\n'
+SITECSS=rd('site.css')+'\n'+rd('tebra-theme.css')+'\n.fc-stage{touch-action:pan-y}\n'
 tag=lambda t:f'<span class="tag">{t}</span>'
 
 class Lang:
@@ -217,7 +217,7 @@ def build(LG):
     qctl=(f'<div class="qctl"><button type="button" class="fc-btn pv" data-qs="pv" aria-label="{q(t("free.prev"))}">{qarr("M19 12H5M12 5l-7 7 7 7")}</button>'
           f'<button type="button" class="fc-btn nx" data-qs="nx" aria-label="{q(t("free.next"))}">{qarr("M5 12h14M12 5l7 7-7 7")}</button></div>')
     quotes=(f'<section class="band dk" id="quotes" style="padding-bottom:clamp(48px,6vw,96px)" aria-labelledby="qh"><div class="in"><div class="fc-head"><h2 class="h2" id="qh">{t("quotes.h2")}</h2>{qctl}</div>'
-      f'<ul class="qs" tabindex="0" role="region" aria-labelledby="qh">'+qcard(pn,pr)+qcard(t('quotes.real_name'),t('quotes.real_role'),True)+qcard(pn,pr)+qcard(pn,pr)+'</ul></div></section>')
+      f'<ul class="qs" tabindex="0" role="region" aria-labelledby="qh">'+qcard(t('quotes.real_name'),t('quotes.real_role'),True)+'</ul></div></section>')
 
     # ---------- faq ----------
     arrow=f'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2A4942" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -277,7 +277,7 @@ def shell(S,title,desc,page,body,extra_css='',og_title=None,og_desc=None):
 
 def home(LG):
     S=build(LG); t=S['t']
-    body=(S['header']('')+f'\n<main id="main">{S["hero"]}{S["tabs"]}{S["diagram"]}{S["allow"]}{S["ladder"]}{S["picker"]}{S["free"]}{S["quotes"]}{S["faq"]}{S["steps"]}{S["closing"]}</main>\n'
+    body=(S['header']('')+f'\n<main id="main">{S["hero"]}{S["tabs"]}{S["diagram"]}{S["free"]}{S["quotes"]}{S["allow"]}{S["ladder"]}{S["picker"]}{S["faq"]}{S["steps"]}{S["closing"]}</main>\n'
           +S['footer']+f'\n<script>{rd("site.js")}</script>')
     return shell(S,t('site.title'),t('site.description'),'home',body,S['tab_css'],t('site.og_title'),t('site.og_description'))
 
