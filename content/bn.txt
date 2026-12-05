@@ -30,8 +30,6 @@ hero.sub = ডাক্তারদের জন্য বানানো প্
 hero.free = শুরু বিনামূল্যে: প্রথম {lmo} মাস প্রতি মাসে {lrx}টি প্রেসক্রিপশন, তারপর প্রতি মাসে {arx}টি, বিনামূল্যে।
 hero.price_big = ৫০ পয়সা
 hero.price_unit = প্রতি প্রেসক্রিপশন, ফ্রি লিমিটের পর। বড় প্যাকেজে ডিসকাউন্ট বেশি।
-hero.price_note = বাকি সবকিছু বিনামূল্যে। এআই সহায়তায় চার্জ প্রযোজ্য।
-hero.see_prices = দাম ও নিয়ম ↓
 hero.see_how = কীভাবে কাজ করে দেখুন
 hero.access_note = বিএমডিসি নিবন্ধন যাচাইয়ের পর অ্যাক্সেস, তার আগে নয়।
 hero.facts_label = এক নজরে
@@ -192,12 +190,16 @@ free.4.title = অফলাইন মোড
 free.4.text = ইন্টারনেট চলে গেলেও লিখতে থাকুন। ফিরে এলে সব নিজে থেকেই সেভ হয়ে যায়।
 free.4.short = অফলাইন মোড
 
+## Look around first (three tiles that jump to a part of this page)
+tiles.h2 = আগে একটু ঘুরে দেখুন
+tiles.1.e = খরচ
+tiles.2.e = বিনামূল্যের টুল
+tiles.2.t = {calculators}টি ক্লিনিক্যাল ক্যালকুলেটর
+tiles.3.e = গণনা
+tiles.3.t = প্রেসক্রিপশন কীভাবে গোনা হয়
+
 ## Doctors' quotes
 quotes.h2 = ডাক্তাররা যা বলেন
-quotes.placeholder = [উদ্ধৃতি বসবে]
-quotes.placeholder_note = নমুনা, ডাক্তার বন্ধুদের উদ্ধৃতি বসবে
-quotes.placeholder_name = ডা. নাম বসবে
-quotes.placeholder_role = বিশেষত্ব, জায়গা
 quotes.real_name = ডা. মামুন রায়হান
 quotes.real_role = মেডিসিন, ঢাকা মুগদা মেডিকেল কলেজ হাসপাতাল
 quotes.real_title = “চমৎকার অ্যাপ! আমার কাজ অনেক সহজ করে দিয়েছে”
@@ -246,6 +248,7 @@ faq.strip_new = নতুন ১টি
 faq.strip_still = তবুও ১টি
 
 ## Closing banner
+closing.wa = হোয়াটসঅ্যাপে জিজ্ঞাসা করুন
 # অ্যাক্সেস রিকোয়েস্টের পর কী হয়
 steps.h2 = অ্যাক্সেস রিকোয়েস্ট থেকে প্রথম প্রেসক্রিপশন
 steps.1.t = অ্যাক্সেস রিকোয়েস্ট করুন

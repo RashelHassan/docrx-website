@@ -76,7 +76,7 @@ $$(".fc").forEach(function(fc){
 /* 5. gentle reveal as sections are reached (does nothing without IntersectionObserver) */
 if("IntersectionObserver" in window){
   var vh=innerHeight,seen=new Map();
-  var RV=".band .h2,.band .lead,.band .small,.band .pc,.band .dg,.band .fc-stage,.band .fc-tabs,.qc,.acw,.cta-band .in";
+  var RV=".band .h2,.band .lead,.band .small,.band .pc,.band .dg,.band .fc-stage,.band .fc-tabs,.acw,.cta-band .in";
   var hidden=function(el){var r=el.getBoundingClientRect();return r.top>vh*.92};
   $$(RV).forEach(function(el){
     if(!hidden(el))return;
@@ -93,17 +93,10 @@ if("IntersectionObserver" in window){
   $$(".rv,.bars-pre").forEach(function(el){io.observe(el)});
 }
 
-/* 6. quotes row: arrows when it overflows, one card per click */
-$$("#quotes").forEach(function(sec){
-  var row=$(".qs",sec),pv=$("[data-qs=pv]",sec),nx=$("[data-qs=nx]",sec);
-  function upd(){
-    var over=row.scrollWidth>row.clientWidth+4;sec.classList.toggle("qs-on",over);
-    pv.disabled=row.scrollLeft<=4;nx.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;
-  }
-  function step(d){var c=$(".qc",row),w=c.getBoundingClientRect().width+16;row.scrollBy({left:d*w,behavior:reduce?"auto":"smooth"})}
-  pv.addEventListener("click",function(){step(-1)});nx.addEventListener("click",function(){step(1)});
-  row.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
-});
+/* 6. tiles: open the matching question or carousel card on the way */
+$$("[data-open]").forEach(function(a){a.addEventListener("click",function(){var d=$(a.getAttribute("data-open"));if(d)d.open=true})});
+
+$$("[data-fc-go]").forEach(function(a){a.addEventListener("click",function(){var b=$$("#free .fc-tabs button")[+a.getAttribute("data-fc-go")];if(b)b.click()})});
 
 /* 7. outcomes accordion: one item always stays open, so the picture never goes blank */
 $$(".o-i summary").forEach(function(sm){

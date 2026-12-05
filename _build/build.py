@@ -212,7 +212,7 @@ def build(LG):
     notes=[t('picker.note_base',base=nf(base))]+[t('picker.note_package',rx=nf(p['rx']),rate=nf(p['ratePaisa']),months=nf(p['months'])) for p in pick]
     cfgjson=json.dumps({'workDays':wd,'perRxPaisa':base,'launch':Lc,'after':A,'packages':pk,'noPackLabel':nopack,'notes':notes},ensure_ascii=False)
     summ=t('picker.sum',pt=f'<b class="num" data-o="pt">{bn(40)}</b>',rx=f'<b class="num" data-o="rx">{nf(1040)}</b>')
-    picker=f'''<section class="band" style="background:var(--ground)" aria-labelledby="ph3"><div class="in two"><div><h2 class="h2" id="ph3">{t('picker.h2')}</h2>
+    picker=f'''<section class="band" id="cost" style="background:var(--ground)" aria-labelledby="ph3"><div class="in two"><div><h2 class="h2" id="ph3">{t('picker.h2')}</h2>
 <p class="lead" style="margin-top:14px">{t('picker.lead')}</p>
 <div class="chips sq" role="group" aria-label="{q(t('picker.patients_aria'))}" style="margin-top:24px">{ptchips}</div>
 <p class="small" style="margin-top:22px">{t('picker.small',days=N(nf(wd)))}</p></div>
@@ -235,18 +235,18 @@ def build(LG):
 <p class="lead" style="margin-top:12px">{t('free.lead')}</p></div>{ctl}</div>
 <div class="fc-stage">{cards}</div><div class="fc-tabs">{ftabs}</div></div></div></section>'''
 
-    # ---------- quotes ----------
-    def qcard(name,role,real=False):
-        if real: b=f'<q>{t("quotes.real_title")}</q><p>{t("quotes.real_body")}</p>'
-        else: b=f'<p class="ph">{t("quotes.placeholder")}</p><span class="ln" style="width:88%"></span><span class="ln" style="width:64%"></span><p style="margin-top:14px">{tag(t("quotes.placeholder_note"))}</p>'
-        ini=re.sub(r'^(ডা\.|Dr\.)\s*','',name)[:1]
-        return f'<li class="qc"><div>{b}</div><div class="by"><span class="av" aria-hidden="true">{ini}</span><div><b>{name}</b><span>{role}</span></div></div></li>'
-    pn,pr=t('quotes.placeholder_name'),t('quotes.placeholder_role')
-    qarr=lambda d:f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
-    qctl=(f'<div class="qctl"><button type="button" class="fc-btn pv" data-qs="pv" aria-label="{q(t("free.prev"))}">{qarr("M19 12H5M12 5l-7 7 7 7")}</button>'
-          f'<button type="button" class="fc-btn nx" data-qs="nx" aria-label="{q(t("free.next"))}">{qarr("M5 12h14M12 5l7 7-7 7")}</button></div>')
-    quotes=(f'<section class="band dk" id="quotes" style="padding-bottom:clamp(48px,6vw,96px)" aria-labelledby="qh"><div class="in"><div class="fc-head"><h2 class="h2" id="qh">{t("quotes.h2")}</h2>{qctl}</div>'
-      f'<ul class="qs" tabindex="0" role="region" aria-labelledby="qh">'+qcard(pn,pr)+qcard(t('quotes.real_name'),t('quotes.real_role'),True)+qcard(pn,pr)+qcard(pn,pr)+'</ul></div></section>')
+    # ---------- quote (the one real quote, as a dark card) ----------
+    qn=t('quotes.real_name'); ini=re.sub(r'^(ডা\.|Dr\.)\s*','',qn)[:1]
+    quotes=(f'<section class="band qt" id="quotes" aria-labelledby="qh"><div class="in"><figure class="qbox"><h2 id="qh">{t("quotes.h2")}</h2>'
+            f'<blockquote><q>{t("quotes.real_title")}</q><p>{t("quotes.real_body")}</p></blockquote>'
+            f'<figcaption class="by"><span class="av" aria-hidden="true">{ini}</span><span><b>{qn}</b><span>{t("quotes.real_role")}</span></span></figcaption></figure></div></section>')
+
+    # ---------- three tiles ----------
+    tar='<span class="ar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>'
+    tiles=(f'<section class="band tiles" aria-labelledby="th"><div class="in"><h2 class="h2" id="th">{t("tiles.h2")}</h2><div class="tl3">'
+           f'<a class="tile t1" href="#cost"><span class="e">{t("tiles.1.e")}</span><b>{t("picker.h2")}</b>{tar}</a>'
+           f'<a class="tile t2" href="#free" data-fc-go="2"><span class="e">{t("tiles.2.e")}</span><b>{t("tiles.2.t",calculators=nf(C["calculators"]))}</b>{tar}</a>'
+           f'<a class="tile t3" href="#faq" data-open="#faq-count"><span class="e">{t("tiles.3.e")}</span><b>{t("tiles.3.t")}</b>{tar}</a></div></div></section>')
 
     # ---------- faq ----------
     arrow=f'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2A4942" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -255,22 +255,24 @@ def build(LG):
     def acc(prefix,open0=False):
         out=''
         for i in L.items(prefix,'.q'):
-            out+=f'<details class="ac"{" open" if (open0 and i==1) else ""}><summary><span>{t(f"{prefix}.{i}.q")}</span><span class="pl" aria-hidden="true"></span></summary><div class="ans">{t(f"{prefix}.{i}.a",**fkw)}</div></details>'
+            out+=f'<details class="ac"{" id=faq-count" if (prefix=="faq.price" and i==1) else ""}{" open" if (open0 and i==1) else ""}><summary><span>{t(f"{prefix}.{i}.q")}</span><span class="pl" aria-hidden="true"></span></summary><div class="ans">{t(f"{prefix}.{i}.a",**fkw)}</div></details>'
         return f'<div class="acw">{out}</div>'
     faq=f'''<section class="band" id="faq" aria-labelledby="fqh"><div class="in fq"><div><h2 class="h2" id="fqh">{t('faq.h2')}</h2>
 <p style="margin-top:20px;font-size:18px;line-height:1.7">{t('faq.help')} <a href="https://wa.me/{C['whatsappIntl']}" class="num" style="white-space:nowrap">{wa}</a></p></div>
 <div><div class="grp"><h3 class="g">{t('faq.group_app')}</h3>{acc('faq.app',True)}</div><div class="grp"><h3 class="g">{t('faq.group_price')}</h3>{acc('faq.price')}</div></div></div></section>'''
 
     stp=''.join(f'<li><span class="sn disp">{N(bn(i)) if B else i}</span><div><b>{t(f"steps.{i}.t")}</b><p>{t(f"steps.{i}.d")}</p></div></li>' for i in (1,2,3))
-    steps=(f'<section class="band" style="background:var(--paper)" aria-labelledby="sth"><div class="in"><h2 class="h2" id="sth">{t("steps.h2")}</h2>'
-           f'<ol class="stp">{stp}</ol><p class="stq"><a href="https://wa.me/{C["whatsappIntl"]}">{t("steps.help")} <span class="num">{C["whatsapp"]}</span></a></p></div></section>')
-    closing=f'''<section class="cta-band" aria-labelledby="ch"><div class="in"><h2 id="ch">{t('closing.h2')}</h2><a class="btn" href="{APP}">{t('cta.request')}</a></div></section>'''
+    steps=(f'<section class="band steps" aria-labelledby="sth"><div class="in"><div class="sbox"><h2 class="h2" id="sth">{t("steps.h2")}</h2>'
+           f'<ol class="stp">{stp}</ol><div class="acts"><a class="btn" href="{APP}">{t("cta.request")}</a></div>'
+           f'<p class="stq"><a href="https://wa.me/{C["whatsappIntl"]}">{t("steps.help")} <span class="num">{C["whatsapp"]}</span></a></p></div></div></section>')
+    closing=(f'<section class="cta-band" aria-labelledby="ch"><div class="in"><div class="cbox"><h2 id="ch">{t("closing.h2")}</h2>'
+             f'<div class="acts"><a class="btn cr" href="{APP}">{t("cta.request")}</a><a class="btn ol" href="https://wa.me/{C["whatsappIntl"]}">{t("closing.wa")}</a></div></div></div></section>')
 
     FONTS=('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600&family=Noto+Serif+Bengali:wght@500;700&family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap' if B else
            'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Plus+Jakarta+Sans:wght@400..700&family=Inter:wght@400;500;600&family=Lora:wght@600;700&family=Hind+Siliguri:wght@400;500&display=swap')
     DIGITS='https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF%2C.%25%2B%E0%A7%B3&display=swap'
     fav='data:image/svg+xml;base64,'+rd('docrx-mark.b64')
-    return dict(L=L,q=q,t=t,B=B,FN=FN,header=header,footer=footer,hero=hero,outcomes=outcomes,glance=glance,why=why,out_css=css_o,tabs=tabs,diagram=diagram,allow=allow,ladder=ladder,picker=picker,free=free,quotes=quotes,faq=faq,closing=closing,steps=steps,tab_css=tab_css,FONTS=FONTS,DIGITS=DIGITS,fav=fav)
+    return dict(L=L,q=q,t=t,B=B,FN=FN,header=header,footer=footer,hero=hero,outcomes=outcomes,glance=glance,why=why,out_css=css_o,tabs=tabs,diagram=diagram,allow=allow,ladder=ladder,picker=picker,free=free,quotes=quotes,faq=faq,closing=closing,steps=steps,tiles=tiles,tab_css=tab_css,FONTS=FONTS,DIGITS=DIGITS,fav=fav)
 
 def meta(S,title,desc,page,og_title=None,og_desc=None):
     q,B=S['q'],S['B']; LGc='bn' if B else 'en'
@@ -306,7 +308,7 @@ def shell(S,title,desc,page,body,extra_css='',og_title=None,og_desc=None):
 
 def home(LG):
     S=build(LG); t=S['t']
-    body=(S['header']('')+f'\n<main id="main">{S["hero"]}{S["outcomes"]}{S["glance"]}{S["tabs"]}{S["why"]}{S["diagram"]}{S["allow"]}{S["ladder"]}{S["picker"]}{S["free"]}{S["quotes"]}{S["faq"]}{S["steps"]}{S["closing"]}</main>\n'
+    body=(S['header']('')+f'\n<main id="main">{S["hero"]}{S["outcomes"]}{S["glance"]}{S["tabs"]}{S["why"]}{S["diagram"]}{S["allow"]}{S["ladder"]}{S["picker"]}{S["free"]}{S["steps"]}{S["quotes"]}{S["tiles"]}{S["faq"]}{S["closing"]}</main>\n'
           +S['footer']+f'\n<script>{rd("site.js")}</script>')
     return shell(S,t('site.title'),t('site.description'),'home',body,S['tab_css']+S['out_css'],t('site.og_title'),t('site.og_description'))
 

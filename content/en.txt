@@ -30,8 +30,6 @@ hero.sub = A prescription app built for doctors. Print prescriptions on your own
 hero.free = Free to start: {lrx} prescriptions a month for your first {lmo} months, then {arx} a month, free for good.
 hero.price_big = 50 paise
 hero.price_unit = per prescription beyond that. Bigger packages get bigger discounts.
-hero.price_note = Everything else is free. AI assistance is charged.
-hero.see_prices = Prices and rules ↓
 hero.see_how = See how it works
 hero.access_note = Access is given only after your BMDC registration is checked.
 hero.facts_label = At a glance
@@ -192,12 +190,16 @@ free.4.title = Offline mode
 free.4.text = Keep writing even if the internet goes down. Everything saves itself when it is back.
 free.4.short = Offline mode
 
+## Look around first (three tiles that jump to a part of this page)
+tiles.h2 = Look around first
+tiles.1.e = Cost
+tiles.2.e = Free tools
+tiles.2.t = {calculators} clinical calculators
+tiles.3.e = Counting
+tiles.3.t = How a prescription is counted
+
 ## Doctors' quotes
 quotes.h2 = What doctors say
-quotes.placeholder = [Quote goes here]
-quotes.placeholder_note = Sample, a doctor friend's quote goes here
-quotes.placeholder_name = Dr. Name
-quotes.placeholder_role = Speciality, place
 quotes.real_name = Dr. Mamun Raihan
 quotes.real_role = Medicine, Mugda Medical College Hospital, Dhaka
 quotes.real_title = “A wonderful app! It has made my work so much easier”
@@ -246,6 +248,7 @@ faq.strip_new = 1 new
 faq.strip_still = still 1
 
 ## Closing banner
+closing.wa = Ask on WhatsApp
 # What happens after you tap Request access
 steps.h2 = From request to your first prescription
 steps.1.t = Request access
