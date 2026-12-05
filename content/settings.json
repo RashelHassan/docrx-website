@@ -6,6 +6,7 @@
  "whatsappIntl": "8801975642257",
  "siteUrl": "",
  "ogImage": "",
+ "announcement": {"show": true},
  "calculators": 19,
  "pricing": {
   "workDays": 26,

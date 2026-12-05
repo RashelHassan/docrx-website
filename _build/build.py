@@ -22,7 +22,7 @@ P=C['pricing']
 rd=lambda f:open(D+f,encoding='utf-8').read().strip()
 q=lambda v:html.escape(v,quote=True)
 BNT=str.maketrans('0123456789','০১২৩৪৫৬৭৮৯')
-GREEN,TERRA='#0E4138','#9A3F1B'
+GREEN,TERRA='#0D3F3A','#EE7B5D'   # TERRA is the coral accent used for drawn lines; text-safe coral is --terra in site.css
 APP=q(C['appUrl'])
 FILES={'bn':{'home':'index.html','privacy':'privacy.html','terms':'terms.html'},
        'en':{'home':'en.html','privacy':'privacy-en.html','terms':'terms-en.html'}}
@@ -70,10 +70,14 @@ def build(LG):
         return h
     LOGO='data:image/svg+xml;base64,'+rd('docrx-logo-dark.b64')
     other=FILES['en' if B else 'bn']['home']
+    bar=''
+    if C.get('announcement',{}).get('show'):
+        bar=(f'<div class="ann" role="region" aria-label="{q(t("bar.label"))}"><div class="in"><span>{t("bar.text",lrx=nf(P["launch"]["freeRx"]),lmo=nf(P["launch"]["months"]))}</span>'
+             f'<a href="{APP}">{t("cta.request")}</a></div></div>')
     def header(anchor,alt=None):
         o=alt or other
         lang=(f'<a class="lt" href="{o}" lang="en" hreflang="en">English</a>' if B else f'<a class="lt" href="{o}" lang="bn" hreflang="bn">বাংলা</a>')
-        return f'''<header class="top"><div class="tb"><a class="logo" href="{anchor}#top" aria-label="{q(t('nav.logo_label'))}"><img src="{LOGO}" alt="DocRx" width="98" height="32"></a>
+        return bar+f'''<header class="top"><div class="tb"><a class="logo" href="{anchor}#top" aria-label="{q(t('nav.logo_label'))}"><img src="{LOGO}" alt="DocRx" width="98" height="32"></a>
 <div class="rt"><nav aria-label="{q(t('nav.menu_label'))}"><a href="{anchor}#features">{t('nav.features')}</a><a href="{anchor}#price">{t('nav.pricing')}</a><a href="{anchor}#faq">{t('nav.faq')}</a></nav>
 {lang}<a class="btn go" href="{APP}">{t('cta.request')}</a></div></div></header>'''
     wa=C['whatsapp']
@@ -94,18 +98,17 @@ def build(LG):
     hero_ph=(f'<div class="a" style="position:absolute;left:16px;top:16px;animation-delay:.15s">{switch}</div>'
       +padwin('p',650,-258,170,.05)
       +f'<div style="position:absolute;left:16px;top:76px">{F["search_sat_p"]}</div>')
-    hero=f'''<section class="hero" id="top" aria-labelledby="h1">
+    curve=f'<svg class="crv" viewBox="0 0 110 300" fill="none" aria-hidden="true"><path d="M104 4C30 40 4 130 18 220C24 258 40 280 66 292" stroke="{TERRA}" stroke-width="3" stroke-linecap="round"/><circle cx="104" cy="4" r="6" fill="{TERRA}"/></svg>'
+    hero=f'''<section class="hero" id="top" aria-labelledby="h1"><div class="in">
 <div class="h-l"><h1 id="h1">{t('hero.h1')}</h1>
 <p class="sub">{t('hero.sub')}</p>
-<div class="pcard"><p class="r0">{t('hero.free',lrx=nf(P['launch']['freeRx']),lmo=nf(P['launch']['months']),arx=nf(P['after']['freeRx']))}</p><div class="r1"><span class="big">{t('hero.price_big')}</span><b>{t('hero.price_unit')}</b></div><p class="r2">{t('hero.price_note')}</p></div>
-<div class="acts"><a class="btn" href="{APP}">{t('cta.request')}</a><a class="link" href="#price">{t('hero.see_prices')}</a></div>
-<p class="note">{t('hero.access_note')}</p>
-<ul class="facts" aria-label="{q(t('hero.facts_label'))}">
-<li><b>{t('hero.fact1_value')}</b><span>{t('hero.fact1_label')}</span></li><li><b>{t('hero.fact2_value')}</b><span>{t('hero.fact2_label')}</span></li><li><b>{t('hero.fact3_value')}</b><span>{t('hero.fact3_label')}</span></li></ul></div>
-<div class="h-r">
+<p class="pl"><b>{t('hero.free',lrx=nf(P['launch']['freeRx']),lmo=nf(P['launch']['months']),arx=nf(P['after']['freeRx']))}</b> {t('hero.price_big')} {t('hero.price_unit')}</p>
+<div class="acts"><a class="btn" href="{APP}">{t('cta.request')}</a><a class="btn ol" href="#demo">{t('hero.see_how')}</a></div>
+<p class="note">{t('hero.access_note')}</p></div>
+<div class="h-r">{curve}<div class="pnl">
 <div class="v-w" style="width:100%">{pic(hero_wide,720,888,padlabel)}</div>
 <div class="v-p" style="width:100%;max-width:520px">{pic(hero_ph,390,620,padlabel)}</div>
-</div></section>'''
+</div></div></div></section>'''
 
     # ---------- tabs ----------
     TABS=F['tabs']; n=len(TABS)
@@ -245,7 +248,7 @@ def build(LG):
 
 def meta(S,title,desc,page,og_title=None,og_desc=None):
     q,B=S['q'],S['B']; LGc='bn' if B else 'en'
-    og=f'<meta name="theme-color" content="#0E4138"><meta property="og:type" content="website"><meta property="og:title" content="{q(og_title or title)}"><meta property="og:description" content="{q(og_desc or desc)}"><meta property="og:locale" content="{"bn_BD" if B else "en_GB"}"><meta name="twitter:card" content="summary_large_image">'
+    og=f'<meta name="theme-color" content="#0D3F3A"><meta property="og:type" content="website"><meta property="og:title" content="{q(og_title or title)}"><meta property="og:description" content="{q(og_desc or desc)}"><meta property="og:locale" content="{"bn_BD" if B else "en_GB"}"><meta name="twitter:card" content="summary_large_image">'
     base=C['siteUrl'].rstrip('/') if C.get('siteUrl') else ''
     if base and page in FILES[LGc]:
         og+=f'<link rel="canonical" href="{q(base+"/"+FILES[LGc][page])}"><meta property="og:url" content="{q(base+"/"+FILES[LGc][page])}">'
