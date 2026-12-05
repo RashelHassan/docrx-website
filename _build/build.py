@@ -8,7 +8,7 @@
 Writes index.html, en.html, privacy.html, privacy-en.html, terms.html, terms-en.html into the repo root.
 Run:  python3 _build/build.py     (GitHub also runs it by itself whenever content/ changes)
 """
-import json,re,html,os,sys
+import json,re,html,os,sys,base64
 sys.dont_write_bytecode=True
 D=os.path.dirname(os.path.abspath(__file__))+'/'
 ROOT=os.path.dirname(D.rstrip('/'))+'/'
@@ -69,6 +69,8 @@ def build(LG):
         for src,key in CALLOUT.items(): h=h.replace('>'+src+'<','>'+t(key)+'<')
         return h
     LOGO='data:image/svg+xml;base64,'+rd('docrx-logo-dark.b64')
+    _svg=base64.b64decode(rd('docrx-logo-dark.b64')).decode().replace('#FFFFFF','#0D3F3A')
+    LOGO_L='data:image/svg+xml;base64,'+base64.b64encode(_svg.encode()).decode()
     other=FILES['en' if B else 'bn']['home']
     bar=''
     if C.get('announcement',{}).get('show'):
@@ -77,7 +79,7 @@ def build(LG):
     def header(anchor,alt=None):
         o=alt or other
         lang=(f'<a class="lt" href="{o}" lang="en" hreflang="en">English</a>' if B else f'<a class="lt" href="{o}" lang="bn" hreflang="bn">বাংলা</a>')
-        return bar+f'''<header class="top"><div class="tb"><a class="logo" href="{anchor}#top" aria-label="{q(t('nav.logo_label'))}"><img src="{LOGO}" alt="DocRx" width="98" height="32"></a>
+        return bar+f'''<header class="top"><div class="tb"><a class="logo" href="{anchor}#top" aria-label="{q(t('nav.logo_label'))}"><img src="{LOGO_L}" alt="DocRx" width="98" height="32"></a>
 <div class="rt"><nav aria-label="{q(t('nav.menu_label'))}"><a href="{anchor}#features">{t('nav.features')}</a><a href="{anchor}#price">{t('nav.pricing')}</a><a href="{anchor}#faq">{t('nav.faq')}</a></nav>
 {lang}<a class="btn go" href="{APP}">{t('cta.request')}</a></div></div></header>'''
     wa=C['whatsapp']
@@ -124,12 +126,13 @@ def build(LG):
         stage+=f'<div class="o-s s{k}" style="--g:{tint}">{pic(ph_html,pw,ph,ttl)}</div>'
         css_o+=f'.o-w:has(#o{k}[open]) .s{k}{{display:flex}}'
     css_o+='.o-w:not(:has(.o-i[open])) .s0{display:flex}'
-    outcomes=f'''<section class="band acc-band" id="outcomes" aria-labelledby="oh"><div class="in o-w"><div class="o-l"><h2 class="h2" id="oh">{t('out.h2')}</h2>
-<div class="o-list" role="group" aria-label="{q(t('out.label'))}">{items}</div><p class="o-cta"><a class="btn cr" href="{APP}">{t('cta.request')}</a></p></div>
-<div class="o-r" aria-hidden="false"><div class="o-st">{stage}</div></div></div></section>'''
+    outcomes=f'''<section class="band acc-band" id="outcomes" aria-labelledby="oh"><div class="in"><h2 class="h2 ctr" id="oh">{t('out.h2')}</h2><div class="o-w"><div class="o-l">
+<div class="o-list" role="group" aria-label="{q(t('out.label'))}">{items}</div><p class="o-cta"><a class="btn" href="{APP}">{t('cta.request')}</a></p></div>
+<div class="o-r"><div class="o-st">{stage}</div></div></div></div></section>'''
     gl=[(t('hero.fact1_value'),t('hero.fact1_label')),(t('hero.fact2_value'),t('hero.fact2_label')),(nf(C['calculators']),t('glance.calc')),(t('hero.fact3_value'),t('hero.fact3_label'))]
-    glance=(f'<section class="band glance" aria-label="{q(t("hero.facts_label"))}"><ul class="in">'
-            +''.join(f'<li><b class="disp">{v}</b><span>{lb}</span></li>' for v,lb in gl)+'</ul></section>')
+    glance=(f'<section class="band glance" aria-labelledby="gh"><div class="in"><h2 class="h2 ctr" id="gh">{t("glance.h2")}</h2><ul>'
+            +''.join(f'<li><b class="disp">{v}</b><span>{lb}</span></li>' for v,lb in gl)+
+            f'</ul><div class="gcard"><div><h3>{t("glance.card_t")}</h3><p>{t("hero.access_note")}</p></div><a class="btn" href="{APP}">{t("cta.request")}</a></div></div></section>')
 
     # ---------- features hub: chips + a row of tinted cards ----------
     TBH=F['tabs']; HUBMAP=[0,1,3,4,5,6]
@@ -139,7 +142,7 @@ def build(LG):
         tb=TBH[ti]; i=k+1; nm=t(f'hub.{i}.name')
         lis=''.join(f'<li>{ck}<span>{t(f"hub.{i}.c{j}")}</span></li>' for j in range(1,9) if L.has(f'hub.{i}.c{j}'))
         pw,ph=tb['pdim']; shot=callouts(deskimg(tb['phone']))
-        hcards+=(f'<li class="hc" style="--bg:{tb["tint"][1]};--g:{tb["tint"][0]}"><h3>{nm}</h3><p class="hl">{t(f"hub.{i}.lead")}</p><ul class="hk">{lis}</ul>'
+        hcards+=(f'<li class="hc" style="--bg:{tb["tint"][1]};--g:{tb["tint"][0]}"><div class="ht"><h3>{nm}</h3><p class="hl">{t(f"hub.{i}.lead")}</p><ul class="hk">{lis}</ul></div>'
                  f'<div class="hp">{pic(shot,pw,ph,nm)}</div></li>')
         hchips+=f'<button type="button">{nm}</button>'
     harr=lambda d:f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
@@ -152,8 +155,8 @@ def build(LG):
 
     # ---------- why DocRx ----------
     wico=['<path d="M7 3h8l4 4v14H7z M15 3v4h4 M10 12h6 M10 16h6"/>','<path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z M8.5 12l2.5 2.5 4.5-5"/>','<path d="M12 4a4 4 0 100 8 4 4 0 000-8z M4.5 20c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/>']
-    wcols=''.join(f'<li><span class="wi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{wico[i-1]}</svg></span><h3>{t(f"why.{i}.t")}</h3><p>{t(f"why.{i}.d")}</p></li>' for i in (1,2,3))
-    why=f'<section class="band why" aria-labelledby="wh"><div class="in"><div class="wbox"><h2 class="h2" id="wh">{t("why.h2")}</h2><ul class="wcol">{wcols}</ul></div></div></section>'
+    wcols=''.join(f'<li><span class="wi"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{wico[i-1]}</svg></span><h3>{t(f"why.{i}.t")}</h3><p>{t(f"why.{i}.d")}</p></li>' for i in (1,2,3))
+    why=f'<section class="band why" aria-labelledby="wh"><div class="in"><h2 class="h2 ctr" id="wh">{t("why.h2")}</h2><div class="wbox"><ul class="wcol">{wcols}</ul></div></div></section>'
 
     # ---------- desk to pad ----------
     arrH=f'<svg class="h" height="24" viewBox="0 0 340 24" preserveAspectRatio="none" aria-hidden="true"><circle cx="6" cy="12" r="6" fill="{TERRA}"/><path d="M6 12H334" stroke="{TERRA}" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" fill="none"/><circle cx="334" cy="12" r="6" fill="{TERRA}"/></svg>'
@@ -242,11 +245,11 @@ def build(LG):
             f'<figcaption class="by"><span class="av" aria-hidden="true">{ini}</span><span><b>{qn}</b><span>{t("quotes.real_role")}</span></span></figcaption></figure></div></section>')
 
     # ---------- three tiles ----------
-    tar='<span class="ar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></span>'
+    tar='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>'
     tiles=(f'<section class="band tiles" aria-labelledby="th"><div class="in"><h2 class="h2" id="th">{t("tiles.h2")}</h2><div class="tl3">'
-           f'<a class="tile t1" href="#cost"><span class="e">{t("tiles.1.e")}</span><b>{t("picker.h2")}</b>{tar}</a>'
-           f'<a class="tile t2" href="#free" data-fc-go="2"><span class="e">{t("tiles.2.e")}</span><b>{t("tiles.2.t",calculators=nf(C["calculators"]))}</b>{tar}</a>'
-           f'<a class="tile t3" href="#faq" data-open="#faq-count"><span class="e">{t("tiles.3.e")}</span><b>{t("tiles.3.t")}</b>{tar}</a></div></div></section>')
+           f'<a class="tile t1" href="#cost"><span class="e">{t("tiles.1.e")}</span><b>{t("picker.h2")}</b><p>{t("tiles.1.d")}</p><span class="go">{t("tiles.1.a")}{tar}</span></a>'
+           f'<a class="tile t2" href="#free" data-fc-go="2"><span class="e">{t("tiles.2.e")}</span><b>{t("tiles.2.t",calculators=nf(C["calculators"]))}</b><p>{t("tiles.2.d")}</p><span class="go">{t("tiles.2.a")}{tar}</span></a>'
+           f'<a class="tile t3" href="#faq" data-open="#faq-count"><span class="e">{t("tiles.3.e")}</span><b>{t("tiles.3.t")}</b><p>{t("tiles.3.d")}</p><span class="go">{t("tiles.3.a")}{tar}</span></a></div></div></section>')
 
     # ---------- faq ----------
     arrow=f'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2A4942" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -262,9 +265,9 @@ def build(LG):
 <div><div class="grp"><h3 class="g">{t('faq.group_app')}</h3>{acc('faq.app',True)}</div><div class="grp"><h3 class="g">{t('faq.group_price')}</h3>{acc('faq.price')}</div></div></div></section>'''
 
     stp=''.join(f'<li><span class="sn disp">{N(bn(i)) if B else i}</span><div><b>{t(f"steps.{i}.t")}</b><p>{t(f"steps.{i}.d")}</p></div></li>' for i in (1,2,3))
-    steps=(f'<section class="band steps" aria-labelledby="sth"><div class="in"><div class="sbox"><h2 class="h2" id="sth">{t("steps.h2")}</h2>'
-           f'<ol class="stp">{stp}</ol><div class="acts"><a class="btn" href="{APP}">{t("cta.request")}</a></div>'
-           f'<p class="stq"><a href="https://wa.me/{C["whatsappIntl"]}">{t("steps.help")} <span class="num">{C["whatsapp"]}</span></a></p></div></div></section>')
+    steps=(f'<section class="band steps" aria-labelledby="sth"><div class="in sgrid"><div class="sl"><h2 class="h2" id="sth">{t("steps.h2")}</h2>'
+           f'<div class="acts"><a class="btn" href="{APP}">{t("cta.request")}</a><a class="btn ol" href="https://wa.me/{C["whatsappIntl"]}">{t("closing.wa")}</a></div></div>'
+           f'<div class="sr"><ol class="stp">{stp}</ol></div></div></section>')
     closing=(f'<section class="cta-band" aria-labelledby="ch"><div class="in"><div class="cbox"><h2 id="ch">{t("closing.h2")}</h2>'
              f'<div class="acts"><a class="btn cr" href="{APP}">{t("cta.request")}</a><a class="btn ol" href="https://wa.me/{C["whatsappIntl"]}">{t("closing.wa")}</a></div></div></div></section>')
 

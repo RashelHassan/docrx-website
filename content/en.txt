@@ -61,6 +61,8 @@ out.6.t = Keep going when the internet drops
 out.6.d = Keep writing for a while with no connection. Everything saves itself when it is back.
 
 ## At a glance (four numbers). The calculators number comes from the settings file.
+glance.h2 = DocRx at a glance
+glance.card_t = Request access today
 glance.calc = clinical calculators
 
 
@@ -197,6 +199,12 @@ tiles.2.e = Free tools
 tiles.2.t = {calculators} clinical calculators
 tiles.3.e = Counting
 tiles.3.t = How a prescription is counted
+tiles.1.d = Pick patients per day and a package, and see the daily cost.
+tiles.1.a = Try the cost picker
+tiles.2.d = Free to use, right inside the app.
+tiles.2.a = See the calculators
+tiles.3.d = When a prescription counts, and when it does not.
+tiles.3.a = Read the answer
 
 ## Doctors' quotes
 quotes.h2 = What doctors say
@@ -257,7 +265,6 @@ steps.2.t = We confirm your registration
 steps.2.d = Only registered doctors get in, so we check your BMDC registration first.
 steps.3.t = Start writing
 steps.3.d = Your free prescriptions are ready. Set up your pad, add your chamber and print your first prescription.
-steps.help = Any question before you start? Message us on WhatsApp:
 
 # Page not found (404)
 nf.h = Page not found
