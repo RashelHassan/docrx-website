@@ -53,7 +53,7 @@ a:active,button:active,label:active{transform:scale(.97)}
 /* DocRx site. Tokens first, then layout. App screens (.u, .win, .pill ...) come from app.css above. */
 :root{
   --green:#0D3F3A;--ground:#F6F2E9;--surf:#E1EAE5;--field:#C4D7CE;--paper:#FFFFFF;
-  --coral:#EE7B5D;--mid:#2B7468;--coral-t:#F4977E;--terra:#B0432A;--ink:#0D2B25;--muted:#2A4942;--sand:#EDE6D6;--clay:#F7D9CD;--soft:#B9CCC5;
+  --coral:#EE7B5D;--cfill:#C94A2F;--cfill-h:#B3402A;--mid:#2B7468;--coral-t:#F4977E;--terra:#B0432A;--ink:#0D2B25;--muted:#2A4942;--sand:#EDE6D6;--clay:#F7D9CD;--soft:#B9CCC5;
   --line:rgba(13,43,37,.2);--ease:cubic-bezier(.2,0,0,1);
   --disp:'Noto Serif Bengali','Hind Siliguri',Georgia,serif;
   --text:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
@@ -81,12 +81,12 @@ button{font:inherit;color:inherit}
 .lead{font-size:clamp(17px,.5vw + 15px,20px);line-height:1.7;color:var(--muted)}
 .band{padding:clamp(48px,7vw,96px) var(--pad)}
 .in{max-width:1296px;margin-inline:auto}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:999px;background:var(--coral);color:var(--ink);font-weight:600;font-size:20px;line-height:1.2;text-decoration:none;transition:transform .16s var(--ease),background-color .2s var(--ease)}
-.btn:hover{background:#F28D73}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border-radius:999px;background:var(--cfill);color:#fff;font-weight:600;font-size:20px;line-height:1.2;text-decoration:none;transition:transform .16s var(--ease),background-color .2s var(--ease)}
+.btn:hover{background:var(--cfill-h)}
 .btn.lt{background:var(--ground);color:var(--green)}
 .btn.lt:hover{background:#fff}
-.btn.cr{background:var(--coral);color:var(--ink)}
-.btn.cr:hover{background:#F28D73}
+.btn.cr{background:var(--cfill);color:#fff}
+.btn.cr:hover{background:var(--cfill-h)}
 .btn.ol{background:transparent;color:var(--green);box-shadow:inset 0 0 0 2px var(--green)}
 .btn.ol:hover{background:rgba(13,63,58,.08)}
 .dk .btn.ol,.cta-band .btn.ol{color:var(--ground);box-shadow:inset 0 0 0 2px rgba(246,242,233,.7)}
@@ -102,7 +102,7 @@ button{font:inherit;color:inherit}
 @media (min-width:700px){.v-w{display:block}.v-p{display:none}}
 
 /* announcement bar */
-.ann{background:var(--coral);color:var(--ink);font-size:16px;line-height:1.4}
+.ann{background:var(--cfill);color:#fff;font-size:16px;line-height:1.4}
 .ann .in{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:0 14px;padding:4px var(--pad);min-height:44px;text-align:center}
 .ann span{text-wrap:balance}
 .ann a{display:inline-flex;align-items:center;min-height:40px;font-weight:600;text-underline-offset:3px}
@@ -116,8 +116,8 @@ button{font:inherit;color:inherit}
 .top nav{display:none;align-items:center;gap:6px;margin-right:8px}
 .top nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:17px;font-weight:500;text-decoration:none;border-radius:999px}
 .top nav a:hover{background:var(--surf)}
-.top .go{display:none;background:var(--coral);color:var(--ink)}
-.top .go:hover{background:#F28D73}
+.top .go{display:none;background:var(--cfill);color:#fff}
+.top .go:hover{background:var(--cfill-h)}
 @media (min-width:520px){.top .go{display:inline-flex;min-height:44px;padding:0 22px;font-size:17px}}
 @media (min-width:860px){.top nav{display:flex}}
 
@@ -468,7 +468,7 @@ html:not([lang=en]) .qbox h2{letter-spacing:0;text-transform:none;font-size:17px
 .qbox q{display:block;font-family:var(--disp);font-weight:700;font-size:clamp(26px,2vw + 16px,46px);line-height:1.35;quotes:none}
 .qbox blockquote p{margin-top:16px;font-size:clamp(16px,.4vw + 14px,20px);line-height:1.7;color:var(--soft);max-width:60ch}
 .qbox .by{margin-top:clamp(22px,3vw,36px);display:flex;align-items:center;gap:14px}
-.qbox .av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--coral);color:var(--ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
+.qbox .av{flex:none;width:52px;height:52px;border-radius:50%;background:var(--cfill);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px}
 .qbox .by b{display:block;font-weight:600;font-size:18px;line-height:1.4}
 .qbox .by span span{display:block;font-size:15px;line-height:1.4;color:var(--soft)}
 html[lang=en] .qbox q{line-height:1.25;letter-spacing:-.01em}
@@ -483,7 +483,7 @@ html:not([lang=en]) .tile .e{letter-spacing:0;text-transform:none;font-size:16px
 .tile b{font-family:var(--disp);font-weight:700;font-size:clamp(24px,1.2vw + 17px,34px);line-height:1.3;text-wrap:balance}
 .tile .ar{align-self:flex-end;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;transition:transform .2s var(--ease)}
 .t1{background:var(--green);color:var(--ground)}.t1 .ar{background:var(--coral);color:var(--ink)}
-.t2{background:var(--coral);color:var(--ink)}.t2 .ar{background:var(--ink);color:var(--coral)}
+
 .t3{background:var(--surf);color:var(--green)}.t3 .ar{background:var(--green);color:var(--ground)}
 @media (hover:hover){.tile:hover{transform:translateY(-4px)}.tile:hover .ar{transform:translate(3px,-3px)}}
 .tile:focus-visible{outline:3px solid var(--green);outline-offset:3px}
@@ -543,7 +543,7 @@ footer.ft a{padding:0 6px}
 .tile{gap:14px;justify-content:flex-start;min-height:300px}
 .tile p{font-size:clamp(16px,.3vw + 14px,18px);line-height:1.6;max-width:34ch}
 .tile .go{margin-top:auto;padding-top:16px;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:600;font-size:18px;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
-.t1{background:var(--coral);color:var(--ink)}
+.t1{background:var(--cfill);color:#fff}
 .t2{background:var(--mid);color:#fff}
 .t3{background:var(--surf);color:var(--green)}
 @media (hover:hover){.tile:hover .go svg{transform:translate(3px,-3px)}}
