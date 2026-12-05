@@ -104,4 +104,9 @@ $$("#quotes").forEach(function(sec){
   pv.addEventListener("click",function(){step(-1)});nx.addEventListener("click",function(){step(1)});
   row.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
 });
+
+/* 7. outcomes accordion: one item always stays open, so the picture never goes blank */
+$$(".o-i summary").forEach(function(sm){
+  sm.addEventListener("click",function(e){if(sm.parentNode.open)e.preventDefault()});
+});
 })();

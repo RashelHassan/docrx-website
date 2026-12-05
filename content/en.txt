@@ -46,6 +46,25 @@ hero.hint_on = Turn on to hide the header
 hero.hint_sample = Sample prescription. All names and details are fictional.
 hero.pad_label = Sample prescription: type a name and the medicine list appears
 
+## What you get (the accordion, six outcomes). Heading, then six title + text pairs.
+out.h2 = Less typing, more time with your patients
+out.label = What DocRx does for you
+out.1.t = Type a few letters, pick the medicine
+out.1.d = Brand or generic, with the company beside it. The dose is pre-filled, and last visit's medicines come over in one tap.
+out.2.t = Print on the pad you already have
+out.2.d = Switch on pad mode and the header is left out, so the prescription fits your pre-printed pad or letterhead.
+out.3.t = Possible conditions, with a red flag
+out.3.d = Type the symptoms and findings. You get a list of possible conditions with their sources, and a warning for the dangerous ones. The decision stays yours.
+out.4.t = The patient's history, ready when you pick them
+out.4.d = Long-term conditions and the medicines from the last visit appear as soon as you select the patient.
+out.5.t = Reception gets the patient ready
+out.5.d = Your assistant books and checks in patients and notes the vitals in DocRx Desk. They show on your prescription, so nobody types them twice.
+out.6.t = Keep going when the internet drops
+out.6.d = Keep writing for a while with no connection. Everything saves itself when it is back.
+
+## At a glance (four numbers). The calculators number comes from the settings file.
+glance.calc = clinical calculators
+
 ## Feature tabs (the seven tabs). Each tab has a name, a heading and one or more paragraphs: p1, p2, ...
 tabs.h2 = Everything in your chamber, beautifully in one app
 tabs.lead = 

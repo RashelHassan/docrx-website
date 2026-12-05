@@ -110,6 +110,27 @@ def build(LG):
 <div class="v-p" style="width:100%;max-width:520px">{pic(hero_ph,390,620,padlabel)}</div>
 </div></div></div></section>'''
 
+    # ---------- outcomes accordion + at a glance ----------
+    TB=F['tabs']
+    OUT=[(TB[0]['phone'],TB[0]['pdim'],TB[0]['tint'][0]),(TB[3]['phone'],TB[3]['pdim'],TB[3]['tint'][0]),(TB[1]['phone'],TB[1]['pdim'],TB[1]['tint'][0]),
+         (TB[4]['phone'],TB[4]['pdim'],TB[4]['tint'][0]),(TB[5]['phone'],TB[5]['pdim'],TB[5]['tint'][0]),(F['car_comp'][3],[350,250],TB[6]['tint'][0])]
+    oi=L.items('out','.t')
+    items='';stage='';css_o=''
+    for k,i in enumerate(oi):
+        pic_h,(pw,ph),tint=OUT[k]; ttl=t(f'out.{i}.t')
+        ph_html=callouts(deskimg(pic_h))
+        items+=(f'<details class="o-i" id="o{k}"{" open" if k==0 else ""} name="outc"><summary><span>{ttl}</span><span class="pm" aria-hidden="true"></span></summary>'
+                f'<div class="o-b"><p>{t(f"out.{i}.d")}</p><div class="o-m" style="--g:{tint}">{pic(ph_html,pw,ph,ttl)}</div></div></details>')
+        stage+=f'<div class="o-s s{k}" style="--g:{tint}">{pic(ph_html,pw,ph,ttl)}</div>'
+        css_o+=f'.o-w:has(#o{k}[open]) .s{k}{{display:flex}}'
+    css_o+='.o-w:not(:has(.o-i[open])) .s0{display:flex}'
+    outcomes=f'''<section class="band acc-band" id="outcomes" aria-labelledby="oh"><div class="in o-w"><div class="o-l"><h2 class="h2" id="oh">{t('out.h2')}</h2>
+<div class="o-list" role="group" aria-label="{q(t('out.label'))}">{items}</div><p class="o-cta"><a class="btn cr" href="{APP}">{t('cta.request')}</a></p></div>
+<div class="o-r" aria-hidden="false"><div class="o-st">{stage}</div></div></div></section>'''
+    gl=[(t('hero.fact1_value'),t('hero.fact1_label')),(t('hero.fact2_value'),t('hero.fact2_label')),(nf(C['calculators']),t('glance.calc')),(t('hero.fact3_value'),t('hero.fact3_label'))]
+    glance=(f'<section class="band glance" aria-label="{q(t("hero.facts_label"))}"><ul class="in">'
+            +''.join(f'<li><b class="disp">{v}</b><span>{lb}</span></li>' for v,lb in gl)+'</ul></section>')
+
     # ---------- tabs ----------
     TABS=F['tabs']; n=len(TABS)
     radios=''.join(f'<input type="radio" name="tb" id="tb{i}"{" checked" if i==0 else ""}>' for i in range(n))
@@ -244,7 +265,7 @@ def build(LG):
            'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Plus+Jakarta+Sans:wght@400..700&family=Inter:wght@400;500;600&family=Lora:wght@600;700&family=Hind+Siliguri:wght@400;500&display=swap')
     DIGITS='https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF%2C.%25%2B%E0%A7%B3&display=swap'
     fav='data:image/svg+xml;base64,'+rd('docrx-mark.b64')
-    return dict(L=L,q=q,t=t,B=B,FN=FN,header=header,footer=footer,hero=hero,tabs=tabs,diagram=diagram,allow=allow,ladder=ladder,picker=picker,free=free,quotes=quotes,faq=faq,closing=closing,steps=steps,tab_css=tab_css,FONTS=FONTS,DIGITS=DIGITS,fav=fav)
+    return dict(L=L,q=q,t=t,B=B,FN=FN,header=header,footer=footer,hero=hero,outcomes=outcomes,glance=glance,out_css=css_o,tabs=tabs,diagram=diagram,allow=allow,ladder=ladder,picker=picker,free=free,quotes=quotes,faq=faq,closing=closing,steps=steps,tab_css=tab_css,FONTS=FONTS,DIGITS=DIGITS,fav=fav)
 
 def meta(S,title,desc,page,og_title=None,og_desc=None):
     q,B=S['q'],S['B']; LGc='bn' if B else 'en'
@@ -280,9 +301,9 @@ def shell(S,title,desc,page,body,extra_css='',og_title=None,og_desc=None):
 
 def home(LG):
     S=build(LG); t=S['t']
-    body=(S['header']('')+f'\n<main id="main">{S["hero"]}{S["tabs"]}{S["diagram"]}{S["allow"]}{S["ladder"]}{S["picker"]}{S["free"]}{S["quotes"]}{S["faq"]}{S["steps"]}{S["closing"]}</main>\n'
+    body=(S['header']('')+f'\n<main id="main">{S["hero"]}{S["outcomes"]}{S["glance"]}{S["tabs"]}{S["diagram"]}{S["allow"]}{S["ladder"]}{S["picker"]}{S["free"]}{S["quotes"]}{S["faq"]}{S["steps"]}{S["closing"]}</main>\n'
           +S['footer']+f'\n<script>{rd("site.js")}</script>')
-    return shell(S,t('site.title'),t('site.description'),'home',body,S['tab_css'],t('site.og_title'),t('site.og_description'))
+    return shell(S,t('site.title'),t('site.description'),'home',body,S['tab_css']+S['out_css'],t('site.og_title'),t('site.og_description'))
 
 def legal(LG,kind):
     S=build(LG); t=S['t']; L=S['L']; B=S['B']; esc=S['q']
