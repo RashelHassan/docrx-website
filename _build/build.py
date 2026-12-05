@@ -131,29 +131,34 @@ def build(LG):
     glance=(f'<section class="band glance" aria-label="{q(t("hero.facts_label"))}"><ul class="in">'
             +''.join(f'<li><b class="disp">{v}</b><span>{lb}</span></li>' for v,lb in gl)+'</ul></section>')
 
-    # ---------- tabs ----------
-    TABS=F['tabs']; n=len(TABS)
-    radios=''.join(f'<input type="radio" name="tb" id="tb{i}"{" checked" if i==0 else ""}>' for i in range(n))
-    labels=''.join(f'<label for="tb{i}"><i class="dt" style="background:{tb["tint"][2]}"></i>{t(f"tabs.{i+1}.name")}</label>' for i,tb in enumerate(TABS))
-    panels=''
-    for i,tb in enumerate(TABS):
-        hh=t(f'tabs.{i+1}.h')
-        w=callouts(deskimg(tb['wide'])); ph=callouts(deskimg(tb['phone']))
-        wd,hd=tb['wdim']; wp,hp=tb['pdim']
-        stg=(f'<div class="v-w">{pic(w,wd,hd,hh)}</div><div class="v-p">{pic(ph,wp,hp,hh)}</div>')
-        ptxt=''.join(f'<p>{t(f"tabs.{i+1}.p{j}")}</p>' for j in range(1,9) if L.has(f'tabs.{i+1}.p{j}'))
-        panels+=f'<div class="pn pn{i}" style="--bg:{tb["tint"][1]}"><div class="tx"><h3>{hh}</h3>{ptxt}</div><div class="stg" style="--g:{tb["tint"][0]}">{stg}</div></div>'
-    tab_css=''.join(f'#tb{i}:checked~.pan .pn{i}{{display:block}}#tb{i}:checked~.tl label:nth-child({i+1}){{background:{GREEN};color:#E4EBE8;border-color:{GREEN}}}#tb{i}:focus-visible~.tl label:nth-child({i+1}){{outline:3px solid {GREEN};outline-offset:3px}}.sc .pan .pn{i}{{background:{TABS[i]["tint"][1]}}}' for i in range(n))
-    tab_css+='@media (min-width:1100px){'+''.join(f'#tb{i}:checked~.pan .pn{i}{{display:grid}}' for i in range(n))+'}'
-    lead=t('tabs.lead')
-    tabs=f'''<section class="band" id="features" aria-labelledby="fh"><div class="in"><h2 class="h2" id="fh" style="text-align:center">{t('tabs.h2')}</h2>
-{f'<p class="lead" style="text-align:center;margin-top:12px">{lead}</p>' if lead else ''}
-<div class="sc" style="margin-top:32px">{radios}<div class="tl" role="presentation">{labels}</div><div class="pan">{panels}</div></div></div></section>'''
+    # ---------- features hub: chips + a row of tinted cards ----------
+    TBH=F['tabs']; HUBMAP=[0,1,3,4,5,6]
+    ck='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#0D3F3A"/><path d="M7 12.5l3.2 3.2L17 8.8" stroke="#F6F2E9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    hcards='';hchips=''
+    for k,ti in enumerate(HUBMAP):
+        tb=TBH[ti]; i=k+1; nm=t(f'hub.{i}.name')
+        lis=''.join(f'<li>{ck}<span>{t(f"hub.{i}.c{j}")}</span></li>' for j in range(1,9) if L.has(f'hub.{i}.c{j}'))
+        pw,ph=tb['pdim']; shot=callouts(deskimg(tb['phone']))
+        hcards+=(f'<li class="hc" style="--bg:{tb["tint"][1]};--g:{tb["tint"][0]}"><h3>{nm}</h3><p class="hl">{t(f"hub.{i}.lead")}</p><ul class="hk">{lis}</ul>'
+                 f'<div class="hp">{pic(shot,pw,ph,nm)}</div></li>')
+        hchips+=f'<button type="button">{nm}</button>'
+    harr=lambda d:f'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{d}"/></svg>'
+    hctl=(f'<div class="hctl"><button type="button" class="fc-btn pv" data-hub="pv" aria-label="{q(t("free.prev"))}">{harr("M19 12H5M12 5l-7 7 7 7")}</button>'
+          f'<button type="button" class="fc-btn nx" data-hub="nx" aria-label="{q(t("free.next"))}">{harr("M5 12h14M12 5l7 7-7 7")}</button></div>')
+    tabs=(f'<section class="band hub" id="features" aria-labelledby="fh"><div class="in"><div class="hub-h"><h2 class="h2" id="fh">{t('hub.h2')}</h2>{hctl}</div>'
+          f'<div class="chips2" role="group" aria-label="{q(t("hub.aria"))}">{hchips}</div></div>'
+          f'<ul class="hub-row" tabindex="0" aria-label="{q(t("hub.aria"))}">{hcards}</ul></section>')
+    tab_css=''
+
+    # ---------- why DocRx ----------
+    wico=['<path d="M7 3h8l4 4v14H7z M15 3v4h4 M10 12h6 M10 16h6"/>','<path d="M12 3l8 3v6c0 4.5-3.4 7.8-8 9-4.6-1.2-8-4.5-8-9V6z M8.5 12l2.5 2.5 4.5-5"/>','<path d="M12 4a4 4 0 100 8 4 4 0 000-8z M4.5 20c.8-3.6 3.7-5.5 7.5-5.5s6.7 1.9 7.5 5.5"/>']
+    wcols=''.join(f'<li><span class="wi"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{wico[i-1]}</svg></span><h3>{t(f"why.{i}.t")}</h3><p>{t(f"why.{i}.d")}</p></li>' for i in (1,2,3))
+    why=f'<section class="band why" aria-labelledby="wh"><div class="in"><div class="wbox"><h2 class="h2" id="wh">{t("why.h2")}</h2><ul class="wcol">{wcols}</ul></div></div></section>'
 
     # ---------- desk to pad ----------
     arrH=f'<svg class="h" height="24" viewBox="0 0 340 24" preserveAspectRatio="none" aria-hidden="true"><circle cx="6" cy="12" r="6" fill="{TERRA}"/><path d="M6 12H334" stroke="{TERRA}" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" fill="none"/><circle cx="334" cy="12" r="6" fill="{TERRA}"/></svg>'
     arrV=f'<svg class="v" width="40" height="64" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 4V52" fill="none" stroke="{TERRA}" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round"/><path d="M12 46L20 58L28 46" fill="none" stroke="{TERRA}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    diagram=f'''<section class="band" style="background:var(--sand)" aria-labelledby="dh"><div class="in"><h2 class="h2" id="dh" style="text-align:center">{t('diagram.h2')}</h2>
+    diagram=f'''<section class="band demo" id="demo" aria-labelledby="dh"><div class="in"><h2 class="h2" id="dh" style="text-align:center">{t('diagram.h2')}</h2>
 <p class="lead" style="text-align:center;margin:12px auto 0;max-width:700px">{t('diagram.lead')}</p>
 <div class="dg"><div class="cd u" lang="en"><span class="pill lab">{t('diagram.reception')}</span>{F["desk_vitals"]}</div><div class="lk">{arrH}{arrV}</div><div class="cd u" lang="en"><span class="pill lab">{t('diagram.doctor')}</span>{F["pad_oe"]}</div></div></div></section>'''
 
@@ -265,7 +270,7 @@ def build(LG):
            'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Plus+Jakarta+Sans:wght@400..700&family=Inter:wght@400;500;600&family=Lora:wght@600;700&family=Hind+Siliguri:wght@400;500&display=swap')
     DIGITS='https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF%2C.%25%2B%E0%A7%B3&display=swap'
     fav='data:image/svg+xml;base64,'+rd('docrx-mark.b64')
-    return dict(L=L,q=q,t=t,B=B,FN=FN,header=header,footer=footer,hero=hero,outcomes=outcomes,glance=glance,out_css=css_o,tabs=tabs,diagram=diagram,allow=allow,ladder=ladder,picker=picker,free=free,quotes=quotes,faq=faq,closing=closing,steps=steps,tab_css=tab_css,FONTS=FONTS,DIGITS=DIGITS,fav=fav)
+    return dict(L=L,q=q,t=t,B=B,FN=FN,header=header,footer=footer,hero=hero,outcomes=outcomes,glance=glance,why=why,out_css=css_o,tabs=tabs,diagram=diagram,allow=allow,ladder=ladder,picker=picker,free=free,quotes=quotes,faq=faq,closing=closing,steps=steps,tab_css=tab_css,FONTS=FONTS,DIGITS=DIGITS,fav=fav)
 
 def meta(S,title,desc,page,og_title=None,og_desc=None):
     q,B=S['q'],S['B']; LGc='bn' if B else 'en'
@@ -301,7 +306,7 @@ def shell(S,title,desc,page,body,extra_css='',og_title=None,og_desc=None):
 
 def home(LG):
     S=build(LG); t=S['t']
-    body=(S['header']('')+f'\n<main id="main">{S["hero"]}{S["outcomes"]}{S["glance"]}{S["tabs"]}{S["diagram"]}{S["allow"]}{S["ladder"]}{S["picker"]}{S["free"]}{S["quotes"]}{S["faq"]}{S["steps"]}{S["closing"]}</main>\n'
+    body=(S['header']('')+f'\n<main id="main">{S["hero"]}{S["outcomes"]}{S["glance"]}{S["tabs"]}{S["why"]}{S["diagram"]}{S["allow"]}{S["ladder"]}{S["picker"]}{S["free"]}{S["quotes"]}{S["faq"]}{S["steps"]}{S["closing"]}</main>\n'
           +S['footer']+f'\n<script>{rd("site.js")}</script>')
     return shell(S,t('site.title'),t('site.description'),'home',body,S['tab_css']+S['out_css'],t('site.og_title'),t('site.og_description'))
 

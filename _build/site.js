@@ -76,7 +76,7 @@ $$(".fc").forEach(function(fc){
 /* 5. gentle reveal as sections are reached (does nothing without IntersectionObserver) */
 if("IntersectionObserver" in window){
   var vh=innerHeight,seen=new Map();
-  var RV=".band .h2,.band .lead,.band .small,.band .pc,.band .sc,.band .dg,.band .fc-stage,.band .fc-tabs,.qc,.acw,.cta-band .in";
+  var RV=".band .h2,.band .lead,.band .small,.band .pc,.band .dg,.band .fc-stage,.band .fc-tabs,.qc,.acw,.cta-band .in";
   var hidden=function(el){var r=el.getBoundingClientRect();return r.top>vh*.92};
   $$(RV).forEach(function(el){
     if(!hidden(el))return;
@@ -108,5 +108,26 @@ $$("#quotes").forEach(function(sec){
 /* 7. outcomes accordion: one item always stays open, so the picture never goes blank */
 $$(".o-i summary").forEach(function(sm){
   sm.addEventListener("click",function(e){if(sm.parentNode.open)e.preventDefault()});
+});
+
+/* 8. features hub: chips and arrows move the card row */
+$$(".hub").forEach(function(h){
+  var row=$(".hub-row",h),cards=$$(".hc",row),chips=$$(".chips2 button",h),pv=$("[data-hub=pv]",h),nx=$("[data-hub=nx]",h),raf=0;
+  h.classList.add("js");
+  var padL=function(){return parseFloat(getComputedStyle(row).paddingLeft)||0};
+  var pos=function(c){return c.offsetLeft-padL()};
+  var cur=function(){
+    if(row.scrollLeft+row.clientWidth>=row.scrollWidth-4)return cards.length-1;
+    var best=0,d=1e9;cards.forEach(function(c,i){var x=Math.abs(pos(c)-row.scrollLeft);if(x<d){d=x;best=i}});return best;
+  };
+  var upd=function(){
+    var i=cur();chips.forEach(function(c,j){c.setAttribute("aria-current",j===i)});
+    pv.disabled=row.scrollLeft<=4;nx.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-4;
+  };
+  var go=function(i){i=Math.max(0,Math.min(cards.length-1,i));row.scrollTo({left:pos(cards[i]),behavior:reduce?"auto":"smooth"})};
+  chips.forEach(function(c,i){c.addEventListener("click",function(){go(i)})});
+  pv.addEventListener("click",function(){go(cur()-1)});nx.addEventListener("click",function(){go(cur()+1)});
+  row.addEventListener("scroll",function(){cancelAnimationFrame(raf);raf=requestAnimationFrame(upd)},{passive:true});
+  addEventListener("resize",upd);upd();
 });
 })();

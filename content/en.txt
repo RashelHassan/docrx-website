@@ -65,35 +65,52 @@ out.6.d = Keep writing for a while with no connection. Everything saves itself w
 ## At a glance (four numbers). The calculators number comes from the settings file.
 glance.calc = clinical calculators
 
-## Feature tabs (the seven tabs). Each tab has a name, a heading and one or more paragraphs: p1, p2, ...
-tabs.h2 = Everything in your chamber, beautifully in one app
-tabs.lead = 
-tabs.1.name = Write
-tabs.1.h = Start typing a medicine name and the list appears
-tabs.1.p1 = Brand or generic, a few letters bring up the medicine with its company. Then choose or type the dose, when to take it, how many days and any special instructions.
-tabs.1.p2 = Bring medicines from a previous prescription into the current one in one tap.
-tabs.2.name = Diagnosis helper
-tabs.2.h = Type the symptoms, get a list of possible conditions and a red flag
-tabs.2.p1 = From the symptoms and test findings you get a list of possible conditions. Each guideline shows its source, for example WHO. The red flag warns you about the most dangerous conditions.
-tabs.2.p2 = If it helps, add it to the prescription in one tap, or add it to your own guidelines. The decision is yours.
-tabs.3.name = Guidelines
-tabs.3.h = 11 national guidelines, each with its source
-tabs.3.p1 = Protocols for 11 conditions, including dengue, high blood pressure, diabetes, pneumonia, asthma and TB, are laid out as cards. Each one names the issuing body and the year.
-tabs.3.p2 = You can add AI-made guidelines to your list, but only after a specialist doctor has fully reviewed them.
-tabs.4.name = Prescription
-tabs.4.h = Preview before you print
-tabs.4.p1 = Name, details, history, medicines and advice, neatly on one page or across several pages.
-tabs.4.p2 = Choose black and white for crisp printing on your own pad, or save a PDF to email or share.
-tabs.5.name = Patient history
-tabs.5.h = The patient's past history at your fingertips
-tabs.5.p1 = Long-term conditions and the medicines given at the last visit appear as soon as you select the patient. Copy from a previous prescription in one tap when needed.
-tabs.5.p2 = Keep test results on file so comparing at the next visit is easy.
-tabs.6.name = Desk
-tabs.6.h = DocRx Desk, a separate app for reception
-tabs.6.p1 = Your assistant books patients and checks them in when they arrive at the chamber. When you call the next patient, reception's screen shows it at once. Works on a mobile phone too.
-tabs.7.name = Today's summary
-tabs.7.h = Everything at a glance before the day starts
-tabs.7.p1 = Today's patients, unfinished drafts, follow-ups due and how many prescriptions are left, all on the dashboard.
+
+## Features hub (chips + cards). Per card: name, lead, then ticked lines c1, c2, ...
+hub.h2 = Everything in your chamber, beautifully in one app
+hub.aria = Features
+hub.1.name = Write
+hub.1.lead = Start typing and the medicine list appears.
+hub.1.c1 = Brand or generic, with the company
+hub.1.c2 = Dose, timing and days in a few taps
+hub.1.c3 = Last visit's medicines in one tap
+hub.2.name = Diagnosis and guidelines
+hub.2.lead = Help with the thinking. The decision stays yours.
+hub.2.c1 = Possible conditions from the symptoms
+hub.2.c2 = A red flag for the dangerous ones
+hub.2.c3 = National guidelines, each with its source
+hub.2.c4 = AI-made guidelines only after a specialist's review
+hub.3.name = Prescription and your pad
+hub.3.lead = See it before you print.
+hub.3.c1 = Name, details, history, medicines and advice on one page
+hub.3.c2 = Long ones split into pages by themselves
+hub.3.c3 = Black and white for your own pad, or a PDF
+hub.4.name = Patient history
+hub.4.lead = The past visits, at your fingertips.
+hub.4.c1 = Long-term conditions as soon as you pick the patient
+hub.4.c2 = Date and medicines of the last visit
+hub.4.c3 = Test results kept for the next visit
+hub.5.name = DocRx Desk
+hub.5.lead = A separate app for your reception.
+hub.5.c1 = Your assistant books and checks patients in
+hub.5.c2 = Vitals typed once, shown on your prescription
+hub.5.c3 = You call the next patient, reception sees it at once
+hub.5.c4 = Works on a mobile phone too
+hub.6.name = Today's summary
+hub.6.lead = The day at a glance.
+hub.6.c1 = Today's patients
+hub.6.c2 = Unfinished drafts
+hub.6.c3 = Follow-ups due
+hub.6.c4 = Prescriptions left
+
+## Why DocRx (dark box, three columns)
+why.h2 = Why DocRx
+why.1.t = Built around a chamber
+why.1.d = Your pad, your patients, your assistant at the desk. Everything is arranged the way a chamber works.
+why.2.t = The decision stays with you
+why.2.d = AI and guidelines only help. Every diagnosis and prescription is your call.
+why.3.t = Private and checked
+why.3.d = Only BMDC-registered doctors get in. Patient information stays in your account.
 
 ## Short notes drawn on top of the app screens
 callout.add_one_tap_preset = One tap to add, dose pre-filled
