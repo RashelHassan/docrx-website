@@ -319,9 +319,9 @@ def notfound():
     Sb=build('bn'); Se=build('en'); tb,te=Sb['t'],Se['t']; esc=Sb['q']
     LOGO='data:image/svg+xml;base64,'+rd('docrx-logo-dark.b64')
     body=(f'<main id="main" class="nf"><img src="{LOGO}" alt="DocRx" width="94" height="30"><h1>{esc(tb("nf.h"))}</h1><p>{esc(tb("nf.p"))}</p>'
-          f'<p><a class="btn" href="/">{esc(tb("nf.home"))}</a></p><hr><h1 lang="en">{esc(te("nf.h"))}</h1><p lang="en">{esc(te("nf.p"))}</p>'
+          f'<p><a class="btn" href="/">{esc(tb("nf.home"))}</a></p><hr><h2 lang="en">{esc(te("nf.h"))}</h2><p lang="en">{esc(te("nf.p"))}</p>'
           f'<p><a class="btn" href="/en.html" lang="en">{esc(te("nf.home"))}</a></p></main>')
-    return shell(Sb,tb('nf.h')+' · DocRx',tb('nf.p'),'404',body,'.nf{max-width:560px;margin:0 auto;padding:clamp(40px,8vw,96px) var(--pad);text-align:left}.nf img{height:30px;width:auto;margin-bottom:28px;background:var(--green);padding:10px 14px;border-radius:8px;box-sizing:content-box}.nf h1{font-family:var(--disp);font-weight:700;font-size:clamp(26px,2vw + 16px,36px);line-height:1.4;color:var(--green)}.nf p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(--muted)}.nf hr{border:0;border-top:1px solid var(--line);margin:40px 0 32px}.nf .btn{margin-top:8px}')
+    return shell(Sb,tb('nf.h')+' · DocRx',tb('nf.p'),'404',body,'.nf{max-width:560px;margin:0 auto;padding:clamp(40px,8vw,96px) var(--pad);text-align:left}.nf img{height:30px;width:auto;margin-bottom:28px;background:var(--green);padding:10px 14px;border-radius:8px;box-sizing:content-box}.nf h1,.nf h2{font-family:var(--disp);font-weight:700;font-size:clamp(26px,2vw + 16px,36px);line-height:1.4;color:var(--green)}.nf p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(--muted)}.nf hr{border:0;border-top:1px solid var(--line);margin:40px 0 32px}.nf .btn{margin-top:8px}')
 
 def extras():
     for asset in ('favicon.svg','favicon-32x32.png','favicon-192x192.png','apple-touch-icon.png','site.webmanifest'):
