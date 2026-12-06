@@ -159,8 +159,8 @@ def build(LG):
     why=f'<section class="band why" aria-labelledby="wh"><div class="in"><h2 class="h2 ctr" id="wh">{t("why.h2")}</h2><div class="wbox"><ul class="wcol">{wcols}</ul></div></div></section>'
 
     # ---------- desk to pad ----------
-    arrH=f'<svg class="h" height="24" viewBox="0 0 340 24" preserveAspectRatio="none" aria-hidden="true"><circle cx="6" cy="12" r="6" fill="{TERRA}"/><path d="M6 12H334" stroke="{TERRA}" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" fill="none"/><circle cx="334" cy="12" r="6" fill="{TERRA}"/></svg>'
-    arrV=f'<svg class="v" width="40" height="64" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 4V52" fill="none" stroke="{TERRA}" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round"/><path d="M12 46L20 58L28 46" fill="none" stroke="{TERRA}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    arrH=f'<svg class="h" height="24" viewBox="0 0 340 24" preserveAspectRatio="none" aria-hidden="true"><circle cx="6" cy="12" r="6" fill="currentColor"/><path d="M6 12H334" stroke="currentColor" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" fill="none"/><circle cx="334" cy="12" r="6" fill="currentColor"/></svg>'
+    arrV=f'<svg class="v" width="40" height="64" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 4V52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round"/><path d="M12 46L20 58L28 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     diagram=f'''<section class="band demo" id="demo" aria-labelledby="dh"><div class="in"><h2 class="h2" id="dh" style="text-align:center">{t('diagram.h2')}</h2>
 <p class="lead" style="text-align:center;margin:12px auto 0;max-width:700px">{t('diagram.lead')}</p>
 <div class="dg"><div class="cd u" lang="en"><span class="pill lab">{t('diagram.reception')}</span>{F["desk_vitals"]}</div><div class="lk">{arrH}{arrV}</div><div class="cd u" lang="en"><span class="pill lab">{t('diagram.doctor')}</span>{F["pad_oe"]}</div></div></div></section>'''
