@@ -279,7 +279,7 @@ def build(LG):
 
 def meta(S,title,desc,page,og_title=None,og_desc=None):
     q,B=S['q'],S['B']; LGc='bn' if B else 'en'
-    og=f'<meta name="theme-color" content="#0D3F3A"><meta property="og:type" content="website"><meta property="og:title" content="{q(og_title or title)}"><meta property="og:description" content="{q(og_desc or desc)}"><meta property="og:locale" content="{"bn_BD" if B else "en_GB"}"><meta name="twitter:card" content="summary_large_image">'
+    og=f'<meta name="theme-color" content="#0D3F3A"><meta property="og:type" content="website"><meta property="og:site_name" content="DocRx"><meta property="og:title" content="{q(og_title or title)}"><meta property="og:description" content="{q(og_desc or desc)}"><meta property="og:locale" content="{"bn_BD" if B else "en_GB"}"><meta name="twitter:card" content="summary_large_image">'
     base=C['siteUrl'].rstrip('/') if C.get('siteUrl') else ''
     if base and page in FILES[LGc]:
         def public_url(lang):
@@ -291,8 +291,13 @@ def meta(S,title,desc,page,og_title=None,og_desc=None):
     img=C.get('ogImage') or (base+'/og.png' if base and os.path.exists(ROOT+'og.png') else '')
     if img: og+=f'<meta property="og:image" content="{q(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{q(img)}">'
     if page=='home':
-        ld={"@context":"https://schema.org","@type":"SoftwareApplication","name":"DocRx","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":LGc,"description":desc,"offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}
-        if base: ld["url"]=public_url(LGc)
+        app={"@type":"SoftwareApplication","name":"DocRx","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":LGc,"description":desc,"offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}
+        if base: app["url"]=public_url(LGc)
+        graph=[app]
+        # Google site names are declared on the domain root homepage only.
+        if base and LGc=='bn':
+            graph.insert(0,{"@type":"WebSite","name":"DocRx","alternateName":"docrxbd.com","url":base+'/'})
+        ld={"@context":"https://schema.org","@graph":graph}
         og+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace('</','<\\/')+'</script>'
     return og
 
