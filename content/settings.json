@@ -4,9 +4,11 @@
  "deskUrl": "https://docrx-desk.vercel.app/",
  "whatsapp": "01975642257",
  "whatsappIntl": "8801975642257",
- "siteUrl": "",
+ "siteUrl": "https://docrxbd.com",
  "ogImage": "",
- "announcement": {"show": true},
+ "announcement": {
+  "show": true
+ },
  "calculators": 19,
  "pricing": {
   "workDays": 26,
