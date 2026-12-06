@@ -306,6 +306,7 @@ def shell(S,title,desc,page,body,extra_css='',og_title=None,og_desc=None):
     q,B=S['q'],S['B']
     og=meta(S,title,desc,page,og_title,og_desc)
     doc=f'''<!doctype html><html lang="{'bn' if B else 'en'}"><head><meta charset="utf-8"><!-- GENERATED FILE. Do not edit here. Change the words in content/bn.txt or content/en.txt; prices and links in content/settings.json. --><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>/* Normalize the legacy homepage file URL. */if(location.pathname==="/index.html")location.replace("/"+location.search+location.hash);</script>
 <title>{q(title)}</title><meta name="description" content="{q(desc)}"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">{og}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="{S['FONTS']}"><link rel="stylesheet" href="{S['DIGITS']}">
