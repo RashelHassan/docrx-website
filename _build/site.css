@@ -504,3 +504,8 @@ footer.ft a{padding:0 6px}
 .wcol{margin-top:0}
 .stp{gap:44px}
 .stp li:not(:last-child)::after{bottom:-36px}
+
+/* The hero switch is functional UI, kept outside the decorative aria-hidden artwork. */
+.h-r .pnl{position:relative}
+.hero-pad-switch{position:absolute;left:24px;top:24px;z-index:4}
+@media(max-width:699px){.hero-pad-switch{left:16px;top:16px}}
