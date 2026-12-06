@@ -287,9 +287,9 @@ def meta(S,title,desc,page,og_title=None,og_desc=None):
             return base+route
         canonical=public_url(LGc)
         og+=f'<link rel="canonical" href="{q(canonical)}"><meta property="og:url" content="{q(canonical)}">'
-        og+=f'<link rel="alternate" hreflang="bn" href="{q(public_url("bn"))}"><link rel="alternate" hreflang="en" href="{q(public_url("en"))}">'
+        og+=f'<link rel="alternate" hreflang="bn" href="{q(public_url("bn"))}"><link rel="alternate" hreflang="en" href="{q(public_url("en"))}"><link rel="alternate" hreflang="x-default" href="{q(public_url("bn"))}">'
     img=C.get('ogImage') or (base+'/og.png' if base and os.path.exists(ROOT+'og.png') else '')
-    if img: og+=f'<meta property="og:image" content="{q(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{q(img)}">'
+    if img: og+=f'<meta property="og:image" content="{q(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{q(og_title or title)}"><meta name="twitter:image" content="{q(img)}">'
     if page=='home':
         app={"@type":"SoftwareApplication","name":"DocRx","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":LGc,"description":desc,"offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}
         if base: app["url"]=public_url(LGc)
