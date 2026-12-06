@@ -71,7 +71,8 @@ def build(LG):
     LOGO='data:image/svg+xml;base64,'+rd('docrx-logo-dark.b64')
     _svg=base64.b64decode(rd('docrx-logo-dark.b64')).decode().replace('#FFFFFF','#0D3F3A')
     LOGO_L='data:image/svg+xml;base64,'+base64.b64encode(_svg.encode()).decode()
-    other=FILES['en' if B else 'bn']['home']
+    # The Bangla homepage is the domain root; never expose /index.html in the language switch.
+    other='/en.html' if B else '/'
     bar=''
     if C.get('announcement',{}).get('show'):
         bar=(f'<div class="ann" role="region" aria-label="{q(t("bar.label"))}"><div class="in"><span>{t("bar.text",lrx=nf(P["launch"]["freeRx"]),lmo=nf(P["launch"]["months"]))}</span>'
