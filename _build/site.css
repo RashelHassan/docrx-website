@@ -1,7 +1,7 @@
 /* DocRx site. Tokens first, then layout. App screens (.u, .win, .pill ...) come from app.css above. */
 :root{
   --green:#0D3F3A;--ground:#F6F2E9;--surf:#E1EAE5;--field:#C4D7CE;--paper:#FFFFFF;
-  --coral:#EE7B5D;--cfill:#C94A2F;--cfill-h:#B3402A;--mid:#2B7468;--coral-t:#F4977E;--terra:#B0432A;--ink:#0D2B25;--muted:#2A4942;--sand:#EDE6D6;--clay:#F7D9CD;--soft:#B9CCC5;
+  --coral:#EE7B5D;--coral-strong:#C96B50;--cfill:#C94A2F;--cfill-h:#B3402A;--mid:#2B7468;--coral-t:#F4977E;--terra:#B0432A;--ink:#0D2B25;--muted:#2A4942;--sand:#EDE6D6;--clay:#F7D9CD;--soft:#B9CCC5;
   --line:rgba(13,43,37,.2);--ease:cubic-bezier(.2,0,0,1);
   --disp:'Noto Serif Bengali','Hind Siliguri',Georgia,serif;
   --text:'Hind Siliguri','Noto Sans Bengali',system-ui,sans-serif;
@@ -200,7 +200,7 @@ html[lang=en] .glance b{letter-spacing:-.012em}
 .al .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
 .al .col .v{font-family:var(--disp);font-weight:700;font-size:clamp(20px,1vw + 12px,28px);margin-bottom:8px;color:var(--green)}
 .al .col .b{width:58%;height:calc(var(--v)/500*var(--hmax));background:var(--green);border-radius:3px 3px 0 0}
-.al .col.lo .v{color:var(--muted)}.al .col.lo .b{background:#7FAE9D}
+.al .col.lo .v{color:var(--muted)}.al .col.lo .b{background:#5C8878}
 .al .mo,.al .ai{display:flex}
 .al .mo div{flex:1;text-align:center;font-size:clamp(14px,.4vw + 12px,16px);color:var(--muted);padding-top:10px}
 .al .ai{margin-top:12px}
@@ -392,7 +392,7 @@ html[lang=en] .ld .rp .n,html[lang=en] .ld .rm{letter-spacing:-.01em}
 
 /* pricing cards, meter accent */
 .pc{border-radius:clamp(20px,2.4vw,28px)}
-.pk .meter .c{background:var(--coral)}
+.pk .meter .c{background:var(--coral-strong)}
 details.ac .pl{border-radius:50%}
 
 /* steps: one white card, big numerals joined by a thin coral line */
@@ -484,7 +484,7 @@ footer.ft a{padding:0 6px}
 .sl .acts{margin-top:clamp(22px,3vw,32px);display:flex;flex-wrap:wrap;gap:12px}
 .sr{background:var(--paper);border-radius:clamp(28px,4vw,48px);padding:clamp(24px,4vw,52px)}
 .stp{margin:0;display:grid;gap:34px}
-.stp li:not(:last-child)::after{content:"";position:absolute;left:calc(var(--sz) * .55 - 1px);top:calc(var(--sz) + 8px);bottom:-26px;width:2px;border-radius:1px;background:var(--coral)}
+.stp li:not(:last-child)::after{content:"";position:absolute;left:calc(var(--sz) * .55 - 1px);top:calc(var(--sz) + 8px);bottom:-26px;width:2px;border-radius:1px;background:var(--terra)}
 .stp .sn{width:1.1em;text-align:center}
 @media (min-width:900px){.sgrid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,6vw,96px)}}
 .tl3{margin-top:clamp(24px,3vw,36px)}
@@ -504,3 +504,8 @@ footer.ft a{padding:0 6px}
 .wcol{margin-top:0}
 .stp{gap:44px}
 .stp li:not(:last-child)::after{bottom:-36px}
+
+/* The hero switch is functional UI, kept outside the decorative aria-hidden artwork. */
+.h-r .pnl{position:relative}
+.hero-pad-switch{position:absolute;left:24px;top:24px;z-index:4}
+@media(max-width:699px){.hero-pad-switch{left:16px;top:16px}}

@@ -92,13 +92,12 @@ def build(LG):
         return (f'<div class="u win a" data-ui style="position:absolute;left:{left}px;top:{top}px;width:{w}px;animation-delay:{delay}s;border-color:transparent">'
                 f'<div data-pad-off>{F["pad_off_"+k]}</div><div data-pad-on hidden>{F["pad_on_"+k]}</div></div>')
     padlabel=t('hero.pad_label')
-    hero_wide=(f'<div class="a" style="position:absolute;left:24px;top:24px;animation-delay:.15s">{switch}</div>'
-      f'<div class="a hint" style="position:absolute;left:372px;top:34px;animation-delay:.25s">{t("hero.hint_on")}</div>'
+    hero_switch=f'<div class="hero-pad-switch a">{switch}</div>'
+    hero_wide=(f'<div class="a hint" style="position:absolute;left:372px;top:34px;animation-delay:.25s">{t("hero.hint_on")}</div>'
       +padwin('d',672,24,92,.05)
       +f'<div style="position:absolute;left:24px;top:610px">{F["search_sat_d"]}</div>'
       +f'<div class="hint" style="position:absolute;left:380px;top:846px">{t("hero.hint_sample")}</div>')
-    hero_ph=(f'<div class="a" style="position:absolute;left:16px;top:16px;animation-delay:.15s">{switch}</div>'
-      +padwin('p',650,-258,170,.05)
+    hero_ph=(padwin('p',650,-258,170,.05)
       +f'<div style="position:absolute;left:16px;top:76px">{F["search_sat_p"]}</div>')
     curve=f'<svg class="crv" viewBox="0 0 110 300" fill="none" aria-hidden="true"><path d="M104 4C30 40 4 130 18 220C24 258 40 280 66 292" stroke="{TERRA}" stroke-width="3" stroke-linecap="round"/><circle cx="104" cy="4" r="6" fill="{TERRA}"/></svg>'
     hero=f'''<section class="hero" id="top" aria-labelledby="h1"><div class="in">
@@ -108,6 +107,7 @@ def build(LG):
 <div class="acts"><a class="btn" href="{APP}">{t('cta.request')}</a><a class="btn ol" href="#demo">{t('hero.see_how')}</a></div>
 <p class="note">{t('hero.access_note')}</p></div>
 <div class="h-r">{curve}<div class="pnl">
+{hero_switch}
 <div class="v-w" style="width:100%">{pic(hero_wide,720,888,padlabel)}</div>
 <div class="v-p" style="width:100%;max-width:520px">{pic(hero_ph,390,620,padlabel)}</div>
 </div></div></div></section>'''
@@ -159,8 +159,8 @@ def build(LG):
     why=f'<section class="band why" aria-labelledby="wh"><div class="in"><h2 class="h2 ctr" id="wh">{t("why.h2")}</h2><div class="wbox"><ul class="wcol">{wcols}</ul></div></div></section>'
 
     # ---------- desk to pad ----------
-    arrH=f'<svg class="h" height="24" viewBox="0 0 340 24" preserveAspectRatio="none" aria-hidden="true"><circle cx="6" cy="12" r="6" fill="{TERRA}"/><path d="M6 12H334" stroke="{TERRA}" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" fill="none"/><circle cx="334" cy="12" r="6" fill="{TERRA}"/></svg>'
-    arrV=f'<svg class="v" width="40" height="64" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 4V52" fill="none" stroke="{TERRA}" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round"/><path d="M12 46L20 58L28 46" fill="none" stroke="{TERRA}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    arrH=f'<svg class="h" height="24" viewBox="0 0 340 24" preserveAspectRatio="none" aria-hidden="true"><circle cx="6" cy="12" r="6" fill="currentColor"/><path d="M6 12H334" stroke="currentColor" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round" fill="none"/><circle cx="334" cy="12" r="6" fill="currentColor"/></svg>'
+    arrV=f'<svg class="v" width="40" height="64" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 4V52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="8 6" stroke-linecap="round"/><path d="M12 46L20 58L28 46" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     diagram=f'''<section class="band demo" id="demo" aria-labelledby="dh"><div class="in"><h2 class="h2" id="dh" style="text-align:center">{t('diagram.h2')}</h2>
 <p class="lead" style="text-align:center;margin:12px auto 0;max-width:700px">{t('diagram.lead')}</p>
 <div class="dg"><div class="cd u" lang="en"><span class="pill lab">{t('diagram.reception')}</span>{F["desk_vitals"]}</div><div class="lk">{arrH}{arrV}</div><div class="cd u" lang="en"><span class="pill lab">{t('diagram.doctor')}</span>{F["pad_oe"]}</div></div></div></section>'''
@@ -279,22 +279,25 @@ def build(LG):
 
 def meta(S,title,desc,page,og_title=None,og_desc=None):
     q,B=S['q'],S['B']; LGc='bn' if B else 'en'
-    og=f'<meta name="theme-color" content="#0D3F3A"><meta property="og:type" content="website"><meta property="og:title" content="{q(og_title or title)}"><meta property="og:description" content="{q(og_desc or desc)}"><meta property="og:locale" content="{"bn_BD" if B else "en_GB"}"><meta name="twitter:card" content="summary_large_image">'
+    og=f'<meta name="theme-color" content="#0D3F3A"><meta property="og:type" content="website"><meta property="og:site_name" content="DocRx"><meta property="og:title" content="{q(og_title or title)}"><meta property="og:description" content="{q(og_desc or desc)}"><meta property="og:locale" content="{"bn_BD" if B else "en_GB"}"><meta name="twitter:card" content="summary_large_image">'
     base=C['siteUrl'].rstrip('/') if C.get('siteUrl') else ''
-    def page_url(lang,page_name):
-        filename=FILES[lang][page_name]
-        return base+'/' if filename=='index.html' else base+'/'+filename
     if base and page in FILES[LGc]:
-        bn_url=page_url('bn',page)
-        en_url=page_url('en',page)
-        canonical=bn_url if LGc=='bn' else en_url
+        def public_url(lang):
+            route='/' if page=='home' and lang=='bn' else '/'+FILES[lang][page]
+            return base+route
+        canonical=public_url(LGc)
         og+=f'<link rel="canonical" href="{q(canonical)}"><meta property="og:url" content="{q(canonical)}">'
-        og+=f'<link rel="alternate" hreflang="bn" href="{q(bn_url)}"><link rel="alternate" hreflang="en" href="{q(en_url)}"><link rel="alternate" hreflang="x-default" href="{q(bn_url)}">'
+        og+=f'<link rel="alternate" hreflang="bn" href="{q(public_url("bn"))}"><link rel="alternate" hreflang="en" href="{q(public_url("en"))}"><link rel="alternate" hreflang="x-default" href="{q(public_url("bn"))}">'
     img=C.get('ogImage') or (base+'/og.png' if base and os.path.exists(ROOT+'og.png') else '')
     if img: og+=f'<meta property="og:image" content="{q(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{q(og_title or title)}"><meta name="twitter:image" content="{q(img)}">'
     if page=='home':
-        ld={"@context":"https://schema.org","@type":"SoftwareApplication","name":"DocRx","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":LGc,"description":desc,"offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}
-        if base: ld["url"]=page_url(LGc,'home')
+        app={"@type":"SoftwareApplication","name":"DocRx","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":LGc,"description":desc,"offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}
+        if base: app["url"]=public_url(LGc)
+        graph=[app]
+        # Google site names are declared on the domain root homepage only.
+        if base and LGc=='bn':
+            graph.insert(0,{"@type":"WebSite","name":"DocRx","alternateName":"docrxbd.com","url":base+'/'})
+        ld={"@context":"https://schema.org","@graph":graph}
         og+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace('</','<\\/')+'</script>'
     return og
 
@@ -349,9 +352,9 @@ def notfound():
     Sb=build('bn'); Se=build('en'); tb,te=Sb['t'],Se['t']; esc=Sb['q']
     LOGO='data:image/svg+xml;base64,'+rd('docrx-logo-dark.b64')
     body=(f'<main id="main" class="nf"><img src="{LOGO}" alt="DocRx" width="94" height="30"><h1>{esc(tb("nf.h"))}</h1><p>{esc(tb("nf.p"))}</p>'
-          f'<p><a class="btn" href="/">{esc(tb("nf.home"))}</a></p><hr><h1 lang="en">{esc(te("nf.h"))}</h1><p lang="en">{esc(te("nf.p"))}</p>'
+          f'<p><a class="btn" href="/">{esc(tb("nf.home"))}</a></p><hr><h2 lang="en">{esc(te("nf.h"))}</h2><p lang="en">{esc(te("nf.p"))}</p>'
           f'<p><a class="btn" href="/en.html" lang="en">{esc(te("nf.home"))}</a></p></main>')
-    return shell(Sb,tb('nf.h')+' · DocRx',tb('nf.p'),'404',body,'.nf{max-width:560px;margin:0 auto;padding:clamp(40px,8vw,96px) var(--pad);text-align:left}.nf img{height:30px;width:auto;margin-bottom:28px;background:var(--green);padding:10px 14px;border-radius:8px;box-sizing:content-box}.nf h1{font-family:var(--disp);font-weight:700;font-size:clamp(26px,2vw + 16px,36px);line-height:1.4;color:var(--green)}.nf p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(--muted)}.nf hr{border:0;border-top:1px solid var(--line);margin:40px 0 32px}.nf .btn{margin-top:8px}')
+    return shell(Sb,tb('nf.h')+' · DocRx',tb('nf.p'),'404',body,'.nf{max-width:560px;margin:0 auto;padding:clamp(40px,8vw,96px) var(--pad);text-align:left}.nf img{height:30px;width:auto;margin-bottom:28px;background:var(--green);padding:10px 14px;border-radius:8px;box-sizing:content-box}.nf h1,.nf h2{font-family:var(--disp);font-weight:700;font-size:clamp(26px,2vw + 16px,36px);line-height:1.4;color:var(--green)}.nf p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(--muted)}.nf hr{border:0;border-top:1px solid var(--line);margin:40px 0 32px}.nf .btn{margin-top:8px}')
 
 def extras():
     open(ROOT+'404.html','w',encoding='utf-8').write(notfound())
@@ -359,9 +362,10 @@ def extras():
     open(ROOT+'robots.txt','w',encoding='utf-8').write('User-agent: *\nAllow: /\n'+(f'Sitemap: {base}/sitemap.xml\n' if base else ''))
     sm=ROOT+'sitemap.xml'
     if base:
-        def sitemap_url(filename):
-            return base+'/' if filename=='index.html' else base+'/'+filename
-        urls=''.join(f'<url><loc>{sitemap_url(fn)}</loc></url>' for LG in ('bn','en') for fn in FILES[LG].values())
+        urls=''.join(
+            f'<url><loc>{base+("/" if LG=="bn" and page=="home" else "/"+fn)}</loc></url>'
+            for LG in ("bn","en") for page,fn in FILES[LG].items()
+        )
         open(sm,'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+'</urlset>')
     elif os.path.exists(sm): os.remove(sm)
 

@@ -4,10 +4,10 @@
 
 
 ## Page title and sharing text (shown in the browser tab and when the link is shared)
-site.title = DocRx — prescription app for chamber doctors
-site.description = A prescription app for chamber doctors in Bangladesh. Print on your own pad, work offline, 41,000+ medicines listed. Free to start.
-site.og_title = DocRx — prescription app for doctors
-site.og_description = A prescription app for doctors in Bangladesh. Print on your own pad, see patients offline too, 41,000+ medicines in the database. Free to start.
+site.title = DocRx — prescription app for doctors in Bangladesh
+site.description = A prescription app for doctors in Bangladesh. Print on your own pad, review patient history and work offline. 41,000+ medicines. Free to start.
+site.og_title = DocRx — prescription app for doctors in Bangladesh
+site.og_description = A prescription app for doctors in Bangladesh. Print on your own pad, review patient history and work offline. 41,000+ medicines. Free to start.
 site.skip = Skip to main content
 
 ## Header and footer
