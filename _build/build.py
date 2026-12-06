@@ -281,14 +281,20 @@ def meta(S,title,desc,page,og_title=None,og_desc=None):
     q,B=S['q'],S['B']; LGc='bn' if B else 'en'
     og=f'<meta name="theme-color" content="#0D3F3A"><meta property="og:type" content="website"><meta property="og:title" content="{q(og_title or title)}"><meta property="og:description" content="{q(og_desc or desc)}"><meta property="og:locale" content="{"bn_BD" if B else "en_GB"}"><meta name="twitter:card" content="summary_large_image">'
     base=C['siteUrl'].rstrip('/') if C.get('siteUrl') else ''
+    def page_url(lang,page_name):
+        filename=FILES[lang][page_name]
+        return base+'/' if filename=='index.html' else base+'/'+filename
     if base and page in FILES[LGc]:
-        og+=f'<link rel="canonical" href="{q(base+"/"+FILES[LGc][page])}"><meta property="og:url" content="{q(base+"/"+FILES[LGc][page])}">'
-        og+=f'<link rel="alternate" hreflang="bn" href="{q(base+"/"+FILES["bn"][page])}"><link rel="alternate" hreflang="en" href="{q(base+"/"+FILES["en"][page])}">'
+        bn_url=page_url('bn',page)
+        en_url=page_url('en',page)
+        canonical=bn_url if LGc=='bn' else en_url
+        og+=f'<link rel="canonical" href="{q(canonical)}"><meta property="og:url" content="{q(canonical)}">'
+        og+=f'<link rel="alternate" hreflang="bn" href="{q(bn_url)}"><link rel="alternate" hreflang="en" href="{q(en_url)}"><link rel="alternate" hreflang="x-default" href="{q(bn_url)}">'
     img=C.get('ogImage') or (base+'/og.png' if base and os.path.exists(ROOT+'og.png') else '')
-    if img: og+=f'<meta property="og:image" content="{q(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{q(img)}">'
+    if img: og+=f'<meta property="og:image" content="{q(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{q(og_title or title)}"><meta name="twitter:image" content="{q(img)}">'
     if page=='home':
         ld={"@context":"https://schema.org","@type":"SoftwareApplication","name":"DocRx","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":LGc,"description":desc,"offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}
-        if base: ld["url"]=base+"/"+FILES[LGc]['home']
+        if base: ld["url"]=page_url(LGc,'home')
         og+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace('</','<\\/')+'</script>'
     return og
 
@@ -353,7 +359,9 @@ def extras():
     open(ROOT+'robots.txt','w',encoding='utf-8').write('User-agent: *\nAllow: /\n'+(f'Sitemap: {base}/sitemap.xml\n' if base else ''))
     sm=ROOT+'sitemap.xml'
     if base:
-        urls=''.join(f'<url><loc>{base}/{fn}</loc></url>' for LG in ('bn','en') for fn in FILES[LG].values())
+        def sitemap_url(filename):
+            return base+'/' if filename=='index.html' else base+'/'+filename
+        urls=''.join(f'<url><loc>{sitemap_url(fn)}</loc></url>' for LG in ('bn','en') for fn in FILES[LG].values())
         open(sm,'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+'</urlset>')
     elif os.path.exists(sm): os.remove(sm)
 
