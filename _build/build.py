@@ -92,13 +92,12 @@ def build(LG):
         return (f'<div class="u win a" data-ui style="position:absolute;left:{left}px;top:{top}px;width:{w}px;animation-delay:{delay}s;border-color:transparent">'
                 f'<div data-pad-off>{F["pad_off_"+k]}</div><div data-pad-on hidden>{F["pad_on_"+k]}</div></div>')
     padlabel=t('hero.pad_label')
-    hero_wide=(f'<div class="a" style="position:absolute;left:24px;top:24px;animation-delay:.15s">{switch}</div>'
-      f'<div class="a hint" style="position:absolute;left:372px;top:34px;animation-delay:.25s">{t("hero.hint_on")}</div>'
+    hero_switch=f'<div class="hero-pad-switch a">{switch}</div>'
+    hero_wide=(f'<div class="a hint" style="position:absolute;left:372px;top:34px;animation-delay:.25s">{t("hero.hint_on")}</div>'
       +padwin('d',672,24,92,.05)
       +f'<div style="position:absolute;left:24px;top:610px">{F["search_sat_d"]}</div>'
       +f'<div class="hint" style="position:absolute;left:380px;top:846px">{t("hero.hint_sample")}</div>')
-    hero_ph=(f'<div class="a" style="position:absolute;left:16px;top:16px;animation-delay:.15s">{switch}</div>'
-      +padwin('p',650,-258,170,.05)
+    hero_ph=(padwin('p',650,-258,170,.05)
       +f'<div style="position:absolute;left:16px;top:76px">{F["search_sat_p"]}</div>')
     curve=f'<svg class="crv" viewBox="0 0 110 300" fill="none" aria-hidden="true"><path d="M104 4C30 40 4 130 18 220C24 258 40 280 66 292" stroke="{TERRA}" stroke-width="3" stroke-linecap="round"/><circle cx="104" cy="4" r="6" fill="{TERRA}"/></svg>'
     hero=f'''<section class="hero" id="top" aria-labelledby="h1"><div class="in">
@@ -108,6 +107,7 @@ def build(LG):
 <div class="acts"><a class="btn" href="{APP}">{t('cta.request')}</a><a class="btn ol" href="#demo">{t('hero.see_how')}</a></div>
 <p class="note">{t('hero.access_note')}</p></div>
 <div class="h-r">{curve}<div class="pnl">
+{hero_switch}
 <div class="v-w" style="width:100%">{pic(hero_wide,720,888,padlabel)}</div>
 <div class="v-p" style="width:100%;max-width:520px">{pic(hero_ph,390,620,padlabel)}</div>
 </div></div></div></section>'''
@@ -282,13 +282,17 @@ def meta(S,title,desc,page,og_title=None,og_desc=None):
     og=f'<meta name="theme-color" content="#0D3F3A"><meta property="og:type" content="website"><meta property="og:title" content="{q(og_title or title)}"><meta property="og:description" content="{q(og_desc or desc)}"><meta property="og:locale" content="{"bn_BD" if B else "en_GB"}"><meta name="twitter:card" content="summary_large_image">'
     base=C['siteUrl'].rstrip('/') if C.get('siteUrl') else ''
     if base and page in FILES[LGc]:
-        og+=f'<link rel="canonical" href="{q(base+"/"+FILES[LGc][page])}"><meta property="og:url" content="{q(base+"/"+FILES[LGc][page])}">'
-        og+=f'<link rel="alternate" hreflang="bn" href="{q(base+"/"+FILES["bn"][page])}"><link rel="alternate" hreflang="en" href="{q(base+"/"+FILES["en"][page])}">'
+        def public_url(lang):
+            route='/' if page=='home' and lang=='bn' else '/'+FILES[lang][page]
+            return base+route
+        canonical=public_url(LGc)
+        og+=f'<link rel="canonical" href="{q(canonical)}"><meta property="og:url" content="{q(canonical)}">'
+        og+=f'<link rel="alternate" hreflang="bn" href="{q(public_url("bn"))}"><link rel="alternate" hreflang="en" href="{q(public_url("en"))}">'
     img=C.get('ogImage') or (base+'/og.png' if base and os.path.exists(ROOT+'og.png') else '')
     if img: og+=f'<meta property="og:image" content="{q(img)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:image" content="{q(img)}">'
     if page=='home':
         ld={"@context":"https://schema.org","@type":"SoftwareApplication","name":"DocRx","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":LGc,"description":desc,"offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}
-        if base: ld["url"]=base+"/"+FILES[LGc]['home']
+        if base: ld["url"]=public_url(LGc)
         og+='<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace('</','<\\/')+'</script>'
     return og
 
@@ -353,7 +357,10 @@ def extras():
     open(ROOT+'robots.txt','w',encoding='utf-8').write('User-agent: *\nAllow: /\n'+(f'Sitemap: {base}/sitemap.xml\n' if base else ''))
     sm=ROOT+'sitemap.xml'
     if base:
-        urls=''.join(f'<url><loc>{base}/{fn}</loc></url>' for LG in ('bn','en') for fn in FILES[LG].values())
+        urls=''.join(
+            f'<url><loc>{base+("/" if LG=="bn" and page=="home" else "/"+fn)}</loc></url>'
+            for LG in ("bn","en") for page,fn in FILES[LG].items()
+        )
         open(sm,'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+'</urlset>')
     elif os.path.exists(sm): os.remove(sm)
 
