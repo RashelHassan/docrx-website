@@ -358,6 +358,9 @@ def notfound():
     return shell(Sb,tb('nf.h')+' · DocRx',tb('nf.p'),'404',body,'.nf{max-width:560px;margin:0 auto;padding:clamp(40px,8vw,96px) var(--pad);text-align:left}.nf img{height:30px;width:auto;margin-bottom:28px;background:var(--green);padding:10px 14px;border-radius:8px;box-sizing:content-box}.nf h1,.nf h2{font-family:var(--disp);font-weight:700;font-size:clamp(26px,2vw + 16px,36px);line-height:1.4;color:var(--green)}.nf p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(--muted)}.nf hr{border:0;border-top:1px solid var(--line);margin:40px 0 32px}.nf .btn{margin-top:8px}')
 
 def extras():
+    for asset in ('favicon.svg','favicon-32x32.png','favicon-192x192.png','apple-touch-icon.png','site.webmanifest'):
+        if not os.path.isfile(ROOT+asset):
+            raise SystemExit(f'Required website icon asset is missing: {asset}')
     open(ROOT+'404.html','w',encoding='utf-8').write(notfound())
     base=C['siteUrl'].rstrip('/') if C.get('siteUrl') else ''
     open(ROOT+'robots.txt','w',encoding='utf-8').write('User-agent: *\nAllow: /\n'+(f'Sitemap: {base}/sitemap.xml\n' if base else ''))
