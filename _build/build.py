@@ -370,7 +370,6 @@ def extras():
     if base:
         urls=[]
         for LG in ("bn","en"):
-            peer="en" if LG=="bn" else "bn"
             for page,fn in FILES[LG].items():
                 loc=base+("/" if LG=="bn" and page=="home" else "/"+fn)
                 alternates=(f'<xhtml:link rel="alternate" hreflang="bn" href="{base+("/" if page=="home" else "/"+FILES["bn"][page])}"/>'
