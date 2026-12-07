@@ -114,8 +114,8 @@ try:
         for name in ("index.html","en.html"):
             page=browser.new_page(viewport={"width":1440,"height":1000},reduced_motion="reduce")
             page.goto(f"http://127.0.0.1:{server.server_port}/{name}",wait_until="domcontentloaded",timeout=60000)
+            page.add_style_tag(content="*,*::before,*::after{animation:none!important;transition:none!important}.rv.pre{opacity:1!important;translate:none!important}")
             page.evaluate("document.querySelectorAll('.rv.pre').forEach(el => el.classList.remove('pre'))")
-            page.wait_for_timeout(650)
             result=page.evaluate(EVALUATE)
             print("CONTRAST_AUDIT "+name+" "+json.dumps(result,ensure_ascii=False))
             page.close()
