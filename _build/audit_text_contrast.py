@@ -81,15 +81,24 @@ EVALUATE = r"""
       rows.push({
         ratio:Number(r.toFixed(2)),required:need,fg:cs.color,
         bg:'rgb('+Math.round(bg.r)+', '+Math.round(bg.g)+', '+Math.round(bg.b)+')',
-        fontSize:cs.fontSize,fontWeight:cs.fontWeight,gradientBackground:gradient,
+        fontSize:cs.fontSize,fontWeight:cs.fontWeight,gradientBackground:gradient,ariaHidden:!!el.closest('[aria-hidden="true"]'),
         selector:selector(el),text:text.slice(0,110)
       });
       if(gradient)gradientAffected++;
     }
   }
   rows.sort((a,b)=>a.ratio-b.ratio);
-  return {textNodes:total,checked,failures:rows.length,gradientAffected,
-    worst:rows.slice(0,120)};
+  return {textNodes:total,checked,failures:rows.length,
+    accessibleFailures:rows.filter(x=>!x.ariaHidden).length,
+    decorativeFailures:rows.filter(x=>x.ariaHidden).length,gradientAffected,
+    worst:rows.slice(0,120),
+    debug:[...document.querySelectorAll('.fc-stage .fc-tx p, .fc-stage .fc-tx h3')].slice(0,4).map(el=>({
+      text:el.innerText,color:getComputedStyle(el).color,opacity:getComputedStyle(el).opacity,
+      ancestors:(()=>{const a=[];for(let n=el;n&&n.nodeType===1;n=n.parentElement){
+        const c=getComputedStyle(n);a.push({tag:n.tagName,cls:String(n.className),
+          bg:c.backgroundColor,opacity:c.opacity,position:c.position,transform:c.transform,
+          ariaHidden:n.getAttribute('aria-hidden')});}return a;})()
+    }))};
 }
 """
 
