@@ -264,6 +264,15 @@ def build(LG):
     faq=f'''<section class="band" id="faq" aria-labelledby="fqh"><div class="in fq"><div><h2 class="h2" id="fqh">{t('faq.h2')}</h2>
 <p style="margin-top:20px;font-size:18px;line-height:1.7">{t('faq.help')} <a href="https://wa.me/{C['whatsappIntl']}" class="num" style="white-space:nowrap">{wa}</a></p></div>
 <div><div class="grp"><h3 class="g">{t('faq.group_app')}</h3>{acc('faq.app',True)}</div><div class="grp"><h3 class="g">{t('faq.group_price')}</h3>{acc('faq.price')}</div></div></div></section>'''
+    faq_entities=[]
+    for prefix in ('faq.app','faq.price'):
+        for i in L.items(prefix,'.q'):
+            question=t(f'{prefix}.{i}.q')
+            answer=t(f'{prefix}.{i}.a',**fkw)
+            answer=html.unescape(re.sub(r'<[^>]*>',' ',answer))
+            answer=re.sub(r'\\s+',' ',answer).strip()
+            faq_entities.append({"@type":"Question","name":question,"acceptedAnswer":{"@type":"Answer","text":answer}})
+    faq_schema={"@type":"FAQPage","mainEntity":faq_entities}
 
     stp=''.join(f'<li><span class="sn disp">{N(bn(i)) if B else i}</span><div><b>{t(f"steps.{i}.t")}</b><p>{t(f"steps.{i}.d")}</p></div></li>' for i in (1,2,3))
     steps=(f'<section class="band steps" aria-labelledby="sth"><div class="in sgrid"><div class="sl"><h2 class="h2" id="sth">{t("steps.h2")}</h2>'
@@ -276,7 +285,7 @@ def build(LG):
            'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Plus+Jakarta+Sans:wght@400..700&family=Inter:wght@400;500;600&family=Lora:wght@600;700&family=Hind+Siliguri:wght@400;500&display=swap')
     DIGITS='https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF%2C.%25%2B%E0%A7%B3&display=swap'
     fav='data:image/svg+xml;base64,'+rd('docrx-mark.b64')
-    return dict(L=L,q=q,t=t,B=B,FN=FN,header=header,footer=footer,hero=hero,outcomes=outcomes,glance=glance,why=why,out_css=css_o,tabs=tabs,diagram=diagram,allow=allow,ladder=ladder,picker=picker,free=free,quotes=quotes,faq=faq,closing=closing,steps=steps,tiles=tiles,tab_css=tab_css,FONTS=FONTS,DIGITS=DIGITS,fav=fav)
+    return dict(L=L,q=q,t=t,B=B,FN=FN,header=header,footer=footer,hero=hero,outcomes=outcomes,glance=glance,why=why,out_css=css_o,tabs=tabs,diagram=diagram,allow=allow,ladder=ladder,picker=picker,free=free,quotes=quotes,faq=faq,faq_schema=faq_schema,closing=closing,steps=steps,tiles=tiles,tab_css=tab_css,FONTS=FONTS,DIGITS=DIGITS,fav=fav)
 
 def meta(S,title,desc,page,og_title=None,og_desc=None):
     q,B=S['q'],S['B']; LGc='bn' if B else 'en'
@@ -295,7 +304,7 @@ def meta(S,title,desc,page,og_title=None,og_desc=None):
     if page=='home':
         app={"@type":"SoftwareApplication","name":"DocRx","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":LGc,"description":desc,"offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}
         if base: app["url"]=public_url(LGc)
-        graph=[app]
+        graph=[app,S['faq_schema']]
         # Google site names are declared on the domain root homepage only.
         if base and LGc=='bn':
             graph.insert(0,{"@type":"WebSite","name":"DocRx","alternateName":"docrxbd.com","url":base+'/'})
