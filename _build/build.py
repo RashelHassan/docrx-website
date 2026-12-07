@@ -8,7 +8,7 @@
 Writes index.html, en.html, privacy.html, privacy-en.html, terms.html, terms-en.html into the repo root.
 Run:  python3 _build/build.py     (GitHub also runs it by itself whenever content/ changes)
 """
-import json,re,html,os,sys,base64
+import json,re,html,os,sys,base64,subprocess
 sys.dont_write_bytecode=True
 D=os.path.dirname(os.path.abspath(__file__))+'/'
 ROOT=os.path.dirname(D.rstrip('/'))+'/'
@@ -88,18 +88,18 @@ def build(LG):
 
     # ---------- hero ----------
     sw=t('hero.pad_switch')
-    switch=f'<button type="button" class="pill light" role="switch" aria-checked="false" data-padsw style="gap:12px"><span class="trk" aria-hidden="true"><i></i></span>{sw}</button>'
+    def hero_pic(inner,w,h,label,left,top):
+        switch=f'<button type="button" class="pill light a" role="switch" aria-checked="false" data-padsw style="position:absolute;left:{left}px;top:{top}px;animation-delay:.15s;gap:12px"><span class="trk" aria-hidden="true"><i></i></span>{sw}</button>'
+        return f'<div class="fit" style="--w:{w};--h:{h}" role="group" aria-label="{q(label)}"><div class="fi"><div aria-hidden="true">{inner}</div>{switch}</div></div>'
     def padwin(k,w,left,top,delay):
         return (f'<div class="u win a" data-ui style="position:absolute;left:{left}px;top:{top}px;width:{w}px;animation-delay:{delay}s;border-color:transparent">'
                 f'<div data-pad-off>{F["pad_off_"+k]}</div><div data-pad-on hidden>{F["pad_on_"+k]}</div></div>')
     padlabel=t('hero.pad_label')
-    hero_wide=(f'<div class="a" style="position:absolute;left:24px;top:24px;animation-delay:.15s">{switch}</div>'
-      f'<div class="a hint" style="position:absolute;left:372px;top:34px;animation-delay:.25s">{t("hero.hint_on")}</div>'
+    hero_wide=(f'<div class="a hint" style="position:absolute;left:372px;top:34px;animation-delay:.25s">{t("hero.hint_on")}</div>'
       +padwin('d',672,24,92,.05)
       +f'<div style="position:absolute;left:24px;top:610px">{F["search_sat_d"]}</div>'
       +f'<div class="hint" style="position:absolute;left:380px;top:846px">{t("hero.hint_sample")}</div>')
-    hero_ph=(f'<div class="a" style="position:absolute;left:16px;top:16px;animation-delay:.15s">{switch}</div>'
-      +padwin('p',650,-258,170,.05)
+    hero_ph=(padwin('p',650,-258,170,.05)
       +f'<div style="position:absolute;left:16px;top:76px">{F["search_sat_p"]}</div>')
     curve=f'<svg class="crv" viewBox="0 0 110 300" fill="none" aria-hidden="true"><path d="M104 4C30 40 4 130 18 220C24 258 40 280 66 292" stroke="{TERRA}" stroke-width="3" stroke-linecap="round"/><circle cx="104" cy="4" r="6" fill="{TERRA}"/></svg>'
     hero=f'''<section class="hero" id="top" aria-labelledby="h1"><div class="in">
@@ -109,8 +109,8 @@ def build(LG):
 <div class="acts"><a class="btn" href="{APP}">{t('cta.request')}</a><a class="btn ol" href="#demo">{t('hero.see_how')}</a></div>
 <p class="note">{t('hero.access_note')}</p></div>
 <div class="h-r">{curve}<div class="pnl">
-<div class="v-w" style="width:100%">{pic(hero_wide,720,888,padlabel)}</div>
-<div class="v-p" style="width:100%;max-width:520px">{pic(hero_ph,390,620,padlabel)}</div>
+<div class="v-w" style="width:100%">{hero_pic(hero_wide,720,888,padlabel,24,24)}</div>
+<div class="v-p" style="width:100%;max-width:520px">{hero_pic(hero_ph,390,620,padlabel,16,16)}</div>
 </div></div></div></section>'''
 
     # ---------- outcomes accordion + at a glance ----------
@@ -264,6 +264,15 @@ def build(LG):
     faq=f'''<section class="band" id="faq" aria-labelledby="fqh"><div class="in fq"><div><h2 class="h2" id="fqh">{t('faq.h2')}</h2>
 <p style="margin-top:20px;font-size:18px;line-height:1.7">{t('faq.help')} <a href="https://wa.me/{C['whatsappIntl']}" class="num" style="white-space:nowrap">{wa}</a></p></div>
 <div><div class="grp"><h3 class="g">{t('faq.group_app')}</h3>{acc('faq.app',True)}</div><div class="grp"><h3 class="g">{t('faq.group_price')}</h3>{acc('faq.price')}</div></div></div></section>'''
+    faq_entities=[]
+    for prefix in ('faq.app','faq.price'):
+        for i in L.items(prefix,'.q'):
+            question=t(f'{prefix}.{i}.q')
+            answer=t(f'{prefix}.{i}.a',**fkw)
+            answer=html.unescape(re.sub(r'<[^>]*>',' ',answer))
+            answer=re.sub(r'\s+',' ',answer).strip()
+            faq_entities.append({"@type":"Question","name":question,"acceptedAnswer":{"@type":"Answer","text":answer}})
+    faq_schema={"@type":"FAQPage","mainEntity":faq_entities}
 
     stp=''.join(f'<li><span class="sn disp">{N(bn(i)) if B else i}</span><div><b>{t(f"steps.{i}.t")}</b><p>{t(f"steps.{i}.d")}</p></div></li>' for i in (1,2,3))
     steps=(f'<section class="band steps" aria-labelledby="sth"><div class="in sgrid"><div class="sl"><h2 class="h2" id="sth">{t("steps.h2")}</h2>'
@@ -276,7 +285,7 @@ def build(LG):
            'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500..700&family=Plus+Jakarta+Sans:wght@400..700&family=Inter:wght@400;500;600&family=Lora:wght@600;700&family=Hind+Siliguri:wght@400;500&display=swap')
     DIGITS='https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400..700&text=%E0%A7%A6%E0%A7%A7%E0%A7%A8%E0%A7%A9%E0%A7%AA%E0%A7%AB%E0%A7%AC%E0%A7%AD%E0%A7%AE%E0%A7%AF%2C.%25%2B%E0%A7%B3&display=swap'
     fav='data:image/svg+xml;base64,'+rd('docrx-mark.b64')
-    return dict(L=L,q=q,t=t,B=B,FN=FN,header=header,footer=footer,hero=hero,outcomes=outcomes,glance=glance,why=why,out_css=css_o,tabs=tabs,diagram=diagram,allow=allow,ladder=ladder,picker=picker,free=free,quotes=quotes,faq=faq,closing=closing,steps=steps,tiles=tiles,tab_css=tab_css,FONTS=FONTS,DIGITS=DIGITS,fav=fav)
+    return dict(L=L,q=q,t=t,B=B,FN=FN,header=header,footer=footer,hero=hero,outcomes=outcomes,glance=glance,why=why,out_css=css_o,tabs=tabs,diagram=diagram,allow=allow,ladder=ladder,picker=picker,free=free,quotes=quotes,faq=faq,faq_schema=faq_schema,closing=closing,steps=steps,tiles=tiles,tab_css=tab_css,FONTS=FONTS,DIGITS=DIGITS,fav=fav)
 
 def meta(S,title,desc,page,og_title=None,og_desc=None):
     q,B=S['q'],S['B']; LGc='bn' if B else 'en'
@@ -295,7 +304,7 @@ def meta(S,title,desc,page,og_title=None,og_desc=None):
     if page=='home':
         app={"@type":"SoftwareApplication","name":"DocRx","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":LGc,"description":desc,"offers":{"@type":"Offer","price":"0","priceCurrency":"BDT"}}
         if base: app["url"]=public_url(LGc)
-        graph=[app]
+        graph=[app,S['faq_schema']]
         # Google site names are declared on the domain root homepage only.
         if base and LGc=='bn':
             graph.insert(0,{"@type":"WebSite","name":"DocRx","alternateName":"docrxbd.com","url":base+'/'})
@@ -359,26 +368,61 @@ def notfound():
           f'<p><a class="btn" href="/en.html" lang="en">{esc(te("nf.home"))}</a></p></main>')
     return shell(Sb,tb('nf.h')+' · DocRx',tb('nf.p'),'404',body,'.nf{max-width:560px;margin:0 auto;padding:clamp(40px,8vw,96px) var(--pad);text-align:left}.nf img{height:30px;width:auto;margin-bottom:28px;background:var(--green);padding:10px 14px;border-radius:8px;box-sizing:content-box}.nf h1{font-family:var(--disp);font-weight:700;font-size:clamp(26px,2vw + 16px,36px);line-height:1.4;color:var(--green)}.nf p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(--muted)}.nf hr{border:0;border-top:1px solid var(--line);margin:40px 0 32px}.nf .btn{margin-top:8px}')
 
-def extras():
+def git_date(path):
+    try:
+        value=subprocess.check_output(['git','log','-1','--format=%cs','--',path],cwd=ROOT,stderr=subprocess.DEVNULL,text=True).strip()
+        return value or None
+    except (OSError,subprocess.CalledProcessError):
+        return None
+
+def page_lastmod(fn,changed):
+    if changed:
+        sha=os.environ.get('GITHUB_SHA')
+        if sha:
+            try:
+                value=subprocess.check_output(['git','show','-s','--format=%cs',sha],cwd=ROOT,stderr=subprocess.DEVNULL,text=True).strip()
+                if value: return value
+            except (OSError,subprocess.CalledProcessError):
+                pass
+    return git_date(fn)
+
+def extras(changed_pages=None):
+    changed_pages=changed_pages or {}
     for asset in ('favicon.svg','favicon-32x32.png','favicon-192x192.png','apple-touch-icon.png','site.webmanifest'):
         if not os.path.isfile(ROOT+asset):
             raise SystemExit(f'Required website icon asset is missing: {asset}')
     open(ROOT+'404.html','w',encoding='utf-8').write(notfound())
     base=C['siteUrl'].rstrip('/') if C.get('siteUrl') else ''
-    open(ROOT+'robots.txt','w',encoding='utf-8').write('User-agent: *\nAllow: /\n'+(f'Sitemap: {base}/sitemap.xml\n' if base else ''))
+    nl=chr(10)
+    open(ROOT+'robots.txt','w',encoding='utf-8').write('User-agent: *'+nl+'Allow: /'+nl+(f'Sitemap: {base}/sitemap.xml'+nl if base else ''))
     sm=ROOT+'sitemap.xml'
     if base:
-        urls=''.join(
-            f'<url><loc>{base+("/" if LG=="bn" and page=="home" else "/"+fn)}</loc></url>'
-            for LG in ("bn","en") for page,fn in FILES[LG].items()
-        )
-        open(sm,'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+'</urlset>')
+        urls=[]
+        for LG in ("bn","en"):
+            for page,fn in FILES[LG].items():
+                loc=base+("/" if LG=="bn" and page=="home" else "/"+fn)
+                lastmod=page_lastmod(fn,changed_pages.get(fn,False))
+                lastmod_xml=f'<lastmod>{lastmod}</lastmod>' if lastmod else ''
+                alternates=(f'<xhtml:link rel="alternate" hreflang="bn" href="{base+("/" if page=="home" else "/"+FILES["bn"][page])}"/>'
+                            f'<xhtml:link rel="alternate" hreflang="en" href="{base+"/"+FILES["en"][page]}"/>')
+                if page=="home":
+                    alternates+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{base}/"/>'
+                urls.append(f'<url><loc>{loc}</loc>{lastmod_xml}{alternates}</url>')
+        sitemap=('<?xml version="1.0" encoding="UTF-8"?>'
+                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                 'xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(urls)+'</urlset>')
+        open(sm,'w',encoding='utf-8').write(sitemap)
     elif os.path.exists(sm): os.remove(sm)
 
 if __name__=='__main__':
-    extras()
+    changed_pages={}
     for LG in ('bn','en'):
         for page,fn in FILES[LG].items():
             doc=home(LG) if page=='home' else legal(LG,page)
-            open(ROOT+fn,'w',encoding='utf-8').write(doc)
+            out=ROOT+fn
+            try: previous=open(out,encoding='utf-8').read()
+            except OSError: previous=None
+            changed_pages[fn]=previous!=doc
+            open(out,'w',encoding='utf-8').write(doc)
             print(fn,len(doc))
+    extras(changed_pages)
