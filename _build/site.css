@@ -223,7 +223,7 @@ html[lang=en] .glance b{letter-spacing:-.012em}
 .pk .row .old{font-family:var(--disp);font-weight:700;font-size:clamp(22px,1vw + 14px,28px);text-decoration:line-through;text-decoration-thickness:2px;opacity:.75}
 .pk .row .m{margin-top:6px;font-size:clamp(14px,.4vw + 12px,16px);color:var(--muted)}
 .pk .row .m b{color:var(--ink)}
-.pk .row .m s,.pk .row .d s{opacity:.7}
+.pk .row .m s,.pk .row .d s{opacity:.75}
 .pk .meter{display:flex;height:clamp(16px,2vw,20px);border-radius:6px;overflow:hidden;margin-top:10px}
 .pk .meter i{display:block;height:100%}
 .pk .meter .f{background:var(--green)}.pk .meter .c{background:var(--terra)}
@@ -365,7 +365,7 @@ footer.ft li{display:flex;align-items:center;min-height:44px}
 .fc.js .fc-c{border-radius:16px}
 .fc.js .fc-c[data-p="1"]{transform:translateX(calc(var(--cw)*.97)) scale(.86)}
 .fc.js .fc-c[data-p="-1"]{transform:translateX(calc(var(--cw)*-.97)) scale(.86)}
-.fc.js .fc-c[data-p="1"],.fc.js .fc-c[data-p="-1"]{opacity:.42}
+.fc.js .fc-c[data-p="1"],.fc.js .fc-c[data-p="-1"]{opacity:.95}
 .fc.js .fc-c[data-p="0"] .fc-tx h3{transition:color .3s var(--ease)}
 .fc-tabs{gap:8px;margin-top:18px}
 .fc-tabs button{min-height:44px;padding:0 18px;border:1px solid rgba(228,235,232,.28);border-radius:999px;font-size:16px;transition-property:background-color,color,border-color;transition-duration:.2s;transition-timing-function:var(--ease)}
