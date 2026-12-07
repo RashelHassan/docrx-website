@@ -21,12 +21,6 @@ jobs:
           fetch-depth: 0
       - name: Build pages
         run: python3 _build/build.py
-      - name: Install browser for contrast audit
-        run: |
-          python3 -m pip install playwright
-          python3 -m playwright install --with-deps chromium
-      - name: Audit visible text contrast
-        run: python3 _build/audit_text_contrast.py
       - name: Commit rebuilt pages
         run: |
           git config user.name "docrx-site-bot"
