@@ -8,7 +8,7 @@
 Writes index.html, en.html, privacy.html, privacy-en.html, terms.html, terms-en.html into the repo root.
 Run:  python3 _build/build.py     (GitHub also runs it by itself whenever content/ changes)
 """
-import json,re,html,os,sys,base64
+import json,re,html,os,sys,base64,subprocess
 sys.dont_write_bytecode=True
 D=os.path.dirname(os.path.abspath(__file__))+'/'
 ROOT=os.path.dirname(D.rstrip('/'))+'/'
@@ -368,24 +368,60 @@ def notfound():
           f'<p><a class="btn" href="/en.html" lang="en">{esc(te("nf.home"))}</a></p></main>')
     return shell(Sb,tb('nf.h')+' · DocRx',tb('nf.p'),'404',body,'.nf{max-width:560px;margin:0 auto;padding:clamp(40px,8vw,96px) var(--pad);text-align:left}.nf img{height:30px;width:auto;margin-bottom:28px;background:var(--green);padding:10px 14px;border-radius:8px;box-sizing:content-box}.nf h1{font-family:var(--disp);font-weight:700;font-size:clamp(26px,2vw + 16px,36px);line-height:1.4;color:var(--green)}.nf p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(--muted)}.nf hr{border:0;border-top:1px solid var(--line);margin:40px 0 32px}.nf .btn{margin-top:8px}')
 
+def git_date(paths,pattern=None):
+    cmd=['git','log','-1','--format=%cs']
+    if pattern: cmd+=['-G',pattern]
+    try:
+        value=subprocess.check_output(cmd+['--']+paths,cwd=ROOT,stderr=subprocess.DEVNULL,text=True).strip()
+        return value or None
+    except (OSError,subprocess.CalledProcessError):
+        return None
+
+def page_lastmod(LG,page):
+    # Content files combine homepage and legal copy, so track only the key
+    # prefixes consumed by the specific generated page.
+    content_path='content/'+LG+'.txt'
+    prefixes=set()
+    try:
+        for line in open(ROOT+content_path,encoding='utf-8'):
+            if '=' not in line or line.lstrip().startswith('#'): continue
+            key=line.split('=',1)[0].strip()
+            if '.' in key: prefixes.add(key.split('.',1)[0])
+    except OSError:
+        prefixes=set()
+    if page=='home':
+        prefixes-={'privacy','terms','legal','nf'}
+    elif page=='privacy':
+        prefixes={'nav','cta','bar','footer','legal','privacy'}
+    elif page=='terms':
+        prefixes={'nav','cta','bar','footer','legal','terms'}
+    dates=[]
+    common=git_date(['content/settings.json','_build/'])
+    specific=git_date([content_path],r'^(?:'+ '|'.join(re.escape(x) for x in sorted(prefixes))+r')\\.')
+    for value in (common,specific):
+        if value: dates.append(value)
+    return max(dates) if dates else None
+
 def extras():
     for asset in ('favicon.svg','favicon-32x32.png','favicon-192x192.png','apple-touch-icon.png','site.webmanifest'):
         if not os.path.isfile(ROOT+asset):
             raise SystemExit(f'Required website icon asset is missing: {asset}')
     open(ROOT+'404.html','w',encoding='utf-8').write(notfound())
     base=C['siteUrl'].rstrip('/') if C.get('siteUrl') else ''
-    open(ROOT+'robots.txt','w',encoding='utf-8').write('User-agent: *\nAllow: /\n'+(f'Sitemap: {base}/sitemap.xml\n' if base else ''))
+    open(ROOT+'robots.txt','w',encoding='utf-8').write('User-agent: *\\nAllow: /\\n'+(f'Sitemap: {base}/sitemap.xml\\n' if base else ''))
     sm=ROOT+'sitemap.xml'
     if base:
         urls=[]
         for LG in ("bn","en"):
             for page,fn in FILES[LG].items():
                 loc=base+("/" if LG=="bn" and page=="home" else "/"+fn)
+                lastmod=page_lastmod(LG,page)
+                lastmod_xml=f'<lastmod>{lastmod}</lastmod>' if lastmod else ''
                 alternates=(f'<xhtml:link rel="alternate" hreflang="bn" href="{base+("/" if page=="home" else "/"+FILES["bn"][page])}"/>'
                             f'<xhtml:link rel="alternate" hreflang="en" href="{base+"/"+FILES["en"][page]}"/>')
                 if page=="home":
                     alternates+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{base}/"/>'
-                urls.append(f'<url><loc>{loc}</loc>{alternates}</url>')
+                urls.append(f'<url><loc>{loc}</loc>{lastmod_xml}{alternates}</url>')
         sitemap=('<?xml version="1.0" encoding="UTF-8"?>'
                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                  'xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(urls)+'</urlset>')
@@ -393,9 +429,9 @@ def extras():
     elif os.path.exists(sm): os.remove(sm)
 
 if __name__=='__main__':
-    extras()
     for LG in ('bn','en'):
         for page,fn in FILES[LG].items():
             doc=home(LG) if page=='home' else legal(LG,page)
             open(ROOT+fn,'w',encoding='utf-8').write(doc)
             print(fn,len(doc))
+    extras()
