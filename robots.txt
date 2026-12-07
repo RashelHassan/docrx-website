@@ -1,1 +1,3 @@
-User-agent: *\nAllow: /\nSitemap: https://docrxbd.com/sitemap.xml\n
+User-agent: *
+Allow: /
+Sitemap: https://docrxbd.com/sitemap.xml
