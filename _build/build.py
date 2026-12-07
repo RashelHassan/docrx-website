@@ -393,7 +393,8 @@ def extras(changed_pages=None):
             raise SystemExit(f'Required website icon asset is missing: {asset}')
     open(ROOT+'404.html','w',encoding='utf-8').write(notfound())
     base=C['siteUrl'].rstrip('/') if C.get('siteUrl') else ''
-    open(ROOT+'robots.txt','w',encoding='utf-8').write('User-agent: *\\nAllow: /\\n'+(f'Sitemap: {base}/sitemap.xml\\n' if base else ''))
+    nl=chr(10)
+    open(ROOT+'robots.txt','w',encoding='utf-8').write('User-agent: *'+nl+'Allow: /'+nl+(f'Sitemap: {base}/sitemap.xml'+nl if base else ''))
     sm=ROOT+'sitemap.xml'
     if base:
         urls=[]
