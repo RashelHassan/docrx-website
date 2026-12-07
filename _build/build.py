@@ -88,18 +88,18 @@ def build(LG):
 
     # ---------- hero ----------
     sw=t('hero.pad_switch')
-    switch=f'<button type="button" class="pill light" role="switch" aria-checked="false" data-padsw style="gap:12px"><span class="trk" aria-hidden="true"><i></i></span>{sw}</button>'
+    switch=f'<button type="button" class="pill light a" role="switch" aria-checked="false" data-padsw style="position:absolute;left:calc({24}px * var(--k,1));top:calc({24}px * var(--k,1));transform:scale(var(--k,1));transform-origin:top left;gap:12px"><span class="trk" aria-hidden="true"><i></i></span>{sw}</button>'
+    def hero_pic(inner,w,h,label):
+        return f'<div class="fit" style="--w:{w};--h:{h}" role="group" aria-label="{q(label)}"><div class="fi" aria-hidden="true">{inner}</div>{switch}</div>'
     def padwin(k,w,left,top,delay):
         return (f'<div class="u win a" data-ui style="position:absolute;left:{left}px;top:{top}px;width:{w}px;animation-delay:{delay}s;border-color:transparent">'
                 f'<div data-pad-off>{F["pad_off_"+k]}</div><div data-pad-on hidden>{F["pad_on_"+k]}</div></div>')
     padlabel=t('hero.pad_label')
-    hero_wide=(f'<div class="a" style="position:absolute;left:24px;top:24px;animation-delay:.15s">{switch}</div>'
-      f'<div class="a hint" style="position:absolute;left:372px;top:34px;animation-delay:.25s">{t("hero.hint_on")}</div>'
+    hero_wide=(f'<div class="a hint" style="position:absolute;left:372px;top:34px;animation-delay:.25s">{t("hero.hint_on")}</div>'
       +padwin('d',672,24,92,.05)
       +f'<div style="position:absolute;left:24px;top:610px">{F["search_sat_d"]}</div>'
       +f'<div class="hint" style="position:absolute;left:380px;top:846px">{t("hero.hint_sample")}</div>')
-    hero_ph=(f'<div class="a" style="position:absolute;left:16px;top:16px;animation-delay:.15s">{switch}</div>'
-      +padwin('p',650,-258,170,.05)
+    hero_ph=(padwin('p',650,-258,170,.05)
       +f'<div style="position:absolute;left:16px;top:76px">{F["search_sat_p"]}</div>')
     curve=f'<svg class="crv" viewBox="0 0 110 300" fill="none" aria-hidden="true"><path d="M104 4C30 40 4 130 18 220C24 258 40 280 66 292" stroke="{TERRA}" stroke-width="3" stroke-linecap="round"/><circle cx="104" cy="4" r="6" fill="{TERRA}"/></svg>'
     hero=f'''<section class="hero" id="top" aria-labelledby="h1"><div class="in">
@@ -109,8 +109,8 @@ def build(LG):
 <div class="acts"><a class="btn" href="{APP}">{t('cta.request')}</a><a class="btn ol" href="#demo">{t('hero.see_how')}</a></div>
 <p class="note">{t('hero.access_note')}</p></div>
 <div class="h-r">{curve}<div class="pnl">
-<div class="v-w" style="width:100%">{pic(hero_wide,720,888,padlabel)}</div>
-<div class="v-p" style="width:100%;max-width:520px">{pic(hero_ph,390,620,padlabel)}</div>
+<div class="v-w" style="width:100%">{hero_pic(hero_wide,720,888,padlabel)}</div>
+<div class="v-p" style="width:100%;max-width:520px">{hero_pic(hero_ph,390,620,padlabel)}</div>
 </div></div></div></section>'''
 
     # ---------- outcomes accordion + at a glance ----------
@@ -368,11 +368,22 @@ def extras():
     open(ROOT+'robots.txt','w',encoding='utf-8').write('User-agent: *\nAllow: /\n'+(f'Sitemap: {base}/sitemap.xml\n' if base else ''))
     sm=ROOT+'sitemap.xml'
     if base:
-        urls=''.join(
-            f'<url><loc>{base+("/" if LG=="bn" and page=="home" else "/"+fn)}</loc></url>'
-            for LG in ("bn","en") for page,fn in FILES[LG].items()
-        )
-        open(sm,'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls+'</urlset>')
+        urls=[]
+        for LG in ("bn","en"):
+            peer="en" if LG=="bn" else "bn"
+            for page,fn in FILES[LG].items():
+                loc=base+("/" if LG=="bn" and page=="home" else "/"+fn)
+                peer_fn=FILES[peer][page]
+                peer_loc=base+("/" if peer=="bn" and page=="home" else "/"+peer_fn)
+                alternates=(f'<xhtml:link rel="alternate" hreflang="bn" href="{base+("/" if page=="home" else "/"+FILES["bn"][page])}"/>'
+                            f'<xhtml:link rel="alternate" hreflang="en" href="{base+("/" if False else "/"+FILES["en"][page])}"/>')
+                if page=="home":
+                    alternates+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{base}/"/>'
+                urls.append(f'<url><loc>{loc}</loc>{alternates}</url>')
+        sitemap=('<?xml version="1.0" encoding="UTF-8"?>'
+                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                 'xmlns:xhtml="http://www.w3.org/1999/xhtml">'+''.join(urls)+'</urlset>')
+        open(sm,'w',encoding='utf-8').write(sitemap)
     elif os.path.exists(sm): os.remove(sm)
 
 if __name__=='__main__':
