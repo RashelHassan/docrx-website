@@ -57,17 +57,18 @@ EVALUATE = r"""
     total++;
     const cs=getComputedStyle(el);
     if(cs.display==='none'||cs.visibility==='hidden')continue;
-    let opacity=1, layers=[], gradient=false;
-    for(let n=el;n&&n.nodeType===1;n=n.parentElement){
-      const st=getComputedStyle(n);
+    const chain=[];
+    for(let n=el;n&&n.nodeType===1;n=n.parentElement)chain.push(n);
+    let opacity=1, gradient=false;
+    let bg={r:255,g:255,b:255,a:1};
+    for(let i=chain.length-1;i>=0;i--){
+      const st=getComputedStyle(chain[i]);
       opacity*=Number.isFinite(parseFloat(st.opacity))?parseFloat(st.opacity):1;
       if(st.backgroundImage&&st.backgroundImage!=='none')gradient=true;
-      const bg=rgb(st.backgroundColor);
-      if(bg&&bg.a>0)layers.push({c:{...bg,a:bg.a*opacity}});
+      const layer=rgb(st.backgroundColor);
+      if(layer&&layer.a>0)bg=over({...layer,a:layer.a*opacity},bg);
     }
     if(opacity<=0)continue;
-    let bg={r:255,g:255,b:255,a:1};
-    for(const layer of layers.reverse())bg=over(layer.c,bg);
     const fg=rgb(cs.color);
     if(!fg)continue;
     const effective=over({...fg,a:fg.a*opacity},bg);
@@ -104,7 +105,8 @@ try:
         for name in ("index.html","en.html"):
             page=browser.new_page(viewport={"width":1440,"height":1000},reduced_motion="reduce")
             page.goto(f"http://127.0.0.1:{server.server_port}/{name}",wait_until="domcontentloaded",timeout=60000)
-            page.wait_for_timeout(300)
+            page.evaluate("document.querySelectorAll('.rv.pre').forEach(el => el.classList.remove('pre'))")
+            page.wait_for_timeout(650)
             result=page.evaluate(EVALUATE)
             print("CONTRAST_AUDIT "+name+" "+json.dumps(result,ensure_ascii=False))
             page.close()
