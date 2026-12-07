@@ -270,7 +270,7 @@ def build(LG):
             question=t(f'{prefix}.{i}.q')
             answer=t(f'{prefix}.{i}.a',**fkw)
             answer=html.unescape(re.sub(r'<[^>]*>',' ',answer))
-            answer=re.sub(r'\\s+',' ',answer).strip()
+            answer=re.sub(r'\s+',' ',answer).strip()
             faq_entities.append({"@type":"Question","name":question,"acceptedAnswer":{"@type":"Answer","text":answer}})
     faq_schema={"@type":"FAQPage","mainEntity":faq_entities}
 
