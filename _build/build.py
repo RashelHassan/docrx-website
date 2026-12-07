@@ -397,7 +397,7 @@ def page_lastmod(LG,page):
         prefixes={'nav','cta','bar','footer','legal','terms'}
     dates=[]
     common=git_date(['content/settings.json','_build/'])
-    specific=git_date([content_path],r'^(?:'+ '|'.join(re.escape(x) for x in sorted(prefixes))+r')\\.')
+    specific=git_date([content_path],'^(' + '|'.join(re.escape(x) for x in sorted(prefixes)) + r')\.')
     for value in (common,specific):
         if value: dates.append(value)
     return max(dates) if dates else None
