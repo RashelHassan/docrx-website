@@ -92,7 +92,7 @@ EVALUATE = r"""
     accessibleFailures:rows.filter(x=>!x.ariaHidden).length,
     decorativeFailures:rows.filter(x=>x.ariaHidden).length,gradientAffected,
     worst:rows.slice(0,120),
-    debug:[...document.querySelectorAll('.fc-stage .fc-tx p, .fc-stage .fc-tx h3')].slice(0,4).map(el=>({
+    debug:[...document.querySelectorAll('.fc-stage .fc-tx p, .fc-stage .fc-tx h3, .hero .acts .btn, .row .m s')].slice(0,16).map(el=>({
       text:el.innerText,color:getComputedStyle(el).color,opacity:getComputedStyle(el).opacity,
       ancestors:(()=>{const a=[];for(let n=el;n&&n.nodeType===1;n=n.parentElement){
         const c=getComputedStyle(n);a.push({tag:n.tagName,cls:String(n.className),
