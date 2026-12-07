@@ -2,6 +2,7 @@
 """Browser-based WCAG AA text-contrast inventory for the generated static pages.
 
 Diagnostic only; this is not a full WCAG conformance test.
+Run through the repository's temporary browser-audit CI step.
 """
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
