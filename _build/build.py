@@ -368,41 +368,26 @@ def notfound():
           f'<p><a class="btn" href="/en.html" lang="en">{esc(te("nf.home"))}</a></p></main>')
     return shell(Sb,tb('nf.h')+' · DocRx',tb('nf.p'),'404',body,'.nf{max-width:560px;margin:0 auto;padding:clamp(40px,8vw,96px) var(--pad);text-align:left}.nf img{height:30px;width:auto;margin-bottom:28px;background:var(--green);padding:10px 14px;border-radius:8px;box-sizing:content-box}.nf h1{font-family:var(--disp);font-weight:700;font-size:clamp(26px,2vw + 16px,36px);line-height:1.4;color:var(--green)}.nf p{margin:12px 0 0;font-size:18px;line-height:1.6;color:var(--muted)}.nf hr{border:0;border-top:1px solid var(--line);margin:40px 0 32px}.nf .btn{margin-top:8px}')
 
-def git_date(paths,pattern=None):
-    cmd=['git','log','-1','--format=%cs']
-    if pattern: cmd+=['-G',pattern]
+def git_date(path):
     try:
-        value=subprocess.check_output(cmd+['--']+paths,cwd=ROOT,stderr=subprocess.DEVNULL,text=True).strip()
+        value=subprocess.check_output(['git','log','-1','--format=%cs','--',path],cwd=ROOT,stderr=subprocess.DEVNULL,text=True).strip()
         return value or None
     except (OSError,subprocess.CalledProcessError):
         return None
 
-def page_lastmod(LG,page):
-    # Content files combine homepage and legal copy, so track only the key
-    # prefixes consumed by the specific generated page.
-    content_path='content/'+LG+'.txt'
-    prefixes=set()
-    try:
-        for line in open(ROOT+content_path,encoding='utf-8'):
-            if '=' not in line or line.lstrip().startswith('#'): continue
-            key=line.split('=',1)[0].strip()
-            if '.' in key: prefixes.add(key.split('.',1)[0])
-    except OSError:
-        prefixes=set()
-    if page=='home':
-        prefixes-={'privacy','terms','legal','nf'}
-    elif page=='privacy':
-        prefixes={'nav','cta','bar','footer','legal','privacy'}
-    elif page=='terms':
-        prefixes={'nav','cta','bar','footer','legal','terms'}
-    dates=[]
-    common=git_date(['content/settings.json','_build/'])
-    specific=git_date([content_path],'^(' + '|'.join(re.escape(x) for x in sorted(prefixes)) + r')\.')
-    for value in (common,specific):
-        if value: dates.append(value)
-    return max(dates) if dates else None
+def page_lastmod(fn,changed):
+    if changed:
+        sha=os.environ.get('GITHUB_SHA')
+        if sha:
+            try:
+                value=subprocess.check_output(['git','show','-s','--format=%cs',sha],cwd=ROOT,stderr=subprocess.DEVNULL,text=True).strip()
+                if value: return value
+            except (OSError,subprocess.CalledProcessError):
+                pass
+    return git_date(fn)
 
-def extras():
+def extras(changed_pages=None):
+    changed_pages=changed_pages or {}
     for asset in ('favicon.svg','favicon-32x32.png','favicon-192x192.png','apple-touch-icon.png','site.webmanifest'):
         if not os.path.isfile(ROOT+asset):
             raise SystemExit(f'Required website icon asset is missing: {asset}')
@@ -415,7 +400,7 @@ def extras():
         for LG in ("bn","en"):
             for page,fn in FILES[LG].items():
                 loc=base+("/" if LG=="bn" and page=="home" else "/"+fn)
-                lastmod=page_lastmod(LG,page)
+                lastmod=page_lastmod(fn,changed_pages.get(fn,False))
                 lastmod_xml=f'<lastmod>{lastmod}</lastmod>' if lastmod else ''
                 alternates=(f'<xhtml:link rel="alternate" hreflang="bn" href="{base+("/" if page=="home" else "/"+FILES["bn"][page])}"/>'
                             f'<xhtml:link rel="alternate" hreflang="en" href="{base+"/"+FILES["en"][page]}"/>')
@@ -429,9 +414,14 @@ def extras():
     elif os.path.exists(sm): os.remove(sm)
 
 if __name__=='__main__':
+    changed_pages={}
     for LG in ('bn','en'):
         for page,fn in FILES[LG].items():
             doc=home(LG) if page=='home' else legal(LG,page)
-            open(ROOT+fn,'w',encoding='utf-8').write(doc)
+            out=ROOT+fn
+            try: previous=open(out,encoding='utf-8').read()
+            except OSError: previous=None
+            changed_pages[fn]=previous!=doc
+            open(out,'w',encoding='utf-8').write(doc)
             print(fn,len(doc))
-    extras()
+    extras(changed_pages)
