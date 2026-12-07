@@ -88,9 +88,9 @@ def build(LG):
 
     # ---------- hero ----------
     sw=t('hero.pad_switch')
-    switch=f'<button type="button" class="pill light a" role="switch" aria-checked="false" data-padsw style="position:absolute;left:calc({24}px * var(--k,1));top:calc({24}px * var(--k,1));transform:scale(var(--k,1));transform-origin:top left;gap:12px"><span class="trk" aria-hidden="true"><i></i></span>{sw}</button>'
-    def hero_pic(inner,w,h,label):
-        return f'<div class="fit" style="--w:{w};--h:{h}" role="group" aria-label="{q(label)}"><div class="fi" aria-hidden="true">{inner}</div>{switch}</div>'
+    def hero_pic(inner,w,h,label,left,top):
+        switch=f'<button type="button" class="pill light a" role="switch" aria-checked="false" data-padsw style="position:absolute;left:{left}px;top:{top}px;animation-delay:.15s;gap:12px"><span class="trk" aria-hidden="true"><i></i></span>{sw}</button>'
+        return f'<div class="fit" style="--w:{w};--h:{h}" role="group" aria-label="{q(label)}"><div class="fi"><div aria-hidden="true">{inner}</div>{switch}</div></div>'
     def padwin(k,w,left,top,delay):
         return (f'<div class="u win a" data-ui style="position:absolute;left:{left}px;top:{top}px;width:{w}px;animation-delay:{delay}s;border-color:transparent">'
                 f'<div data-pad-off>{F["pad_off_"+k]}</div><div data-pad-on hidden>{F["pad_on_"+k]}</div></div>')
@@ -109,8 +109,8 @@ def build(LG):
 <div class="acts"><a class="btn" href="{APP}">{t('cta.request')}</a><a class="btn ol" href="#demo">{t('hero.see_how')}</a></div>
 <p class="note">{t('hero.access_note')}</p></div>
 <div class="h-r">{curve}<div class="pnl">
-<div class="v-w" style="width:100%">{hero_pic(hero_wide,720,888,padlabel)}</div>
-<div class="v-p" style="width:100%;max-width:520px">{hero_pic(hero_ph,390,620,padlabel)}</div>
+<div class="v-w" style="width:100%">{hero_pic(hero_wide,720,888,padlabel,24,24)}</div>
+<div class="v-p" style="width:100%;max-width:520px">{hero_pic(hero_ph,390,620,padlabel,16,16)}</div>
 </div></div></div></section>'''
 
     # ---------- outcomes accordion + at a glance ----------
@@ -373,10 +373,8 @@ def extras():
             peer="en" if LG=="bn" else "bn"
             for page,fn in FILES[LG].items():
                 loc=base+("/" if LG=="bn" and page=="home" else "/"+fn)
-                peer_fn=FILES[peer][page]
-                peer_loc=base+("/" if peer=="bn" and page=="home" else "/"+peer_fn)
                 alternates=(f'<xhtml:link rel="alternate" hreflang="bn" href="{base+("/" if page=="home" else "/"+FILES["bn"][page])}"/>'
-                            f'<xhtml:link rel="alternate" hreflang="en" href="{base+("/" if False else "/"+FILES["en"][page])}"/>')
+                            f'<xhtml:link rel="alternate" hreflang="en" href="{base+"/"+FILES["en"][page]}"/>')
                 if page=="home":
                     alternates+=f'<xhtml:link rel="alternate" hreflang="x-default" href="{base}/"/>'
                 urls.append(f'<url><loc>{loc}</loc>{alternates}</url>')
